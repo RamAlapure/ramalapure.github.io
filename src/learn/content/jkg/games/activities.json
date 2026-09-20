@@ -1,0 +1,611 @@
+{
+  "ageGroup": "jkg",
+  "activities": [
+    {
+      "id": "jkg-games-fruit-match",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "vocabulary-food",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-fruit-match",
+      "pairs": [
+        {
+          "id": "apple",
+          "left": "🍎",
+          "right": "Apple"
+        },
+        {
+          "id": "banana",
+          "left": "🍌",
+          "right": "Banana"
+        },
+        {
+          "id": "grape",
+          "left": "🍇",
+          "right": "Grape"
+        }
+      ]
+    },
+    {
+      "id": "jkg-games-toy-match",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "vocabulary-toys",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-toy-match",
+      "pairs": [
+        {
+          "id": "ball",
+          "left": "⚽",
+          "right": "Ball"
+        },
+        {
+          "id": "doll",
+          "left": "🧸",
+          "right": "Doll"
+        },
+        {
+          "id": "kite",
+          "left": "🪁",
+          "right": "Kite"
+        }
+      ]
+    },
+    {
+      "id": "jkg-games-pick-car",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "vocabulary-vehicles",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-pick-car",
+      "options": [
+        {
+          "id": "car",
+          "label": "Car",
+          "image": "🚗"
+        },
+        {
+          "id": "bus",
+          "label": "Bus",
+          "image": "🚌"
+        },
+        {
+          "id": "boat",
+          "label": "Boat",
+          "image": "⛵"
+        }
+      ],
+      "answer": "car"
+    },
+    {
+      "id": "jkg-games-pick-bus",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "vocabulary-vehicles",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-pick-bus",
+      "options": [
+        {
+          "id": "bus",
+          "label": "Bus",
+          "image": "🚌"
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "image": "🚗"
+        },
+        {
+          "id": "boat",
+          "label": "Boat",
+          "image": "⛵"
+        }
+      ],
+      "answer": "bus"
+    },
+    {
+      "id": "jkg-games-pick-boat",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "vocabulary-vehicles",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-pick-boat",
+      "options": [
+        {
+          "id": "boat",
+          "label": "Boat",
+          "image": "⛵"
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "image": "🚗"
+        },
+        {
+          "id": "bus",
+          "label": "Bus",
+          "image": "🚌"
+        }
+      ],
+      "answer": "boat"
+    },
+    {
+      "id": "jkg-games-body-labels",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "body-parts",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-body-labels",
+      "pairs": [
+        {
+          "id": "head",
+          "left": "🙂",
+          "right": "Head"
+        },
+        {
+          "id": "arm",
+          "left": "💪",
+          "right": "Arm"
+        },
+        {
+          "id": "leg",
+          "left": "🦵",
+          "right": "Leg"
+        },
+        {
+          "id": "teeth",
+          "left": "🦷",
+          "right": "Teeth"
+        }
+      ]
+    },
+    {
+      "id": "jkg-games-evs-habitat",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "evs-habitat",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-evs-habitat",
+      "pairs": [
+        {
+          "id": "lion",
+          "left": "🦁",
+          "right": "Forest"
+        },
+        {
+          "id": "camel",
+          "left": "🐫",
+          "right": "Desert"
+        },
+        {
+          "id": "penguin",
+          "left": "🐧",
+          "right": "Ice"
+        },
+        {
+          "id": "frog",
+          "left": "🐸",
+          "right": "Pond"
+        }
+      ]
+    },
+    {
+      "id": "jkg-games-research-sort-animals-fruits",
+      "type": "SORT_CATEGORY",
+      "subjectId": "games",
+      "skill": "sort-category",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-research-sort-animals-fruits",
+      "categories": [
+        {
+          "id": "animal",
+          "label": "Animals"
+        },
+        {
+          "id": "fruit",
+          "label": "Fruits"
+        }
+      ],
+      "items": [
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶",
+          "categoryId": "animal"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱",
+          "categoryId": "animal"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎",
+          "categoryId": "fruit"
+        },
+        {
+          "id": "banana",
+          "label": "Banana",
+          "image": "🍌",
+          "categoryId": "fruit"
+        }
+      ]
+    },
+    {
+      "id": "jkg-games-research-sort-clothes-food",
+      "type": "SORT_CATEGORY",
+      "subjectId": "games",
+      "skill": "sort-category",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-research-sort-clothes-food",
+      "categories": [
+        {
+          "id": "clothes",
+          "label": "Clothes"
+        },
+        {
+          "id": "food",
+          "label": "Food"
+        }
+      ],
+      "items": [
+        {
+          "id": "shirt",
+          "label": "Shirt",
+          "image": "👕",
+          "categoryId": "clothes"
+        },
+        {
+          "id": "hat",
+          "label": "Hat",
+          "image": "🎩",
+          "categoryId": "clothes"
+        },
+        {
+          "id": "bread",
+          "label": "Bread",
+          "image": "🍞",
+          "categoryId": "food"
+        },
+        {
+          "id": "milk",
+          "label": "Milk",
+          "image": "🥛",
+          "categoryId": "food"
+        }
+      ]
+    },
+    {
+      "id": "jkg-games-research-odd-animals",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "games",
+      "skill": "odd-one-out",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-research-odd-animals",
+      "items": [
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "cow",
+          "label": "Cow",
+          "image": "🐄"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        }
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "jkg-games-research-odd-vehicles",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "games",
+      "skill": "odd-one-out",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-research-odd-vehicles",
+      "items": [
+        {
+          "id": "car",
+          "label": "Car",
+          "image": "🚗"
+        },
+        {
+          "id": "bus",
+          "label": "Bus",
+          "image": "🚌"
+        },
+        {
+          "id": "train",
+          "label": "Train",
+          "image": "🚆"
+        },
+        {
+          "id": "banana",
+          "label": "Banana",
+          "image": "🍌"
+        }
+      ],
+      "answer": "banana"
+    },
+    {
+      "id": "jkg-games-research-odd-shapes",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "games",
+      "skill": "odd-one-out",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-research-odd-shapes",
+      "items": [
+        {
+          "id": "circle",
+          "label": "Circle",
+          "image": "⭕"
+        },
+        {
+          "id": "square",
+          "label": "Square",
+          "image": "⬜"
+        },
+        {
+          "id": "triangle",
+          "label": "Triangle",
+          "image": "🔺"
+        },
+        {
+          "id": "fish",
+          "label": "Fish",
+          "image": "🐟"
+        }
+      ],
+      "answer": "fish"
+    },
+    {
+      "id": "jkg-games-research-odd-weather",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "games",
+      "skill": "odd-one-out",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-research-odd-weather",
+      "items": [
+        {
+          "id": "sun",
+          "label": "Sun",
+          "image": "☀️"
+        },
+        {
+          "id": "rain",
+          "label": "Rain",
+          "image": "🌧️"
+        },
+        {
+          "id": "cloud",
+          "label": "Cloud",
+          "image": "☁️"
+        },
+        {
+          "id": "chair",
+          "label": "Chair",
+          "image": "🪑"
+        }
+      ],
+      "answer": "chair"
+    },
+    {
+      "id": "jkg-games-research-opposites",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "opposites",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-research-opposites",
+      "pairs": [
+        {
+          "id": "fast-slow",
+          "left": "🏃",
+          "right": "🐢"
+        },
+        {
+          "id": "big-small",
+          "left": "🐘",
+          "right": "🐭"
+        },
+        {
+          "id": "hot-cold",
+          "left": "🔥",
+          "right": "❄️"
+        },
+        {
+          "id": "up-down",
+          "left": "⬆️",
+          "right": "⬇️"
+        }
+      ]
+    },
+    {
+      "id": "jkg-games-depth-spatial-above",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-spatial-above",
+      "options": [
+        {
+          "id": "above",
+          "label": "Above",
+          "image": "🐦🌳"
+        },
+        {
+          "id": "below",
+          "label": "Below",
+          "image": "🌳🐦"
+        },
+        {
+          "id": "beside",
+          "label": "Beside",
+          "image": "🌳🐦➡️"
+        }
+      ],
+      "answer": "above"
+    },
+    {
+      "id": "jkg-games-depth-spatial-below",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-spatial-below",
+      "options": [
+        {
+          "id": "below",
+          "label": "Below",
+          "image": "⛵🐟"
+        },
+        {
+          "id": "above",
+          "label": "Above",
+          "image": "🐟⛵"
+        },
+        {
+          "id": "inside",
+          "label": "Inside",
+          "image": "⛵🐟"
+        }
+      ],
+      "answer": "below"
+    },
+    {
+      "id": "jkg-games-depth-spatial-left",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-spatial-left",
+      "options": [
+        {
+          "id": "left",
+          "label": "Left star",
+          "image": "⭐⬜"
+        },
+        {
+          "id": "right",
+          "label": "Right star",
+          "image": "⬜⭐"
+        },
+        {
+          "id": "middle",
+          "label": "Middle",
+          "image": "⬜⭐⬜"
+        }
+      ],
+      "answer": "left"
+    },
+    {
+      "id": "jkg-games-depth-spatial-right",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-spatial-right",
+      "options": [
+        {
+          "id": "right",
+          "label": "Right apple",
+          "image": "🍌🍎"
+        },
+        {
+          "id": "left",
+          "label": "Left apple",
+          "image": "🍎🍌"
+        },
+        {
+          "id": "both",
+          "label": "Both sides",
+          "image": "🍎🍎"
+        }
+      ],
+      "answer": "right"
+    },
+    {
+      "id": "jkg-games-depth-sel-turns",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "sel-friendship",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-sel-turns",
+      "options": [
+        {
+          "id": "turns",
+          "label": "Taking turns",
+          "image": "🎠🤝"
+        },
+        {
+          "id": "push",
+          "label": "Pushing",
+          "image": "🎠💢"
+        },
+        {
+          "id": "alone",
+          "label": "Playing alone",
+          "image": "🎠🙈"
+        }
+      ],
+      "answer": "turns"
+    },
+    {
+      "id": "jkg-games-depth-sel-please",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "sel-friendship",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-sel-please",
+      "options": [
+        {
+          "id": "please",
+          "label": "Saying please",
+          "image": "🙏😊"
+        },
+        {
+          "id": "rude",
+          "label": "Being rude",
+          "image": "😠📣"
+        },
+        {
+          "id": "ignore",
+          "label": "Ignoring",
+          "image": "🙄"
+        }
+      ],
+      "answer": "please"
+    }
+  ]
+}

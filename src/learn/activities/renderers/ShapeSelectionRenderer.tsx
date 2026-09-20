@@ -5,7 +5,7 @@ import { completeWithFeedback } from '../complete-with-feedback';
 
 interface ShapeSelectionRendererProps {
   activity: Activity & { type: 'SHAPE_SELECTION' };
-  onComplete: (correct: boolean) => void;
+  onComplete: OnActivityComplete;
 }
 
 function shapeClass(kind: ShapeKind) {

@@ -1,0 +1,766 @@
+{
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-words-sort-at",
+      "type": "WORD_SORT",
+      "subjectId": "words",
+      "skill": "word-sort",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-sort-at",
+      "categories": [
+        {
+          "id": "at",
+          "label": "-at words"
+        },
+        {
+          "id": "an",
+          "label": "-an words"
+        }
+      ],
+      "items": [
+        {
+          "id": "cat",
+          "label": "cat",
+          "categoryId": "at"
+        },
+        {
+          "id": "hat",
+          "label": "hat",
+          "categoryId": "at"
+        },
+        {
+          "id": "bat",
+          "label": "bat",
+          "categoryId": "at"
+        },
+        {
+          "id": "can",
+          "label": "can",
+          "categoryId": "an"
+        },
+        {
+          "id": "fan",
+          "label": "fan",
+          "categoryId": "an"
+        },
+        {
+          "id": "pan",
+          "label": "pan",
+          "categoryId": "an"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-sort-ig",
+      "type": "WORD_SORT",
+      "subjectId": "words",
+      "skill": "word-sort",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-sort-ig",
+      "categories": [
+        {
+          "id": "ig",
+          "label": "-ig words"
+        },
+        {
+          "id": "og",
+          "label": "-og words"
+        }
+      ],
+      "items": [
+        {
+          "id": "big",
+          "label": "big",
+          "categoryId": "ig"
+        },
+        {
+          "id": "dig",
+          "label": "dig",
+          "categoryId": "ig"
+        },
+        {
+          "id": "pig",
+          "label": "pig",
+          "categoryId": "ig"
+        },
+        {
+          "id": "dog",
+          "label": "dog",
+          "categoryId": "og"
+        },
+        {
+          "id": "log",
+          "label": "log",
+          "categoryId": "og"
+        },
+        {
+          "id": "fog",
+          "label": "fog",
+          "categoryId": "og"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-build-frog",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-frog",
+      "word": "FROG",
+      "tiles": [
+        "F",
+        "R",
+        "O",
+        "G",
+        "P",
+        "L"
+      ]
+    },
+    {
+      "id": "skg-words-build-star",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-star",
+      "word": "STAR",
+      "tiles": [
+        "S",
+        "T",
+        "A",
+        "R",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "skg-words-build-ship",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-ship",
+      "word": "SHIP",
+      "tiles": [
+        "S",
+        "H",
+        "I",
+        "P",
+        "K",
+        "M"
+      ]
+    },
+    {
+      "id": "skg-words-build-tree",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-tree",
+      "word": "TREE",
+      "tiles": [
+        "T",
+        "R",
+        "E",
+        "E",
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "skg-words-build-blue",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-blue",
+      "word": "BLUE",
+      "tiles": [
+        "B",
+        "L",
+        "U",
+        "E",
+        "R",
+        "G"
+      ]
+    },
+    {
+      "id": "skg-words-build-fish",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-fish",
+      "word": "FISH",
+      "tiles": [
+        "F",
+        "I",
+        "S",
+        "H",
+        "P",
+        "T"
+      ]
+    },
+    {
+      "id": "skg-words-build-cake",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-cake",
+      "word": "CAKE",
+      "tiles": [
+        "C",
+        "A",
+        "K",
+        "E",
+        "B",
+        "R"
+      ]
+    },
+    {
+      "id": "skg-words-build-rain",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-rain",
+      "word": "RAIN",
+      "tiles": [
+        "R",
+        "A",
+        "I",
+        "N",
+        "S",
+        "T"
+      ]
+    },
+    {
+      "id": "skg-words-build-book",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-book",
+      "word": "BOOK",
+      "tiles": [
+        "B",
+        "O",
+        "O",
+        "K",
+        "P",
+        "L"
+      ]
+    },
+    {
+      "id": "skg-words-build-hand",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-build-hand",
+      "word": "HAND",
+      "tiles": [
+        "H",
+        "A",
+        "N",
+        "D",
+        "R",
+        "B"
+      ]
+    },
+    {
+      "id": "skg-words-sort-op",
+      "type": "WORD_SORT",
+      "subjectId": "words",
+      "skill": "word-sort",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-sort-op",
+      "categories": [
+        {
+          "id": "op",
+          "label": "-op words"
+        },
+        {
+          "id": "ot",
+          "label": "-ot words"
+        }
+      ],
+      "items": [
+        {
+          "id": "hop",
+          "label": "hop",
+          "categoryId": "op"
+        },
+        {
+          "id": "mop",
+          "label": "mop",
+          "categoryId": "op"
+        },
+        {
+          "id": "top",
+          "label": "top",
+          "categoryId": "op"
+        },
+        {
+          "id": "hot",
+          "label": "hot",
+          "categoryId": "ot"
+        },
+        {
+          "id": "pot",
+          "label": "pot",
+          "categoryId": "ot"
+        },
+        {
+          "id": "dot",
+          "label": "dot",
+          "categoryId": "ot"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-sort-en",
+      "type": "WORD_SORT",
+      "subjectId": "words",
+      "skill": "word-sort",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-sort-en",
+      "categories": [
+        {
+          "id": "en",
+          "label": "-en words"
+        },
+        {
+          "id": "et",
+          "label": "-et words"
+        }
+      ],
+      "items": [
+        {
+          "id": "pen",
+          "label": "pen",
+          "categoryId": "en"
+        },
+        {
+          "id": "hen",
+          "label": "hen",
+          "categoryId": "en"
+        },
+        {
+          "id": "ten",
+          "label": "ten",
+          "categoryId": "en"
+        },
+        {
+          "id": "net",
+          "label": "net",
+          "categoryId": "et"
+        },
+        {
+          "id": "pet",
+          "label": "pet",
+          "categoryId": "et"
+        },
+        {
+          "id": "wet",
+          "label": "wet",
+          "categoryId": "et"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-sort-un",
+      "type": "WORD_SORT",
+      "subjectId": "words",
+      "skill": "word-sort",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-sort-un",
+      "categories": [
+        {
+          "id": "un",
+          "label": "-un words"
+        },
+        {
+          "id": "ug",
+          "label": "-ug words"
+        }
+      ],
+      "items": [
+        {
+          "id": "sun",
+          "label": "sun",
+          "categoryId": "un"
+        },
+        {
+          "id": "bun",
+          "label": "bun",
+          "categoryId": "un"
+        },
+        {
+          "id": "run",
+          "label": "run",
+          "categoryId": "un"
+        },
+        {
+          "id": "bug",
+          "label": "bug",
+          "categoryId": "ug"
+        },
+        {
+          "id": "hug",
+          "label": "hug",
+          "categoryId": "ug"
+        },
+        {
+          "id": "mug",
+          "label": "mug",
+          "categoryId": "ug"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-sort-ack",
+      "type": "WORD_SORT",
+      "subjectId": "words",
+      "skill": "word-sort",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-sort-ack",
+      "categories": [
+        {
+          "id": "ack",
+          "label": "-ack words"
+        },
+        {
+          "id": "ick",
+          "label": "-ick words"
+        }
+      ],
+      "items": [
+        {
+          "id": "back",
+          "label": "back",
+          "categoryId": "ack"
+        },
+        {
+          "id": "pack",
+          "label": "pack",
+          "categoryId": "ack"
+        },
+        {
+          "id": "sack",
+          "label": "sack",
+          "categoryId": "ack"
+        },
+        {
+          "id": "kick",
+          "label": "kick",
+          "categoryId": "ick"
+        },
+        {
+          "id": "sick",
+          "label": "sick",
+          "categoryId": "ick"
+        },
+        {
+          "id": "pick",
+          "label": "pick",
+          "categoryId": "ick"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-build-plant",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-build-plant",
+      "word": "PLANT",
+      "tiles": [
+        "P",
+        "L",
+        "A",
+        "N",
+        "T",
+        "S",
+        "R"
+      ]
+    },
+    {
+      "id": "skg-words-build-crab",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-build-crab",
+      "word": "CRAB",
+      "tiles": [
+        "C",
+        "R",
+        "A",
+        "B",
+        "D",
+        "K"
+      ]
+    },
+    {
+      "id": "skg-words-build-frost",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-build-frost",
+      "word": "FROST",
+      "tiles": [
+        "F",
+        "R",
+        "O",
+        "S",
+        "T",
+        "P",
+        "L"
+      ]
+    },
+    {
+      "id": "skg-words-build-bright",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-build-bright",
+      "word": "BRIGHT",
+      "tiles": [
+        "B",
+        "R",
+        "I",
+        "G",
+        "H",
+        "T",
+        "C"
+      ]
+    },
+    {
+      "id": "skg-words-build-spring",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-build-spring",
+      "word": "SPRING",
+      "tiles": [
+        "S",
+        "P",
+        "R",
+        "I",
+        "N",
+        "G",
+        "T"
+      ]
+    },
+    {
+      "id": "skg-words-build-stream",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-build-stream",
+      "word": "STREAM",
+      "tiles": [
+        "S",
+        "T",
+        "R",
+        "E",
+        "A",
+        "M",
+        "P"
+      ]
+    },
+    {
+      "id": "skg-words-research-memory-sun",
+      "type": "MATCHING",
+      "subjectId": "words",
+      "skill": "word-picture-memory",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-research-memory-sun",
+      "pairs": [
+        {
+          "id": "sun",
+          "left": "SUN",
+          "right": "☀️"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-research-memory-moon",
+      "type": "MATCHING",
+      "subjectId": "words",
+      "skill": "word-picture-memory",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-research-memory-moon",
+      "pairs": [
+        {
+          "id": "moon",
+          "left": "MOON",
+          "right": "🌙"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-research-memory-star",
+      "type": "MATCHING",
+      "subjectId": "words",
+      "skill": "word-picture-memory",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-research-memory-star",
+      "pairs": [
+        {
+          "id": "star",
+          "left": "STAR",
+          "right": "⭐"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-research-memory-rain",
+      "type": "MATCHING",
+      "subjectId": "words",
+      "skill": "word-picture-memory",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-words-research-memory-rain",
+      "pairs": [
+        {
+          "id": "rain",
+          "left": "RAIN",
+          "right": "🌧️"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-depth-sentence-cat-mat",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "words",
+      "skill": "sentence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-depth-sentence-cat-mat",
+      "items": [
+        {
+          "id": "the",
+          "label": "The",
+          "image": "📝"
+        },
+        {
+          "id": "cat",
+          "label": "cat",
+          "image": "🐱"
+        },
+        {
+          "id": "is",
+          "label": "is",
+          "image": "📝"
+        },
+        {
+          "id": "on",
+          "label": "on",
+          "image": "📝"
+        },
+        {
+          "id": "mat",
+          "label": "the mat",
+          "image": "🟫"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-depth-sentence-sun-hot",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "words",
+      "skill": "sentence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-depth-sentence-sun-hot",
+      "items": [
+        {
+          "id": "the",
+          "label": "The",
+          "image": "📝"
+        },
+        {
+          "id": "sun",
+          "label": "sun",
+          "image": "☀️"
+        },
+        {
+          "id": "is",
+          "label": "is",
+          "image": "📝"
+        },
+        {
+          "id": "hot",
+          "label": "hot",
+          "image": "🔥"
+        }
+      ]
+    },
+    {
+      "id": "skg-words-depth-sentence-i-like",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "words",
+      "skill": "sentence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-words-depth-sentence-i-like",
+      "items": [
+        {
+          "id": "i",
+          "label": "I",
+          "image": "📝"
+        },
+        {
+          "id": "like",
+          "label": "like",
+          "image": "💚"
+        },
+        {
+          "id": "my",
+          "label": "my",
+          "image": "📝"
+        },
+        {
+          "id": "book",
+          "label": "book",
+          "image": "📚"
+        }
+      ]
+    }
+  ]
+}

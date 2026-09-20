@@ -1,8 +1,10 @@
 import type { SubjectId } from '../app/types';
 import type { LearnLanguage } from '../i18n/types';
+import { mergeSkillRecord, normalizeActivityResult } from './attempt-metadata';
+import { normalizeLevel } from '../curriculum/levels';
 import { skillKey } from '../progress/mastery';
 import type { Badge } from '../rewards/badges';
-import { getBadge } from '../rewards/badges';
+import { badgeKey, getBadge, hasBadge } from '../rewards/badges';
 import { POINTS_PER_CORRECT } from '../rewards/constants';
 import { starsForSession } from '../rewards/stars';
 import type {
@@ -111,36 +113,40 @@ function upsertSkill(
   input: ActivityAttemptInput,
 ): Record<string, SkillRecord> {
   const key = skillKey(input.subjectId, input.skill);
-  const existing = skills[key] ?? {
-    skill: input.skill,
-    subjectId: input.subjectId,
-    correct: 0,
-    attempts: 0,
-  };
+  const existing = skills[key];
 
   return {
     ...skills,
-    [key]: {
-      ...existing,
-      correct: existing.correct + (input.correct ? 1 : 0),
-      attempts: existing.attempts + 1,
-      lastPracticedAt: input.completedAt,
-    },
+    [key]: mergeSkillRecord(existing, {
+      skill: input.skill,
+      subjectId: input.subjectId,
+      correct: input.correct,
+      attempts: input.attempts,
+      firstAttemptCorrect: input.firstAttemptCorrect,
+      difficulty: input.difficulty,
+      completedAt: input.completedAt,
+    }),
   };
 }
 
 export function recordActivityAttempt(input: ActivityAttemptInput): LearnStore {
   const root = readRootStore();
   const updated = updateActiveProfile(root, (profile) => {
-    const result: ActivityResult = {
-      activityId: input.activityId,
-      subjectId: input.subjectId,
-      skill: input.skill,
-      correct: input.correct,
-      attempts: 1,
-      responseTimeMs: input.responseTimeMs,
-      completedAt: input.completedAt,
-    };
+    const result: ActivityResult = normalizeActivityResult(
+      {
+        activityId: input.activityId,
+        subjectId: input.subjectId,
+        skill: input.skill,
+        correct: input.correct,
+        attempts: input.attempts,
+        responseTimeMs: input.responseTimeMs,
+        completedAt: input.completedAt,
+        difficulty: input.difficulty,
+        level: input.level,
+        firstAttemptCorrect: input.firstAttemptCorrect,
+      },
+      normalizeLevel(profile.profile.ageGroup),
+    );
 
     return {
       ...profile,
@@ -172,9 +178,11 @@ export function recordSubjectSession(
   }
 
   const starsEarned = starsForSession(correctCount, totalCount);
-  const hadBadge = active.rewards.badges.includes(subjectId);
-  const badgeUnlocked = hadBadge ? null : getBadge(subjectId);
+  const level = normalizeLevel(active.profile.ageGroup);
+  const hadBadge = hasBadge(active.rewards.badges, level, subjectId);
+  const badgeUnlocked = hadBadge ? null : getBadge(level, subjectId);
   const streakUpdate = updateDailyStreak(active.rewards);
+  const levelSessions = active.sessions.bySubject[level] ?? {};
 
   const updated = updateActiveProfile(root, (profile) => ({
     ...profile,
@@ -182,7 +190,9 @@ export function recordSubjectSession(
       ...profile.rewards,
       ...streakUpdate,
       totalStars: profile.rewards.totalStars + starsEarned,
-      badges: badgeUnlocked ? [...profile.rewards.badges, subjectId] : profile.rewards.badges,
+      badges: badgeUnlocked
+        ? [...profile.rewards.badges, badgeKey(level, subjectId)]
+        : profile.rewards.badges,
     },
     sessions: {
       ...profile.sessions,
@@ -190,7 +200,10 @@ export function recordSubjectSession(
       lastSubject: subjectId,
       bySubject: {
         ...profile.sessions.bySubject,
-        [subjectId]: (profile.sessions.bySubject[subjectId] ?? 0) + 1,
+        [level]: {
+          ...levelSessions,
+          [subjectId]: (levelSessions[subjectId] ?? 0) + 1,
+        },
       },
     },
   }));
@@ -200,6 +213,22 @@ export function recordSubjectSession(
     starsEarned,
     badgeUnlocked,
   };
+}
+
+export function promoteChildLevel(targetLevel: AgeGroup): LearnStore {
+  const root = readRootStore();
+  const updated = updateActiveProfile(root, (profile) => ({
+    ...profile,
+    profile: {
+      ...profile.profile,
+      ageGroup: targetLevel,
+    },
+    preferences: {
+      ...profile.preferences,
+      enabledSubjects: undefined,
+    },
+  }));
+  return readStoreFromRoot(updated);
 }
 
 export function updateChildProfile(

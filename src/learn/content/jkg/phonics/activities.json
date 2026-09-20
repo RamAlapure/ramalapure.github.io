@@ -1,0 +1,1318 @@
+{
+  "ageGroup": "jkg",
+  "activities": [
+    {
+      "id": "jkg-phonics-letter-a",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-a",
+      "promptText": "The letter A",
+      "options": [
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "b",
+          "label": "B"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "jkg-phonics-letter-b",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-b",
+      "promptText": "The letter B",
+      "options": [
+        {
+          "id": "b",
+          "label": "B"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "jkg-phonics-letter-c",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-c",
+      "promptText": "The letter C",
+      "options": [
+        {
+          "id": "c",
+          "label": "C"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "jkg-phonics-letter-d",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-d",
+      "promptText": "The letter D",
+      "options": [
+        {
+          "id": "d",
+          "label": "D"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "jkg-phonics-letter-e",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-e",
+      "promptText": "The letter E",
+      "options": [
+        {
+          "id": "e",
+          "label": "E"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "e"
+    },
+    {
+      "id": "jkg-phonics-letter-f",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-f",
+      "promptText": "The letter F",
+      "options": [
+        {
+          "id": "f",
+          "label": "F"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "f"
+    },
+    {
+      "id": "jkg-phonics-letter-g",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-g",
+      "promptText": "The letter G",
+      "options": [
+        {
+          "id": "g",
+          "label": "G"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "g"
+    },
+    {
+      "id": "jkg-phonics-letter-h",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-h",
+      "promptText": "The letter H",
+      "options": [
+        {
+          "id": "h",
+          "label": "H"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "h"
+    },
+    {
+      "id": "jkg-phonics-letter-i",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-i",
+      "promptText": "The letter I",
+      "options": [
+        {
+          "id": "i",
+          "label": "I"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "jkg-phonics-letter-j",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-j",
+      "promptText": "The letter J",
+      "options": [
+        {
+          "id": "j",
+          "label": "J"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "j"
+    },
+    {
+      "id": "jkg-phonics-letter-k",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-k",
+      "promptText": "The letter K",
+      "options": [
+        {
+          "id": "k",
+          "label": "K"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "k"
+    },
+    {
+      "id": "jkg-phonics-letter-l",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-l",
+      "promptText": "The letter L",
+      "options": [
+        {
+          "id": "l",
+          "label": "L"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "l"
+    },
+    {
+      "id": "jkg-phonics-letter-m",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-m",
+      "promptText": "The letter M",
+      "options": [
+        {
+          "id": "m",
+          "label": "M"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "m"
+    },
+    {
+      "id": "jkg-phonics-letter-n",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-n",
+      "promptText": "The letter N",
+      "options": [
+        {
+          "id": "n",
+          "label": "N"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "n"
+    },
+    {
+      "id": "jkg-phonics-letter-o",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-o",
+      "promptText": "The letter O",
+      "options": [
+        {
+          "id": "o",
+          "label": "O"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "o"
+    },
+    {
+      "id": "jkg-phonics-letter-p",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-p",
+      "promptText": "The letter P",
+      "options": [
+        {
+          "id": "p",
+          "label": "P"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "p"
+    },
+    {
+      "id": "jkg-phonics-letter-q",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-q",
+      "promptText": "The letter Q",
+      "options": [
+        {
+          "id": "q",
+          "label": "Q"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "q"
+    },
+    {
+      "id": "jkg-phonics-letter-r",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-r",
+      "promptText": "The letter R",
+      "options": [
+        {
+          "id": "r",
+          "label": "R"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "r"
+    },
+    {
+      "id": "jkg-phonics-letter-s",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-s",
+      "promptText": "The letter S",
+      "options": [
+        {
+          "id": "s",
+          "label": "S"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "s"
+    },
+    {
+      "id": "jkg-phonics-letter-t",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-t",
+      "promptText": "The letter T",
+      "options": [
+        {
+          "id": "t",
+          "label": "T"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "t"
+    },
+    {
+      "id": "jkg-phonics-letter-u",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-u",
+      "promptText": "The letter U",
+      "options": [
+        {
+          "id": "u",
+          "label": "U"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "u"
+    },
+    {
+      "id": "jkg-phonics-letter-v",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-v",
+      "promptText": "The letter V",
+      "options": [
+        {
+          "id": "v",
+          "label": "V"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "v"
+    },
+    {
+      "id": "jkg-phonics-letter-w",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-w",
+      "promptText": "The letter W",
+      "options": [
+        {
+          "id": "w",
+          "label": "W"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "w"
+    },
+    {
+      "id": "jkg-phonics-letter-x",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-x",
+      "promptText": "The letter X",
+      "options": [
+        {
+          "id": "x",
+          "label": "X"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "x"
+    },
+    {
+      "id": "jkg-phonics-letter-y",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-y",
+      "promptText": "The letter Y",
+      "options": [
+        {
+          "id": "y",
+          "label": "Y"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "y"
+    },
+    {
+      "id": "jkg-phonics-letter-z",
+      "type": "LETTER_SOUND",
+      "subjectId": "phonics",
+      "skill": "letter-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-phonics-letter-z",
+      "promptText": "The letter Z",
+      "options": [
+        {
+          "id": "z",
+          "label": "Z"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "z"
+    },
+    {
+      "id": "jkg-phonics-begin-apple",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-apple",
+      "options": [
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        }
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "jkg-phonics-begin-ball",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-ball",
+      "options": [
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        }
+      ],
+      "answer": "ball"
+    },
+    {
+      "id": "jkg-phonics-begin-cat",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-cat",
+      "options": [
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "cat"
+    },
+    {
+      "id": "jkg-phonics-begin-dog",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-dog",
+      "options": [
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐕"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "dog"
+    },
+    {
+      "id": "jkg-phonics-begin-egg",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-egg",
+      "options": [
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "egg"
+    },
+    {
+      "id": "jkg-phonics-begin-fish",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-fish",
+      "options": [
+        {
+          "id": "fish",
+          "label": "Fish",
+          "image": "🐟"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "fish"
+    },
+    {
+      "id": "jkg-phonics-begin-goat",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-goat",
+      "options": [
+        {
+          "id": "goat",
+          "label": "Goat",
+          "image": "🐐"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "goat"
+    },
+    {
+      "id": "jkg-phonics-begin-hat",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-hat",
+      "options": [
+        {
+          "id": "hat",
+          "label": "Hat",
+          "image": "🎩"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "hat"
+    },
+    {
+      "id": "jkg-phonics-begin-ice",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-ice",
+      "options": [
+        {
+          "id": "ice",
+          "label": "Ice",
+          "image": "🧊"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "ice"
+    },
+    {
+      "id": "jkg-phonics-begin-juice",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-juice",
+      "options": [
+        {
+          "id": "juice",
+          "label": "Juice",
+          "image": "🧃"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "juice"
+    },
+    {
+      "id": "jkg-phonics-begin-key",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-key",
+      "options": [
+        {
+          "id": "key",
+          "label": "Key",
+          "image": "🔑"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "key"
+    },
+    {
+      "id": "jkg-phonics-begin-lion",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-lion",
+      "options": [
+        {
+          "id": "lion",
+          "label": "Lion",
+          "image": "🦁"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "lion"
+    },
+    {
+      "id": "jkg-phonics-begin-moon",
+      "type": "BEGINNING_SOUND",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-begin-moon",
+      "options": [
+        {
+          "id": "moon",
+          "label": "Moon",
+          "image": "🌙"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "moon"
+    },
+    {
+      "id": "jkg-phonics-depth-end-cat",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "ending-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-depth-end-cat",
+      "options": [
+        {
+          "id": "t",
+          "label": "/t/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/s/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/m/"
+        }
+      ],
+      "answer": "t"
+    },
+    {
+      "id": "jkg-phonics-depth-end-dog",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "ending-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-depth-end-dog",
+      "options": [
+        {
+          "id": "g",
+          "label": "/g/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/t/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/p/"
+        }
+      ],
+      "answer": "g"
+    },
+    {
+      "id": "jkg-phonics-depth-end-sun",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "ending-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-depth-end-sun",
+      "options": [
+        {
+          "id": "n",
+          "label": "/n/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/t/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/k/"
+        }
+      ],
+      "answer": "n"
+    },
+    {
+      "id": "jkg-phonics-depth-end-pen",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "ending-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-depth-end-pen",
+      "options": [
+        {
+          "id": "n",
+          "label": "/n/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/t/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/s/"
+        }
+      ],
+      "answer": "n"
+    },
+    {
+      "id": "jkg-phonics-depth-end-cup",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "ending-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-depth-end-cup",
+      "options": [
+        {
+          "id": "p",
+          "label": "/p/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/t/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/n/"
+        }
+      ],
+      "answer": "p"
+    },
+    {
+      "id": "jkg-phonics-depth-end-bed",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "ending-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-depth-end-bed",
+      "options": [
+        {
+          "id": "d",
+          "label": "/d/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/t/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/g/"
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "jkg-phonics-depth-end-fish",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "ending-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-depth-end-fish",
+      "options": [
+        {
+          "id": "h",
+          "label": "/h/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/t/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/s/"
+        }
+      ],
+      "answer": "h"
+    },
+    {
+      "id": "jkg-phonics-depth-end-book",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "ending-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-phonics-depth-end-book",
+      "options": [
+        {
+          "id": "k",
+          "label": "/k/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/t/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/p/"
+        }
+      ],
+      "answer": "k"
+    },
+    {
+      "id": "jkg-phonics-depth-middle-cat",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "middle-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 3,
+      "instructionKey": "jkg-phonics-depth-middle-cat",
+      "options": [
+        {
+          "id": "a",
+          "label": "/a/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/o/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/e/"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "jkg-phonics-depth-middle-dog",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "middle-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 3,
+      "instructionKey": "jkg-phonics-depth-middle-dog",
+      "options": [
+        {
+          "id": "o",
+          "label": "/o/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/a/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/i/"
+        }
+      ],
+      "answer": "o"
+    },
+    {
+      "id": "jkg-phonics-depth-middle-sun",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "middle-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 3,
+      "instructionKey": "jkg-phonics-depth-middle-sun",
+      "options": [
+        {
+          "id": "u",
+          "label": "/u/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/a/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/o/"
+        }
+      ],
+      "answer": "u"
+    },
+    {
+      "id": "jkg-phonics-depth-middle-pen",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "middle-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 3,
+      "instructionKey": "jkg-phonics-depth-middle-pen",
+      "options": [
+        {
+          "id": "e",
+          "label": "/e/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/a/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/i/"
+        }
+      ],
+      "answer": "e"
+    },
+    {
+      "id": "jkg-phonics-depth-middle-big",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "middle-sounds",
+      "ageGroup": "jkg",
+      "difficulty": 3,
+      "instructionKey": "jkg-phonics-depth-middle-big",
+      "options": [
+        {
+          "id": "i",
+          "label": "/i/"
+        },
+        {
+          "id": "wrong-0",
+          "label": "/a/"
+        },
+        {
+          "id": "wrong-1",
+          "label": "/o/"
+        }
+      ],
+      "answer": "i"
+    }
+  ]
+}

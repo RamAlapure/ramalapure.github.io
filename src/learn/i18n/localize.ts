@@ -249,6 +249,27 @@ function localizeDefinition(
       return localizeShapeSelection(definition, language, instruction);
     case 'TRACING':
       return localizeTracing(definition, language, instruction);
+    case 'LETTER_SOUND':
+    case 'WORD_BUILD':
+    case 'NUMBER_LINE':
+    case 'ADDITION':
+    case 'PATTERN_COMPLETE':
+    case 'WORD_SORT':
+    case 'SENTENCE_READ':
+    case 'READ_COMPREHEND':
+    case 'PLACE_VALUE':
+    case 'CLOCK_READ':
+    case 'COIN_COUNT':
+    case 'ODD_ONE_OUT':
+    case 'SORT_CATEGORY':
+    case 'SEQUENCE_ORDER':
+      return { ...definition, instruction };
+    case 'BEGINNING_SOUND':
+      return localizeImageChoice(
+        definition as ActivityAuthoring & { type: 'IMAGE_CHOICE' },
+        language,
+        instruction,
+      );
     default: {
       const unexpected: never = definition;
       return unexpected;

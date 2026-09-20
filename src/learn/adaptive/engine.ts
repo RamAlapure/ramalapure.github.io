@@ -1,15 +1,14 @@
 import type { Activity, SubjectId } from '../app/types';
+import { getActivities, getActivitiesForSubject } from '../curriculum/activities';
+import { normalizeLevel, previousLevel, type LevelId } from '../curriculum/levels';
+import { getSkillPrerequisites } from '../curriculum/skill-graph';
+import { computeSkillMasteryMetrics, getSkillResults, masteryLevel } from '../progress/mastery';
 import { shuffle } from '../curriculum/builders';
-import { getActivitiesForSubject } from '../curriculum/nursery';
 import { SESSION_SIZE } from '../curriculum/session';
 import { buildSessionReason } from '../i18n/session-reasons';
 import { translateUi } from '../i18n/translate';
 import type { LearnLanguage } from '../i18n/types';
-import {
-  formatSkillLabel,
-  masteryPercent,
-  skillKey,
-} from '../progress/mastery';
+import { formatSkillLabel } from '../progress/mastery';
 import type { LearnStore } from '../storage/types';
 import {
   buildActivityAttemptStats,
@@ -17,11 +16,7 @@ import {
   sortByFreshness,
 } from './freshness';
 import { applyDifficultyOverride, getDifficultyMode } from '../storage/preferences';
-import {
-  difficultyDistance,
-  getEffectiveDifficulty,
-  targetDifficultyForMastery,
-} from './difficulty';
+import { activityDifficultyBand, difficultyDistance, targetDifficultyForMastery } from './difficulty';
 
 export interface AdaptiveSessionPlan {
   activities: Activity[];
@@ -37,21 +32,94 @@ interface ScoredActivity {
   priority: number;
 }
 
+function profileLevel(store: LearnStore): LevelId {
+  return normalizeLevel(store.profile?.ageGroup);
+}
+
 function getSkillMastery(store: LearnStore, subjectId: SubjectId, skill: string): {
   percent: number;
   attempts: number;
+  targetDifficulty: number;
 } {
-  const record = store.skills[skillKey(subjectId, skill)];
-  const attempts = record?.attempts ?? 0;
-  const correct = record?.correct ?? 0;
+  const metrics = computeSkillMasteryMetrics(store, subjectId, skill);
   return {
-    percent: masteryPercent(correct, attempts),
-    attempts,
+    percent: metrics.percent,
+    attempts: metrics.attempts,
+    targetDifficulty: metrics.targetDifficulty,
   };
 }
 
-function ageGroupBoost(store: LearnStore): number {
-  return store.profile?.ageGroup === 'class1' ? 1 : 0;
+function levelDifficultyBoost(level: LevelId): number {
+  return level === 'grade1' ? 1 : 0;
+}
+
+function weakSkillsAtLevel(store: LearnStore, level: LevelId): Set<string> {
+  const weak = new Set<string>();
+  const activities = getActivities(level, 'en');
+  for (const activity of activities) {
+    const mastery = getSkillMastery(store, activity.subjectId, activity.skill);
+    if (mastery.attempts > 0 && masteryLevel(mastery.percent) === 'needs-practice') {
+      weak.add(activity.skill);
+    }
+  }
+  return weak;
+}
+
+function findSkillMasteryById(
+  store: LearnStore,
+  skillId: string,
+): { percent: number; attempts: number } {
+  const record = Object.values(store.skills ?? {}).find((entry) => entry.skill === skillId);
+  if (!record) return { percent: 0, attempts: 0 };
+  const metrics = computeSkillMasteryMetrics(store, record.subjectId, skillId);
+  return {
+    percent: metrics.percent,
+    attempts: metrics.attempts,
+  };
+}
+
+function prerequisitesMet(store: LearnStore, level: LevelId, skillId: string): boolean {
+  const prereqs = getSkillPrerequisites(level, skillId);
+  if (prereqs.length === 0) return true;
+  return prereqs.every((prereq) => {
+    const mastery = findSkillMasteryById(store, prereq);
+    return mastery.attempts >= 3 && mastery.percent >= 50;
+  });
+}
+
+function filterByPrerequisites(
+  pool: Activity[],
+  store: LearnStore,
+  level: LevelId,
+): Activity[] {
+  const eligible = pool.filter((activity) => prerequisitesMet(store, level, activity.skill));
+  return eligible.length > 0 ? eligible : pool;
+}
+
+function buildActivityPool(
+  level: LevelId,
+  subjectId: SubjectId,
+  language: LearnLanguage,
+  store: LearnStore,
+): Activity[] {
+  const current = getActivitiesForSubject(level, subjectId, language);
+  const prev = previousLevel(level);
+  let pool = current;
+
+  if (prev) {
+    const weakAtPrev = weakSkillsAtLevel(store, prev);
+    if (weakAtPrev.size > 0) {
+      const remediation = getActivitiesForSubject(prev, subjectId, language).filter((activity) =>
+        weakAtPrev.has(activity.skill),
+      );
+      if (remediation.length > 0) {
+        const seen = new Set(current.map((activity) => activity.id));
+        pool = [...current, ...remediation.filter((activity) => !seen.has(activity.id))];
+      }
+    }
+  }
+
+  return filterByPrerequisites(pool, store, level);
 }
 
 function scoreActivities(
@@ -60,15 +128,21 @@ function scoreActivities(
   store: LearnStore,
   focusSkills: string[],
   attemptStats: ReturnType<typeof buildActivityAttemptStats>,
+  level: LevelId,
 ): ScoredActivity[] {
   const targets = new Map<string, number>();
-  const ageBoost = ageGroupBoost(store);
+  const ageBoost = levelDifficultyBoost(level);
 
   for (const activity of pool) {
     if (!targets.has(activity.skill)) {
       const mastery = getSkillMastery(store, subjectId, activity.skill);
-      let target = targetDifficultyForMastery(mastery.percent, mastery.attempts);
-      if (store.profile?.ageGroup === 'class1' && mastery.percent >= 85) {
+      const skillResults = getSkillResults(store, subjectId, activity.skill);
+      let target = targetDifficultyForMastery(
+        mastery.percent,
+        mastery.attempts,
+        skillResults,
+      );
+      if (level === 'grade1' && mastery.percent >= 85) {
         target = Math.min(4, target + 1);
       }
       target = applyDifficultyOverride(target, getDifficultyMode(store));
@@ -80,13 +154,17 @@ function scoreActivities(
     .map((activity) => {
       const targetDifficulty = targets.get(activity.skill) ?? 2 + ageBoost;
       const distance = difficultyDistance(activity, targetDifficulty);
+      const bandDistance = Math.abs(activityDifficultyBand(activity) - targetDifficulty);
       const isFocus = focusSkills.includes(activity.skill);
       const fresh = freshnessScore(activity.id, attemptStats);
       return {
         activity,
         skill: activity.skill,
         targetDifficulty,
-        priority: fresh * 2 + (isFocus ? distance - 1.5 : distance),
+        priority:
+          fresh * 2 +
+          bandDistance * 1.5 +
+          (isFocus ? distance - 1.5 : distance),
       };
     })
     .sort((left, right) => left.priority - right.priority);
@@ -139,21 +217,21 @@ function pickActivities(
 
 function pickMicroTracing(
   subjectId: SubjectId,
+  level: LevelId,
   store: LearnStore,
   attemptStats: ReturnType<typeof buildActivityAttemptStats>,
 ): Activity | null {
-  const language = store.settings.language ?? 'en';
-  const tracingPool = getActivitiesForSubject('writing', language).filter(
+  const tracingPool = getActivitiesForSubject(level, subjectId, 'en').filter(
     (activity) => activity.type === 'TRACING',
   );
   if (tracingPool.length === 0) return null;
 
   const sorted = sortByFreshness(tracingPool, attemptStats);
-  if (subjectId === 'alphabet') {
-    return sorted.find((activity) => activity.id.includes('letter')) ?? sorted[0] ?? null;
+  if (subjectId === 'literacy') {
+    return sorted.find((activity) => activity.skill.includes('letter') || activity.id.includes('letter')) ?? null;
   }
-  if (subjectId === 'numbers') {
-    return sorted.find((activity) => activity.id.includes('number')) ?? sorted[0] ?? null;
+  if (subjectId === 'numeracy') {
+    return sorted.find((activity) => activity.skill.includes('number') || activity.id.includes('number')) ?? null;
   }
   return null;
 }
@@ -161,15 +239,16 @@ function pickMicroTracing(
 function injectMicroTracing(
   subjectId: SubjectId,
   activities: Activity[],
+  level: LevelId,
   store: LearnStore,
   attemptStats: ReturnType<typeof buildActivityAttemptStats>,
   size: number,
 ): Activity[] {
-  if (subjectId !== 'alphabet' && subjectId !== 'numbers') {
+  if (subjectId !== 'literacy' && subjectId !== 'numeracy') {
     return activities;
   }
 
-  const tracing = pickMicroTracing(subjectId, store, attemptStats);
+  const tracing = pickMicroTracing(subjectId, level, store, attemptStats);
   if (!tracing) return activities;
 
   const withoutTracing = activities.filter((activity) => activity.id !== tracing.id);
@@ -185,8 +264,9 @@ export function buildAdaptiveSubjectSession(
   store: LearnStore,
   size = SESSION_SIZE,
 ): AdaptiveSessionPlan {
-  const language: LearnLanguage = store.settings.language ?? 'en';
-  const pool = getActivitiesForSubject(subjectId, language);
+  const level = profileLevel(store);
+  const language: LearnLanguage = 'en';
+  const pool = buildActivityPool(level, subjectId, language, store);
   if (pool.length === 0) {
     return {
       activities: [],
@@ -209,19 +289,20 @@ export function buildAdaptiveSubjectSession(
     ? weakSkills
     : skills.filter((skill) => getSkillMastery(store, subjectId, skill).percent < 90);
 
-  const scored = scoreActivities(pool, subjectId, store, focusSkills, attemptStats);
+  const scored = scoreActivities(pool, subjectId, store, focusSkills, attemptStats, level);
   const sessionSize = Math.min(size, pool.length);
   let activities = shuffle(
     pickActivities(scored, sessionSize, focusSkills, attemptStats),
   );
-  activities = injectMicroTracing(subjectId, activities, store, attemptStats, sessionSize);
+  activities = injectMicroTracing(subjectId, activities, level, store, attemptStats, sessionSize);
 
   const difficultyMode = getDifficultyMode(store);
   const targetDifficulty = Math.round(
     skills.reduce((sum, skill) => {
       const mastery = getSkillMastery(store, subjectId, skill);
+      const skillResults = getSkillResults(store, subjectId, skill);
       const target = applyDifficultyOverride(
-        targetDifficultyForMastery(mastery.percent, mastery.attempts),
+        targetDifficultyForMastery(mastery.percent, mastery.attempts, skillResults),
         difficultyMode,
       );
       return sum + target;
@@ -235,4 +316,3 @@ export function buildAdaptiveSubjectSession(
     reason: buildSessionReason(language, focusSkills, targetDifficulty, hasFresh),
   };
 }
-

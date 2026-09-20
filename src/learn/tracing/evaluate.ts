@@ -47,24 +47,48 @@ function stayedOnPath(sampled: TracePoint[], path: TracePath): boolean {
   const onPathCount = sampled.filter(
     (point) => minDistanceToSegments(point, path.segments) <= tolerance,
   ).length;
-  const requiredRatio = path.multiStroke ? 0.85 : 0.92;
+  const requiredRatio = path.multiStroke ? 0.78 : 0.9;
   return onPathCount / sampled.length >= requiredRatio;
 }
 
-function guideCoverage(drawn: TracePoint[], path: TracePath): boolean {
+export function coverageRatio(drawn: TracePoint[], path: TracePath): number {
   const tolerance = effectiveTolerance(path);
   const sampledDrawn = drawn.filter(
     (_, index) => index % SAMPLE_STEP === 0 || index === drawn.length - 1,
   );
   const sampledGuide = path.points.filter((_, index) => index % 2 === 0);
-  if (sampledGuide.length === 0) return false;
+  if (sampledGuide.length === 0) return 0;
 
   const covered = sampledGuide.filter((guidePoint) =>
-    sampledDrawn.some((drawnPoint) => distance(drawnPoint, guidePoint) <= tolerance * 1.35),
+    sampledDrawn.some((drawnPoint) => distance(drawnPoint, guidePoint) <= tolerance * 1.4),
   ).length;
 
-  const requiredRatio = path.multiStroke ? 0.6 : 0.7;
-  return covered / sampledGuide.length >= requiredRatio;
+  return covered / sampledGuide.length;
+}
+
+export function segmentCoverage(drawn: TracePoint[], segment: TracePoint[], path: TracePath): number {
+  const tolerance = effectiveTolerance(path) * 1.4;
+  const sampledDrawn = drawn.filter(
+    (_, index) => index % SAMPLE_STEP === 0 || index === drawn.length - 1,
+  );
+  if (segment.length === 0) return 0;
+  const sampledGuide = segment.filter((_, index) => index % 2 === 0);
+  const covered = sampledGuide.filter((guidePoint) =>
+    sampledDrawn.some((drawnPoint) => distance(drawnPoint, guidePoint) <= tolerance),
+  ).length;
+  return covered / sampledGuide.length;
+}
+
+function guideCoverage(drawn: TracePoint[], path: TracePath): boolean {
+  const requiredRatio = path.multiStroke ? 0.52 : 0.68;
+  return coverageRatio(drawn, path) >= requiredRatio;
+}
+
+function startedNearGuide(start: TracePoint, path: TracePath): boolean {
+  const tolerance = effectiveTolerance(path);
+  if (distance(start, path.start) <= tolerance) return true;
+  if (!path.multiStroke) return false;
+  return path.segments.some((segment) => distance(start, segment[0]) <= tolerance);
 }
 
 export interface TraceEvaluation {
@@ -88,19 +112,18 @@ export function evaluateTrace(drawn: TracePoint[], path: TracePath): TraceEvalua
   }
 
   const sampled = drawn.filter((_, index) => index % SAMPLE_STEP === 0 || index === drawn.length - 1);
-  const tolerance = effectiveTolerance(path);
-  const startedNearGuide = distance(sampled[0], path.start) <= tolerance;
+  const startedNear = startedNearGuide(sampled[0], path);
   const endedNearGuide = endedNearPath(sampled[sampled.length - 1], path);
   const onPath = stayedOnPath(sampled, path);
   const coverage = guideCoverage(drawn, path);
 
   const passed = path.multiStroke
-    ? startedNearGuide && onPath && coverage
-    : startedNearGuide && endedNearGuide && onPath;
+    ? startedNear && onPath && coverage
+    : startedNear && endedNearGuide && onPath;
 
   return {
     passed,
-    startedNearGuide,
+    startedNearGuide: startedNear,
     endedNearGuide,
     stayedOnPath: onPath && coverage,
   };

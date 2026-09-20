@@ -8,6 +8,7 @@ import {
 } from '../storage/store';
 import type { ProfileSummary } from '../storage/store';
 import { learnerAvatarEmoji, type LearnerAvatar } from '../storage/profile-avatar';
+import type { LevelId } from '../curriculum/levels';
 import { AvatarPicker } from './AvatarPicker';
 import { GrownUpSettingsSheet } from './GrownUpSettingsSheet';
 
@@ -15,6 +16,8 @@ type WelcomeMode = 'pick' | 'name' | 'new';
 
 interface WelcomeScreenProps {
   profiles: ProfileSummary[];
+  learnerLevel?: LevelId;
+  onLevelChange?: (level: LevelId) => void;
   onConfirmProfile: (profileId: string) => void;
   onSaveName: (profileId: string, name: string, avatar: LearnerAvatar) => void;
   onCreateProfile: (name: string, avatar: LearnerAvatar) => void;
@@ -25,6 +28,8 @@ interface WelcomeScreenProps {
 
 export function WelcomeScreen({
   profiles,
+  learnerLevel,
+  onLevelChange,
   onConfirmProfile,
   onSaveName,
   onCreateProfile,
@@ -116,6 +121,8 @@ export function WelcomeScreen({
 
       {settingsOpen ? (
         <GrownUpSettingsSheet
+          level={learnerLevel}
+          onLevelChange={onLevelChange}
           onClose={() => setSettingsOpen(false)}
           onOpenParentHub={() => {
             setSettingsOpen(false);

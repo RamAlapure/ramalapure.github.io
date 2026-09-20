@@ -1,0 +1,317 @@
+{
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-time-1-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-1-0",
+      "hour": 1,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "1 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 1"
+        },
+        {
+          "id": "wrong-1",
+          "label": "2 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-2-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-2-0",
+      "hour": 2,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "2 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 2"
+        },
+        {
+          "id": "wrong-1",
+          "label": "3 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-3-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-3-0",
+      "hour": 3,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "3 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 3"
+        },
+        {
+          "id": "wrong-1",
+          "label": "4 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-4-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-4-0",
+      "hour": 4,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "4 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 4"
+        },
+        {
+          "id": "wrong-1",
+          "label": "5 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-5-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-5-0",
+      "hour": 5,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "5 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 5"
+        },
+        {
+          "id": "wrong-1",
+          "label": "6 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-6-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-6-0",
+      "hour": 6,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "6 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 6"
+        },
+        {
+          "id": "wrong-1",
+          "label": "7 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-1-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-1-30",
+      "hour": 1,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 1"
+        },
+        {
+          "id": "wrong-0",
+          "label": "1 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 2"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-2-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-2-30",
+      "hour": 2,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 2"
+        },
+        {
+          "id": "wrong-0",
+          "label": "2 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 3"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-3-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-3-30",
+      "hour": 3,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 3"
+        },
+        {
+          "id": "wrong-0",
+          "label": "3 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 4"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-4-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-4-30",
+      "hour": 4,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 4"
+        },
+        {
+          "id": "wrong-0",
+          "label": "4 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 5"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-12-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-12-0",
+      "hour": 12,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "12 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 12"
+        },
+        {
+          "id": "wrong-1",
+          "label": "1 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "skg-time-6-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-time-6-30",
+      "hour": 6,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 6"
+        },
+        {
+          "id": "wrong-0",
+          "label": "6 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 7"
+        }
+      ],
+      "answer": "correct"
+    }
+  ]
+}

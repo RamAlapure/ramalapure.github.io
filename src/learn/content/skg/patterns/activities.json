@@ -1,0 +1,186 @@
+{
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-patterns-ab-colors",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-patterns-ab-colors",
+      "items": [
+        "🔴",
+        "🔵",
+        "🔴",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "blue",
+          "label": "🔵"
+        },
+        {
+          "id": "red",
+          "label": "🔴"
+        },
+        {
+          "id": "green",
+          "label": "🟢"
+        }
+      ],
+      "answer": "blue"
+    },
+    {
+      "id": "skg-patterns-abc-shapes",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-patterns-abc-shapes",
+      "items": [
+        "🔺",
+        "⬜",
+        "🔵",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "tri",
+          "label": "🔺"
+        },
+        {
+          "id": "sq",
+          "label": "⬜"
+        },
+        {
+          "id": "star",
+          "label": "⭐"
+        }
+      ],
+      "answer": "tri"
+    },
+    {
+      "id": "skg-patterns-aabb",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-patterns-aabb",
+      "items": [
+        "🐶",
+        "🐶",
+        "🐱",
+        "🐱",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "dog",
+          "label": "🐶"
+        },
+        {
+          "id": "cat",
+          "label": "🐱"
+        },
+        {
+          "id": "bird",
+          "label": "🐦"
+        }
+      ],
+      "answer": "dog"
+    },
+    {
+      "id": "skg-patterns-grow-number",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-patterns-grow-number",
+      "items": [
+        "2",
+        "4",
+        "6",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "8",
+          "label": "8"
+        },
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        }
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "skg-patterns-size-grow",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-patterns-size-grow",
+      "items": [
+        "🌱",
+        "🌿",
+        "🪴",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "tree",
+          "label": "🌳"
+        },
+        {
+          "id": "seed",
+          "label": "🌰"
+        },
+        {
+          "id": "leaf",
+          "label": "🍃"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "skg-patterns-skip-count",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-patterns-skip-count",
+      "items": [
+        "5",
+        "10",
+        "15",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "20",
+          "label": "20"
+        },
+        {
+          "id": "16",
+          "label": "16"
+        },
+        {
+          "id": "18",
+          "label": "18"
+        }
+      ],
+      "answer": "20"
+    }
+  ]
+}

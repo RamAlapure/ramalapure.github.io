@@ -1,0 +1,31 @@
+{
+  "id": "grade1-cbse",
+  "level": "grade1",
+  "framework": "CBSE",
+  "frameworkReference": "NCF-FS-2022",
+  "label": "Grade 1 — CBSE Foundational Stage",
+  "subjects": ["literacy", "numeracy", "evs", "hindi", "marathi"],
+  "activityPacks": [
+    "numbers/activities.json",
+    "math/activities.json",
+    "reading/activities.json",
+    "writing/activities.json",
+    "reasoning/activities.json",
+    "time/activities.json",
+    "money/activities.json",
+    "hindi/activities.json",
+    "marathi/activities.json"
+  ],
+  "outcomeCodes": [
+    "FS.L1.1",
+    "FS.L1.2",
+    "FS.L1.3",
+    "FS.N1.1",
+    "FS.N1.2",
+    "FS.N1.3",
+    "FS.N1.4",
+    "FS.R1.1",
+    "FS.R1.2",
+    "FS.W1.1"
+  ]
+}

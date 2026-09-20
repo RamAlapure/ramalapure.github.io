@@ -5,6 +5,7 @@ import { getPracticeRecommendations, getSubjectSkillViews, getActivitiesToday, g
 import { getDailyGoal, getEnabledSubjects } from '../storage/preferences';
 import { DEFAULT_LEARNER_NAME } from '../storage/store';
 import { learnerAvatarEmoji, type LearnerAvatar } from '../storage/profile-avatar';
+import type { LevelId } from '../curriculum/levels';
 import type { LearnStore } from '../storage/types';
 import { GrownUpSettingsSheet } from './GrownUpSettingsSheet';
 
@@ -13,8 +14,10 @@ interface HomeScreenProps {
   subjects: Subject[];
   learnerName: string;
   learnerAvatar?: LearnerAvatar;
+  learnerLevel: LevelId;
   lastSubject?: SubjectId;
   onSelectSubject: (subjectId: SubjectId) => void;
+  onLevelChange: (level: LevelId) => void;
   onOpenParentHub: () => void;
 }
 
@@ -27,8 +30,10 @@ export function HomeScreen({
   subjects,
   learnerName,
   learnerAvatar,
+  learnerLevel,
   lastSubject,
   onSelectSubject,
+  onLevelChange,
   onOpenParentHub,
 }: HomeScreenProps) {
   const { language, tUi, tUiDigits, tSubject } = useLearnI18n();
@@ -71,6 +76,8 @@ export function HomeScreen({
 
       {settingsOpen ? (
         <GrownUpSettingsSheet
+          level={learnerLevel}
+          onLevelChange={onLevelChange}
           onClose={() => setSettingsOpen(false)}
           onOpenParentHub={() => {
             setSettingsOpen(false);

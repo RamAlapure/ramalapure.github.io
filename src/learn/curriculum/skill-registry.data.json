@@ -1,0 +1,1639 @@
+[
+  {
+    "id": "addition-within-10",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "addition-within-100",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "addition-within-20",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "animal-recognition",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "animals",
+    "allowedSubjectIds": [
+      "animals"
+    ],
+    "strand": "reasoning",
+    "domain": "World Around Us"
+  },
+  {
+    "id": "animal-sounds",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "animals",
+    "allowedSubjectIds": [
+      "animals"
+    ],
+    "strand": "reasoning",
+    "domain": "World Around Us"
+  },
+  {
+    "id": "beginning-sounds",
+    "levels": [
+      "jkg",
+      "skg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "phonics",
+    "allowedSubjectIds": [
+      "phonics"
+    ],
+    "strand": "literacy",
+    "domain": "Phonics"
+  },
+  {
+    "id": "body-functions",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "body-parts",
+    "levels": [
+      "nursery",
+      "jkg"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "clock-read",
+    "levels": [
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "time",
+    "allowedSubjectIds": [
+      "time"
+    ],
+    "strand": "number",
+    "domain": "Time"
+  },
+  {
+    "id": "coin-count",
+    "levels": [
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "money",
+    "allowedSubjectIds": [
+      "money"
+    ],
+    "strand": "number",
+    "domain": "Money"
+  },
+  {
+    "id": "color-challenge",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "colors",
+    "allowedSubjectIds": [
+      "colors"
+    ],
+    "strand": "reasoning",
+    "domain": "World Around Us"
+  },
+  {
+    "id": "color-recognition",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "colors",
+    "allowedSubjectIds": [
+      "colors"
+    ],
+    "strand": "reasoning",
+    "domain": "World Around Us"
+  },
+  {
+    "id": "community-helpers",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "compare-numbers",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "compare-quantity",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers",
+      "games"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "count-objects",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "count-objects-100",
+    "levels": [
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "count-objects-20",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "cvc-segmentation",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "phonics",
+    "allowedSubjectIds": [
+      "phonics"
+    ],
+    "strand": "literacy",
+    "domain": "Phonics"
+  },
+  {
+    "id": "cvc-spelling",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "words",
+    "allowedSubjectIds": [
+      "words"
+    ],
+    "strand": "literacy",
+    "domain": "Phonics"
+  },
+  {
+    "id": "emotions",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "Social-Emotional"
+  },
+  {
+    "id": "ending-sounds",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "phonics",
+    "allowedSubjectIds": [
+      "phonics"
+    ],
+    "strand": "literacy",
+    "domain": "Phonics"
+  },
+  {
+    "id": "environment",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-cleanliness",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-day-cycle",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-day-night",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-food-chain",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-habitat",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-living-nonliving",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-nature",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-reading",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Reading"
+  },
+  {
+    "id": "evs-recycle",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-science-basics",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-seasons",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "evs-seasons-order",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "five-senses",
+    "levels": [
+      "nursery",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning",
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "grammar-basics",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "hindi-letter-recognition",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "hindi",
+    "allowedSubjectIds": [
+      "hindi"
+    ],
+    "strand": "literacy",
+    "domain": "Hindi"
+  },
+  {
+    "id": "hindi-reading",
+    "levels": [
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "hindi",
+    "allowedSubjectIds": [
+      "hindi"
+    ],
+    "strand": "literacy",
+    "domain": "Hindi"
+  },
+  {
+    "id": "hindi-reading-inference",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "hindi",
+    "allowedSubjectIds": [
+      "hindi"
+    ],
+    "strand": "literacy",
+    "domain": "Hindi"
+  },
+  {
+    "id": "hindi-tracing",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "hindi",
+    "allowedSubjectIds": [
+      "hindi"
+    ],
+    "strand": "literacy",
+    "domain": "Hindi"
+  },
+  {
+    "id": "hindi-vocabulary",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "hindi",
+    "allowedSubjectIds": [
+      "hindi"
+    ],
+    "strand": "literacy",
+    "domain": "Hindi"
+  },
+  {
+    "id": "hindi-word-match",
+    "levels": [
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "hindi",
+    "allowedSubjectIds": [
+      "hindi"
+    ],
+    "strand": "literacy",
+    "domain": "Hindi"
+  },
+  {
+    "id": "letter-recognition",
+    "levels": [
+      "nursery",
+      "jkg"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "alphabet",
+    "allowedSubjectIds": [
+      "alphabet"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "letter-sounds",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "phonics",
+    "allowedSubjectIds": [
+      "phonics"
+    ],
+    "strand": "literacy",
+    "domain": "Phonics"
+  },
+  {
+    "id": "marathi-letter-recognition",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "marathi",
+    "allowedSubjectIds": [
+      "marathi"
+    ],
+    "strand": "literacy",
+    "domain": "Marathi"
+  },
+  {
+    "id": "marathi-reading",
+    "levels": [
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "marathi",
+    "allowedSubjectIds": [
+      "marathi"
+    ],
+    "strand": "literacy",
+    "domain": "Marathi"
+  },
+  {
+    "id": "marathi-reading-inference",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "marathi",
+    "allowedSubjectIds": [
+      "marathi"
+    ],
+    "strand": "literacy",
+    "domain": "Marathi"
+  },
+  {
+    "id": "marathi-tracing",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "marathi",
+    "allowedSubjectIds": [
+      "marathi"
+    ],
+    "strand": "literacy",
+    "domain": "Marathi"
+  },
+  {
+    "id": "marathi-vocabulary",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "marathi",
+    "allowedSubjectIds": [
+      "marathi"
+    ],
+    "strand": "literacy",
+    "domain": "Marathi"
+  },
+  {
+    "id": "marathi-word-match",
+    "levels": [
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "marathi",
+    "allowedSubjectIds": [
+      "marathi"
+    ],
+    "strand": "literacy",
+    "domain": "Marathi"
+  },
+  {
+    "id": "matching-pairs",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "measurement-capacity",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "Measurement"
+  },
+  {
+    "id": "measurement-compare",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "Measurement"
+  },
+  {
+    "id": "measurement-length",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "Measurement"
+  },
+  {
+    "id": "measurement-weight",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "Measurement"
+  },
+  {
+    "id": "memory-pairs",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "middle-sounds",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "phonics",
+    "allowedSubjectIds": [
+      "phonics"
+    ],
+    "strand": "literacy",
+    "domain": "Phonics"
+  },
+  {
+    "id": "missing-addend",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "missing-addend-100",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "money-change",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "money",
+    "allowedSubjectIds": [
+      "money"
+    ],
+    "strand": "number",
+    "domain": "Money"
+  },
+  {
+    "id": "money-shopping",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "money",
+    "allowedSubjectIds": [
+      "money"
+    ],
+    "strand": "number",
+    "domain": "Money"
+  },
+  {
+    "id": "number-between",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "number-between-100",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "number-between-20",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "number-bonds",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "number-line-100",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "number-line-20",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "number-sequence",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "number-sequence-100",
+    "levels": [
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers",
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "number-sequence-20",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "odd-even",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "odd-one-out",
+    "levels": [
+      "jkg",
+      "skg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning",
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "opposites",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "pattern-complete",
+    "levels": [
+      "jkg",
+      "skg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "patterns",
+    "allowedSubjectIds": [
+      "patterns"
+    ],
+    "strand": "reasoning",
+    "domain": "Patterns"
+  },
+  {
+    "id": "picture-to-letter",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "alphabet",
+    "allowedSubjectIds": [
+      "alphabet"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "place-value",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "place-value-100",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "read-comprehend",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "reading-comprehension",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Reading"
+  },
+  {
+    "id": "reading-inference",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Reading"
+  },
+  {
+    "id": "reading-sentences",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Reading"
+  },
+  {
+    "id": "reasoning-grade1",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "safety",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "EVS"
+  },
+  {
+    "id": "sel-friendship",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "Social-Emotional"
+  },
+  {
+    "id": "sel-patience",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "Social-Emotional"
+  },
+  {
+    "id": "sel-problem-solving",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "Social-Emotional"
+  },
+  {
+    "id": "sel-social",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "Social-Emotional"
+  },
+  {
+    "id": "sentence-construction",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Reading"
+  },
+  {
+    "id": "sentence-order",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "words",
+    "allowedSubjectIds": [
+      "words"
+    ],
+    "strand": "literacy",
+    "domain": "Reading"
+  },
+  {
+    "id": "sentence-read",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Reading"
+  },
+  {
+    "id": "sequence-order",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "shape-matching",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "shapes",
+    "allowedSubjectIds": [
+      "shapes"
+    ],
+    "strand": "reasoning",
+    "domain": "Shapes & Space"
+  },
+  {
+    "id": "shape-patterns",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "patterns",
+    "allowedSubjectIds": [
+      "patterns"
+    ],
+    "strand": "reasoning",
+    "domain": "Shapes & Space"
+  },
+  {
+    "id": "shape-recognition",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "shapes",
+    "allowedSubjectIds": [
+      "shapes"
+    ],
+    "strand": "reasoning",
+    "domain": "Shapes & Space"
+  },
+  {
+    "id": "shape-sorting",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "shapes",
+    "allowedSubjectIds": [
+      "shapes"
+    ],
+    "strand": "reasoning",
+    "domain": "Shapes & Space"
+  },
+  {
+    "id": "sight-words",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "sort-category",
+    "levels": [
+      "jkg",
+      "skg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning",
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "sort-size",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "General"
+  },
+  {
+    "id": "spatial-language",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "Shapes & Space"
+  },
+  {
+    "id": "spatial-position",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "Shapes & Space"
+  },
+  {
+    "id": "story-comprehension",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "words",
+    "allowedSubjectIds": [
+      "words"
+    ],
+    "strand": "literacy",
+    "domain": "Reading"
+  },
+  {
+    "id": "subitizing",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "subtraction-within-100",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "subtraction-within-20",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "synonyms",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "ten-frame",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "tracing-letters",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "writing",
+    "allowedSubjectIds": [
+      "writing"
+    ],
+    "strand": "writing",
+    "domain": "Writing"
+  },
+  {
+    "id": "tracing-numbers",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "writing",
+    "allowedSubjectIds": [
+      "writing"
+    ],
+    "strand": "writing",
+    "domain": "Writing"
+  },
+  {
+    "id": "tracing-patterns",
+    "levels": [
+      "nursery",
+      "jkg"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "writing",
+    "allowedSubjectIds": [
+      "writing"
+    ],
+    "strand": "writing",
+    "domain": "Writing"
+  },
+  {
+    "id": "tracing-shapes",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "writing",
+    "allowedSubjectIds": [
+      "writing"
+    ],
+    "strand": "writing",
+    "domain": "Writing"
+  },
+  {
+    "id": "vocabulary-food",
+    "levels": [
+      "nursery",
+      "jkg"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "World Around Us"
+  },
+  {
+    "id": "vocabulary-objects",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "World Around Us"
+  },
+  {
+    "id": "vocabulary-toys",
+    "levels": [
+      "nursery",
+      "jkg"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "World Around Us"
+  },
+  {
+    "id": "vocabulary-vehicles",
+    "levels": [
+      "nursery",
+      "jkg"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "games",
+    "allowedSubjectIds": [
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "World Around Us"
+  },
+  {
+    "id": "vowel-sounds",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "phonics",
+    "allowedSubjectIds": [
+      "phonics"
+    ],
+    "strand": "literacy",
+    "domain": "Phonics"
+  },
+  {
+    "id": "word-building",
+    "levels": [
+      "jkg",
+      "skg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "words",
+    "allowedSubjectIds": [
+      "words"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "word-picture-match",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "words",
+    "allowedSubjectIds": [
+      "words"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "word-picture-memory",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "words",
+    "allowedSubjectIds": [
+      "words"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "word-problems",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reading",
+    "allowedSubjectIds": [
+      "reading"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "word-sort",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "words",
+    "allowedSubjectIds": [
+      "words"
+    ],
+    "strand": "literacy",
+    "domain": "Literacy"
+  },
+  {
+    "id": "writing-fluency",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "writing",
+    "allowedSubjectIds": [
+      "writing"
+    ],
+    "strand": "writing",
+    "domain": "Writing"
+  }
+]

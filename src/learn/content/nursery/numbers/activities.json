@@ -119,9 +119,18 @@
       "ageGroup": "nursery",
       "difficulty": 3,
       "options": [
-        { "id": "4", "label": "4" },
-        { "id": "6", "label": "6" },
-        { "id": "8", "label": "8" }
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        }
       ],
       "answer": "6",
       "instructionKey": "numbers-next-after-5"
@@ -134,12 +143,918 @@
       "ageGroup": "nursery",
       "difficulty": 3,
       "options": [
-        { "id": "few", "label": "2 apples", "image": "🍎🍎" },
-        { "id": "more", "label": "5 apples", "image": "🍎🍎🍎🍎🍎" },
-        { "id": "same", "label": "3 apples", "image": "🍎🍎🍎" }
+        {
+          "id": "few",
+          "label": "2 apples",
+          "image": "🍎🍎"
+        },
+        {
+          "id": "more",
+          "label": "5 apples",
+          "image": "🍎🍎🍎🍎🍎"
+        },
+        {
+          "id": "same",
+          "label": "3 apples",
+          "image": "🍎🍎🍎"
+        }
       ],
       "answer": "more",
       "instructionKey": "numbers-compare-more"
+    },
+    {
+      "id": "numbers-next-after-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-after-1",
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "numbers-next-after-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-after-2",
+      "options": [
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "numbers-next-after-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-after-3",
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        }
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "numbers-next-after-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-after-4",
+      "options": [
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        }
+      ],
+      "answer": "5"
+    },
+    {
+      "id": "numbers-next-after-6",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-after-6",
+      "options": [
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        }
+      ],
+      "answer": "7"
+    },
+    {
+      "id": "numbers-next-after-7",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-after-7",
+      "options": [
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        },
+        {
+          "id": "9",
+          "label": "9"
+        }
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "numbers-next-after-8",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-after-8",
+      "options": [
+        {
+          "id": "8",
+          "label": "8"
+        },
+        {
+          "id": "9",
+          "label": "9"
+        },
+        {
+          "id": "10",
+          "label": "10"
+        }
+      ],
+      "answer": "9"
+    },
+    {
+      "id": "numbers-next-after-9",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-after-9",
+      "options": [
+        {
+          "id": "9",
+          "label": "9"
+        },
+        {
+          "id": "10",
+          "label": "10"
+        },
+        {
+          "id": "11",
+          "label": "11"
+        }
+      ],
+      "answer": "10"
+    },
+    {
+      "id": "numbers-compare-stars",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "compare-quantity",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-compare-stars",
+      "options": [
+        {
+          "id": "few",
+          "label": "Few stars",
+          "image": "⭐⭐"
+        },
+        {
+          "id": "more",
+          "label": "More stars",
+          "image": "⭐⭐⭐⭐⭐"
+        },
+        {
+          "id": "same",
+          "label": "Some stars",
+          "image": "⭐⭐⭐⭐"
+        }
+      ],
+      "answer": "more"
+    },
+    {
+      "id": "numbers-compare-balls",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "compare-quantity",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-compare-balls",
+      "options": [
+        {
+          "id": "few",
+          "label": "Few balls",
+          "image": "⚽⚽"
+        },
+        {
+          "id": "more",
+          "label": "More balls",
+          "image": "⚽⚽⚽⚽"
+        },
+        {
+          "id": "same",
+          "label": "Some balls",
+          "image": "⚽⚽⚽⚽"
+        }
+      ],
+      "answer": "more"
+    },
+    {
+      "id": "numbers-compare-flowers",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "compare-quantity",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-compare-flowers",
+      "options": [
+        {
+          "id": "few",
+          "label": "Few flowers",
+          "image": "🌸🌸🌸"
+        },
+        {
+          "id": "more",
+          "label": "More flowers",
+          "image": "🌸🌸🌸🌸🌸🌸"
+        },
+        {
+          "id": "same",
+          "label": "Some flowers",
+          "image": "🌸🌸🌸🌸🌸🌸"
+        }
+      ],
+      "answer": "more"
+    },
+    {
+      "id": "numbers-compare-fish",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "compare-quantity",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-compare-fish",
+      "options": [
+        {
+          "id": "few",
+          "label": "Few fish",
+          "image": "🐟"
+        },
+        {
+          "id": "more",
+          "label": "More fish",
+          "image": "🐟🐟🐟🐟🐟"
+        },
+        {
+          "id": "same",
+          "label": "Some fish",
+          "image": "🐟🐟"
+        }
+      ],
+      "answer": "more"
+    },
+    {
+      "id": "numbers-compare-cookies",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "compare-quantity",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-compare-cookies",
+      "options": [
+        {
+          "id": "few",
+          "label": "Few cookies",
+          "image": "🍪🍪"
+        },
+        {
+          "id": "more",
+          "label": "More cookies",
+          "image": "🍪🍪🍪🍪"
+        },
+        {
+          "id": "same",
+          "label": "Some cookies",
+          "image": "🍪🍪🍪🍪"
+        }
+      ],
+      "answer": "more"
+    },
+    {
+      "id": "numbers-next-before-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-before-2",
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "1"
+    },
+    {
+      "id": "numbers-next-before-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-before-3",
+      "options": [
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "1",
+          "label": "1"
+        }
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "numbers-next-before-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-before-4",
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "numbers-next-before-5",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-before-5",
+      "options": [
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "numbers-next-before-6",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-before-6",
+      "options": [
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        }
+      ],
+      "answer": "5"
+    },
+    {
+      "id": "numbers-next-before-7",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-before-7",
+      "options": [
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        }
+      ],
+      "answer": "6"
+    },
+    {
+      "id": "numbers-next-before-8",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-before-8",
+      "options": [
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        }
+      ],
+      "answer": "7"
+    },
+    {
+      "id": "numbers-next-before-9",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-before-9",
+      "options": [
+        {
+          "id": "8",
+          "label": "8"
+        },
+        {
+          "id": "9",
+          "label": "9"
+        },
+        {
+          "id": "7",
+          "label": "7"
+        }
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "numbers-next-before-10",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-next-before-10",
+      "options": [
+        {
+          "id": "9",
+          "label": "9"
+        },
+        {
+          "id": "10",
+          "label": "10"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        }
+      ],
+      "answer": "9"
+    },
+    {
+      "id": "numbers-between-1-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-between",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-between-1-3",
+      "options": [
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "numbers-between-2-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-between",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-between-2-4",
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "numbers-between-3-5",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-between",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-between-3-5",
+      "options": [
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        }
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "numbers-between-4-6",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-between",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-between-4-6",
+      "options": [
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        }
+      ],
+      "answer": "5"
+    },
+    {
+      "id": "numbers-between-5-7",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-between",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-between-5-7",
+      "options": [
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "7",
+          "label": "7"
+        }
+      ],
+      "answer": "6"
+    },
+    {
+      "id": "numbers-between-6-8",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-between",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-between-6-8",
+      "options": [
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        }
+      ],
+      "answer": "7"
+    },
+    {
+      "id": "numbers-between-7-9",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-between",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-between-7-9",
+      "options": [
+        {
+          "id": "8",
+          "label": "8"
+        },
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "9",
+          "label": "9"
+        }
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "numbers-between-8-10",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-between",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "numbers-between-8-10",
+      "options": [
+        {
+          "id": "9",
+          "label": "9"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        },
+        {
+          "id": "10",
+          "label": "10"
+        }
+      ],
+      "answer": "9"
+    },
+    {
+      "id": "numbers-next-after-10",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "number-sequence",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-next-after-10",
+      "options": [
+        {
+          "id": "10",
+          "label": "10"
+        },
+        {
+          "id": "11",
+          "label": "11"
+        },
+        {
+          "id": "12",
+          "label": "12"
+        }
+      ],
+      "answer": "11"
+    },
+    {
+      "id": "numbers-depth-subitize-1",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "subitizing",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "numbers-depth-subitize-1",
+      "options": [
+        {
+          "id": "1",
+          "label": "1",
+          "image": "⚫"
+        },
+        {
+          "id": "wrong-0",
+          "label": "2",
+          "image": "❓"
+        },
+        {
+          "id": "wrong-1",
+          "label": "5",
+          "image": "❔"
+        }
+      ],
+      "answer": "1"
+    },
+    {
+      "id": "numbers-depth-subitize-2",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "subitizing",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "numbers-depth-subitize-2",
+      "options": [
+        {
+          "id": "2",
+          "label": "2",
+          "image": "⚫⚫"
+        },
+        {
+          "id": "wrong-0",
+          "label": "3",
+          "image": "❓"
+        },
+        {
+          "id": "wrong-1",
+          "label": "1",
+          "image": "❔"
+        }
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "numbers-depth-subitize-3",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "subitizing",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "numbers-depth-subitize-3",
+      "options": [
+        {
+          "id": "3",
+          "label": "3",
+          "image": "⚫⚫⚫"
+        },
+        {
+          "id": "wrong-0",
+          "label": "4",
+          "image": "❓"
+        },
+        {
+          "id": "wrong-1",
+          "label": "2",
+          "image": "❔"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "numbers-depth-subitize-4",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "subitizing",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-depth-subitize-4",
+      "options": [
+        {
+          "id": "4",
+          "label": "4",
+          "image": "⚫⚫⚫⚫"
+        },
+        {
+          "id": "wrong-0",
+          "label": "5",
+          "image": "❓"
+        },
+        {
+          "id": "wrong-1",
+          "label": "3",
+          "image": "❔"
+        }
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "numbers-depth-subitize-5",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "subitizing",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "numbers-depth-subitize-5",
+      "options": [
+        {
+          "id": "5",
+          "label": "5",
+          "image": "⚫⚫⚫⚫⚫"
+        },
+        {
+          "id": "wrong-0",
+          "label": "1",
+          "image": "❓"
+        },
+        {
+          "id": "wrong-1",
+          "label": "4",
+          "image": "❔"
+        }
+      ],
+      "answer": "5"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LEVELS, levelLabelKey, normalizeLevel, type LevelId } from '../../../curriculum/levels';
 import { useLearnI18n } from '../../../context/LearnI18nContext';
 import type { LearnerAvatar } from '../../../storage/profile-avatar';
 import {
@@ -34,13 +35,13 @@ export function LearnersPanel({
   const { tUi } = useLearnI18n();
   const defaultName = tUi('profile.defaultName');
   const [nameDraft, setNameDraft] = useState(store.profile?.name ?? defaultName);
-  const [ageGroupDraft, setAgeGroupDraft] = useState<AgeGroup>(
-    store.profile?.ageGroup === 'class1' ? 'class1' : 'nursery',
+  const [ageGroupDraft, setAgeGroupDraft] = useState<LevelId>(
+    normalizeLevel(store.profile?.ageGroup),
   );
   const [avatarDraft, setAvatarDraft] = useState<LearnerAvatar>(store.profile?.avatar ?? 'boy');
   const [adding, setAdding] = useState(startInAddMode);
   const [newChildName, setNewChildName] = useState('');
-  const [newChildAgeGroup, setNewChildAgeGroup] = useState<AgeGroup>('nursery');
+  const [newChildAgeGroup, setNewChildAgeGroup] = useState<LevelId>('nursery');
   const [newChildAvatar, setNewChildAvatar] = useState<LearnerAvatar>('boy');
   const [saveMessage, setSaveMessage] = useState('');
   const [addError, setAddError] = useState('');
@@ -49,7 +50,7 @@ export function LearnersPanel({
 
   useEffect(() => {
     setNameDraft(store.profile?.name ?? defaultName);
-    setAgeGroupDraft(store.profile?.ageGroup === 'class1' ? 'class1' : 'nursery');
+    setAgeGroupDraft(normalizeLevel(store.profile?.ageGroup));
     setAvatarDraft(store.profile?.avatar ?? 'boy');
     setConfirmDelete(false);
     setDeleteNameDraft('');
@@ -137,15 +138,15 @@ export function LearnersPanel({
             className="learn-text-input"
             value={ageGroupDraft}
             onChange={(event) => {
-              setAgeGroupDraft(event.target.value as AgeGroup);
+              setAgeGroupDraft(event.target.value as LevelId);
               setSaveMessage('');
             }}
           >
-            <option value="nursery">{tUi('parent.ageNursery')}</option>
-            <option value="class1">{tUi('parent.ageClass1')}</option>
+            {LEVELS.map((level) => (
+              <option key={level} value={level}>{tUi(levelLabelKey(level))}</option>
+            ))}
           </select>
         </label>
-        <p className="learn-subtitle">{tUi('parent.ageClass1Note')}</p>
         <button type="button" className="learn-btn learn-form-action" onClick={saveProfile}>
           {tUi('parent.save')}
         </button>
@@ -181,10 +182,11 @@ export function LearnersPanel({
                   id="new-child-age"
                   className="learn-text-input"
                   value={newChildAgeGroup}
-                  onChange={(event) => setNewChildAgeGroup(event.target.value as AgeGroup)}
+                  onChange={(event) => setNewChildAgeGroup(event.target.value as LevelId)}
                 >
-                  <option value="nursery">{tUi('parent.ageNursery')}</option>
-                  <option value="class1">{tUi('parent.ageClass1')}</option>
+                  {LEVELS.map((level) => (
+                    <option key={level} value={level}>{tUi(levelLabelKey(level))}</option>
+                  ))}
                 </select>
               </label>
               {addError ? <p className="learn-form-error" role="alert">{addError}</p> : null}

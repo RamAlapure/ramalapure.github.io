@@ -4,23 +4,10 @@ export type TracePatternId =
   | 'curve'
   | 'circle'
   | 'zigzag'
-  | 'letter-a'
-  | 'letter-b'
-  | 'number-1'
-  | 'number-2'
   | 'shape-triangle'
-  | 'devanagari-a'
-  | 'devanagari-b'
-  | 'devanagari-c'
-  | 'devanagari-d'
-  | 'devanagari-e'
-  | 'devanagari-f'
-  | 'devanagari-g'
-  | 'devanagari-h'
-  | 'devanagari-i'
-  | 'devanagari-j'
-  | 'devanagari-1'
-  | 'devanagari-2';
+  | `letter-${string}`
+  | `number-${string}`
+  | `devanagari-${string}`;
 
 export interface TracePoint {
   x: number;

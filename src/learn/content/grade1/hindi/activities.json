@@ -1,0 +1,1121 @@
+{
+  "ageGroup": "grade1",
+  "activities": [
+    {
+      "id": "grade1-hindi-letter-a",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-a",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        },
+        {
+          "id": "i",
+          "label": "इ"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "grade1-hindi-picture-a",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-a",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        },
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "grade1-hindi-letter-aa",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-aa",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आ"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "i",
+          "label": "इ"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "grade1-hindi-picture-aa",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-aa",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "grade1-hindi-letter-i",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-i",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "i",
+          "label": "इ"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "grade1-hindi-picture-i",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-i",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "grade1-hindi-letter-ee",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-ee",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ई"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "grade1-hindi-picture-ee",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-ee",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ईख",
+          "image": "🎋"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "grade1-hindi-letter-ka",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-ka",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ka",
+          "label": "क"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "grade1-hindi-picture-ka",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-ka",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ka",
+          "label": "कमल",
+          "image": "🪷"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "grade1-hindi-letter-ga",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-ga",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ga",
+          "label": "ग"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ga"
+    },
+    {
+      "id": "grade1-hindi-picture-ga",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-ga",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ga",
+          "label": "गमला",
+          "image": "🪴"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ga"
+    },
+    {
+      "id": "grade1-hindi-letter-ja",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-ja",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ja",
+          "label": "ज"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ja"
+    },
+    {
+      "id": "grade1-hindi-picture-ja",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-ja",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ja",
+          "label": "जहाज",
+          "image": "🚢"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ja"
+    },
+    {
+      "id": "grade1-hindi-letter-da",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-da",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "da",
+          "label": "द"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "da"
+    },
+    {
+      "id": "grade1-hindi-picture-da",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-da",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "da",
+          "label": "दवा",
+          "image": "💊"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "da"
+    },
+    {
+      "id": "grade1-hindi-letter-ba",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-ba",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ba",
+          "label": "ब"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ba"
+    },
+    {
+      "id": "grade1-hindi-picture-ba",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-ba",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ba",
+          "label": "बकरी",
+          "image": "🐐"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ba"
+    },
+    {
+      "id": "grade1-hindi-letter-ha",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-letter-ha",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ha",
+          "label": "ह"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ha"
+    },
+    {
+      "id": "grade1-hindi-picture-ha",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-picture-ha",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ha",
+          "label": "हाथी",
+          "image": "🐘"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ha"
+    },
+    {
+      "id": "grade1-hindi-match-letters",
+      "type": "MATCHING",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-match-letters",
+      "outcomeCode": "FS.L1.1",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "अ",
+          "right": "अनार"
+        },
+        {
+          "id": "aa",
+          "left": "आ",
+          "right": "आम"
+        },
+        {
+          "id": "i",
+          "left": "इ",
+          "right": "इमली"
+        },
+        {
+          "id": "ee",
+          "left": "ई",
+          "right": "ईख"
+        }
+      ]
+    },
+    {
+      "id": "grade1-hindi-trace-a",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-trace-a",
+      "outcomeCode": "FS.W1.1",
+      "patternId": "devanagari-a",
+      "displayLabel": "अ"
+    },
+    {
+      "id": "grade1-hindi-trace-aa",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-trace-aa",
+      "outcomeCode": "FS.W1.1",
+      "patternId": "devanagari-aa",
+      "displayLabel": "आ"
+    },
+    {
+      "id": "grade1-hindi-trace-i",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-trace-i",
+      "outcomeCode": "FS.W1.1",
+      "patternId": "devanagari-ishort",
+      "displayLabel": "इ"
+    },
+    {
+      "id": "grade1-hindi-trace-ee",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-trace-ee",
+      "outcomeCode": "FS.W1.1",
+      "patternId": "devanagari-ee",
+      "displayLabel": "ई"
+    },
+    {
+      "id": "grade1-hindi-trace-ka",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-trace-ka",
+      "outcomeCode": "FS.W1.1",
+      "patternId": "devanagari-ka",
+      "displayLabel": "क"
+    },
+    {
+      "id": "grade1-hindi-trace-ga",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-trace-ga",
+      "outcomeCode": "FS.W1.1",
+      "patternId": "devanagari-ga",
+      "displayLabel": "ग"
+    },
+    {
+      "id": "grade1-hindi-vocab-apple",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-vocab-apple",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        },
+        {
+          "id": "cat",
+          "label": "बिल्ली",
+          "image": "🐱"
+        }
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "grade1-hindi-vocab-ball",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-vocab-ball",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "cat",
+          "label": "बिल्ली",
+          "image": "🐱"
+        }
+      ],
+      "answer": "ball"
+    },
+    {
+      "id": "grade1-hindi-vocab-cat",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-vocab-cat",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "cat",
+          "label": "बिल्ली",
+          "image": "🐱"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        }
+      ],
+      "answer": "cat"
+    },
+    {
+      "id": "grade1-hindi-vocab-water",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-vocab-water",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "water",
+          "label": "पानी",
+          "image": "💧"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        }
+      ],
+      "answer": "water"
+    },
+    {
+      "id": "grade1-hindi-vocab-sun",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-vocab-sun",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "sun",
+          "label": "सूरज",
+          "image": "☀️"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        }
+      ],
+      "answer": "sun"
+    },
+    {
+      "id": "grade1-hindi-vocab-tree",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "grade1",
+      "difficulty": 1,
+      "instructionKey": "grade1-hindi-vocab-tree",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "tree",
+          "label": "पेड़",
+          "image": "🌳"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "grade1-hindi-sentence-sun",
+      "type": "SENTENCE_READ",
+      "subjectId": "hindi",
+      "skill": "hindi-reading",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-sentence-sun",
+      "outcomeCode": "FS.L1.1",
+      "sentence": "सूरज सुबह चमकता है।",
+      "options": [
+        {
+          "id": "sun",
+          "label": "सूरज",
+          "image": "☀️"
+        },
+        {
+          "id": "moon",
+          "label": "चाँद",
+          "image": "🌙"
+        },
+        {
+          "id": "rain",
+          "label": "बारिश",
+          "image": "🌧️"
+        }
+      ],
+      "answer": "sun"
+    },
+    {
+      "id": "grade1-hindi-comp-tree",
+      "type": "READ_COMPREHEND",
+      "subjectId": "hindi",
+      "skill": "hindi-reading",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-hindi-comp-tree",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "राम ने एक पेड़ लगाया।",
+        "वह हर दिन उस पेड़ को पानी देता है।",
+        "पेड़ बड़ा होकर छाया देता है।"
+      ],
+      "question": "राम पेड़ को क्या देता है?",
+      "options": [
+        {
+          "id": "water",
+          "label": "पानी"
+        },
+        {
+          "id": "stone",
+          "label": "पत्थर"
+        },
+        {
+          "id": "fire",
+          "label": "आग"
+        }
+      ],
+      "answer": "water"
+    },
+    {
+      "id": "grade1-hindi-word-a",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-word-a",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        },
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "grade1-hindi-word-aa",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-word-aa",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "grade1-hindi-word-i",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-word-i",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "grade1-hindi-word-ee",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-word-ee",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ईख",
+          "image": "🎋"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "grade1-hindi-word-ka",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-word-ka",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ka",
+          "label": "कमल",
+          "image": "🪷"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "grade1-hindi-word-ga",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-word-ga",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ga",
+          "label": "गमला",
+          "image": "🪴"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ga"
+    },
+    {
+      "id": "grade1-hindi-word-ja",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-word-ja",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "ja",
+          "label": "जहाज",
+          "image": "🚢"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ja"
+    },
+    {
+      "id": "grade1-hindi-word-da",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-hindi-word-da",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "da",
+          "label": "दवा",
+          "image": "💊"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "da"
+    },
+    {
+      "id": "grade1-hindi-inference-rain",
+      "type": "READ_COMPREHEND",
+      "subjectId": "hindi",
+      "skill": "hindi-reading-inference",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-hindi-inference-rain",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "रीया ने बादल देखे।",
+        "वह घर से निकलने से पहले छाता ले गई।",
+        "जल्द ही बारिश शुरू हो गई।"
+      ],
+      "options": [
+        {
+          "id": "rain",
+          "label": "क्योंकि बारिश हो सकती थी"
+        },
+        {
+          "id": "hot",
+          "label": "क्योंकि गर्मी थी"
+        },
+        {
+          "id": "party",
+          "label": "क्योंकि पार्टी थी"
+        }
+      ],
+      "answer": "rain"
+    }
+  ]
+}

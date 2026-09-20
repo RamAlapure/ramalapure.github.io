@@ -1,0 +1,28 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { getCurriculumPack, getPacksForLevel } from './index';
+
+const contentRoot = join(process.cwd(), 'src', 'learn', 'content', 'grade1');
+
+describe('curriculum packs', () => {
+  it('registers the CBSE grade 1 pack', () => {
+    const pack = getCurriculumPack('grade1-cbse');
+    expect(pack?.framework).toBe('CBSE');
+    expect(pack?.level).toBe('grade1');
+    expect(pack?.outcomeCodes.length).toBeGreaterThan(0);
+  });
+
+  it('lists grade 1 packs by level', () => {
+    expect(getPacksForLevel('grade1').map((pack) => pack.id)).toContain('grade1-cbse');
+    expect(getPacksForLevel('nursery')).toHaveLength(0);
+  });
+
+  it('manifest activity packs exist on disk', () => {
+    const pack = getCurriculumPack('grade1-cbse');
+    expect(pack?.activityPacks.length).toBeGreaterThan(0);
+    for (const relativePath of pack?.activityPacks ?? []) {
+      expect(existsSync(join(contentRoot, relativePath))).toBe(true);
+    }
+  });
+});

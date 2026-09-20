@@ -1,10 +1,11 @@
 import type { SubjectId } from '../app/types';
-import { subjects } from '../curriculum/subjects';
+import { normalizeLevel } from '../curriculum/levels';
+import { getSubjectsForLevel, subjects } from '../curriculum/subjects';
 import { SESSION_SIZE } from '../curriculum/session';
 import { localizeCount } from '../i18n/digits';
 import { localeTag, translateSkill, translateSubject } from '../i18n/translate';
 import type { LearnLanguage } from '../i18n/types';
-import { getLocalizedSkillsNeedingPractice, masteryPercent } from '../progress/mastery';
+import { computeSkillMasteryMetrics, getLocalizedSkillsNeedingPractice } from '../progress/mastery';
 import type { ActivityResult, LearnStore } from '../storage/types';
 import { localDateKey } from '../storage/dates';
 import { renderStars } from '../rewards/stars';
@@ -473,14 +474,20 @@ export interface SubjectMasteryRow {
 
 export function getSubjectMastery(store: LearnStore, language: LearnLanguage): SubjectMasteryRow[] {
   const sessions = store.sessions ?? { bySubject: {} };
-  return subjects.map((subject) => {
+  const level = normalizeLevel(store.profile?.ageGroup);
+  const levelSubjects = getSubjectsForLevel(level);
+  const levelSessions = sessions.bySubject[level] ?? {};
+  return levelSubjects.map((subject) => {
     const skills = Object.values(store.skills ?? {}).filter((skill) => skill.subjectId === subject.id);
     const averageMastery =
       skills.length === 0
         ? 0
         : Math.round(
-            skills.reduce((sum, skill) => sum + masteryPercent(skill.correct, skill.attempts), 0) /
-              skills.length,
+            skills.reduce(
+              (sum, skill) =>
+                sum + computeSkillMasteryMetrics(store, skill.subjectId, skill.skill).percent,
+              0,
+            ) / skills.length,
           );
     const stars = subjectStarRating(store, subject.id);
     const lastPracticedAt = skills
@@ -496,7 +503,7 @@ export function getSubjectMastery(store: LearnStore, language: LearnLanguage): S
       masteryPercent: averageMastery,
       stars,
       starsDisplay: stars > 0 ? renderStars(stars) : '—',
-      rounds: sessions.bySubject[subject.id] ?? 0,
+      rounds: levelSessions[subject.id] ?? 0,
       lastPracticedAt,
     };
   });
@@ -550,8 +557,11 @@ function subjectStarRating(store: LearnStore, subjectId: SubjectId): number {
   if (skills.length === 0) return 0;
 
   const averageMastery =
-    skills.reduce((sum, skill) => sum + masteryPercent(skill.correct, skill.attempts), 0) /
-    skills.length;
+    skills.reduce(
+      (sum, skill) =>
+        sum + computeSkillMasteryMetrics(store, skill.subjectId, skill.skill).percent,
+      0,
+    ) / skills.length;
 
   if (averageMastery >= 90) return 5;
   if (averageMastery >= 75) return 4;
@@ -564,7 +574,8 @@ export function getSubjectSkillViews(
   store: LearnStore,
   language: LearnLanguage,
 ): SubjectSkillView[] {
-  return subjects.map((subject) => {
+  const level = normalizeLevel(store.profile?.ageGroup);
+  return getSubjectsForLevel(level).map((subject) => {
     const stars = subjectStarRating(store, subject.id);
     return {
       subjectId: subject.id,

@@ -1,0 +1,789 @@
+{
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-reading-sentence-cat-mat",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-cat-mat",
+      "sentence": "The cat sits on the mat.",
+      "options": [
+        {
+          "id": "cat-mat",
+          "label": "Cat on mat",
+          "image": "🐱"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Dog",
+          "image": "🐶"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Bird",
+          "image": "🐦"
+        }
+      ],
+      "answer": "cat-mat"
+    },
+    {
+      "id": "skg-reading-sentence-boy-ball",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-boy-ball",
+      "sentence": "The boy kicks the ball.",
+      "options": [
+        {
+          "id": "boy-ball",
+          "label": "Boy and ball",
+          "image": "⚽"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Basketball",
+          "image": "🏀"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Tennis",
+          "image": "🎾"
+        }
+      ],
+      "answer": "boy-ball"
+    },
+    {
+      "id": "skg-reading-sentence-girl-read",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-girl-read",
+      "sentence": "The girl reads a book.",
+      "options": [
+        {
+          "id": "girl-read",
+          "label": "Girl reading",
+          "image": "📖"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Writing",
+          "image": "✏️"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Painting",
+          "image": "🎨"
+        }
+      ],
+      "answer": "girl-read"
+    },
+    {
+      "id": "skg-reading-sentence-sun-hot",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-sun-hot",
+      "sentence": "The sun is hot today.",
+      "options": [
+        {
+          "id": "sun-hot",
+          "label": "Hot sun",
+          "image": "☀️"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Rain",
+          "image": "🌧️"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Snow",
+          "image": "❄️"
+        }
+      ],
+      "answer": "sun-hot"
+    },
+    {
+      "id": "skg-reading-sentence-bird-nest",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-bird-nest",
+      "sentence": "The bird is in the nest.",
+      "options": [
+        {
+          "id": "bird-nest",
+          "label": "Bird in nest",
+          "image": "🪺"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Tree",
+          "image": "🌳"
+        },
+        {
+          "id": "wrong-1",
+          "label": "House",
+          "image": "🏠"
+        }
+      ],
+      "answer": "bird-nest"
+    },
+    {
+      "id": "skg-reading-sentence-fish-pond",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-fish-pond",
+      "sentence": "The fish swims in the pond.",
+      "options": [
+        {
+          "id": "fish-pond",
+          "label": "Fish swimming",
+          "image": "🐟"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Duck",
+          "image": "🦆"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Frog",
+          "image": "🐸"
+        }
+      ],
+      "answer": "fish-pond"
+    },
+    {
+      "id": "skg-reading-sentence-mom-cook",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-mom-cook",
+      "sentence": "Mom cooks tasty food.",
+      "options": [
+        {
+          "id": "mom-cook",
+          "label": "Cooking food",
+          "image": "🍲"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Shopping",
+          "image": "🛒"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Cleaning",
+          "image": "🧹"
+        }
+      ],
+      "answer": "mom-cook"
+    },
+    {
+      "id": "skg-reading-sentence-rain-wet",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-rain-wet",
+      "sentence": "Rain makes the road wet.",
+      "options": [
+        {
+          "id": "rain-wet",
+          "label": "Rainy road",
+          "image": "🌧️"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Rainbow",
+          "image": "🌈"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Beach",
+          "image": "⛱️"
+        }
+      ],
+      "answer": "rain-wet"
+    },
+    {
+      "id": "skg-reading-sentence-bus-school",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-bus-school",
+      "sentence": "The bus goes to school.",
+      "options": [
+        {
+          "id": "bus-school",
+          "label": "School bus",
+          "image": "🚌"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Car",
+          "image": "🚗"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Cycle",
+          "image": "🚲"
+        }
+      ],
+      "answer": "bus-school"
+    },
+    {
+      "id": "skg-reading-sentence-bee-flower",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-bee-flower",
+      "sentence": "The bee visits the flower.",
+      "options": [
+        {
+          "id": "bee-flower",
+          "label": "Bee and flower",
+          "image": "🐝"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Butterfly",
+          "image": "🦋"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Ladybug",
+          "image": "🐞"
+        }
+      ],
+      "answer": "bee-flower"
+    },
+    {
+      "id": "skg-reading-sentence-cow-grass",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-cow-grass",
+      "sentence": "The cow eats green grass.",
+      "options": [
+        {
+          "id": "cow-grass",
+          "label": "Cow eating",
+          "image": "🐄"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Sheep",
+          "image": "🐑"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Goat",
+          "image": "🐐"
+        }
+      ],
+      "answer": "cow-grass"
+    },
+    {
+      "id": "skg-reading-sentence-star-night",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-star-night",
+      "sentence": "Stars shine at night.",
+      "options": [
+        {
+          "id": "star-night",
+          "label": "Stars at night",
+          "image": "⭐"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Moon only",
+          "image": "🌙"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Clouds",
+          "image": "☁️"
+        }
+      ],
+      "answer": "star-night"
+    },
+    {
+      "id": "skg-reading-sentence-apple-red",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-apple-red",
+      "sentence": "The apple is red and round.",
+      "options": [
+        {
+          "id": "apple-red",
+          "label": "Red apple",
+          "image": "🍎"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Banana",
+          "image": "🍌"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Grapes",
+          "image": "🍇"
+        }
+      ],
+      "answer": "apple-red"
+    },
+    {
+      "id": "skg-reading-sentence-kite-sky",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "sentence-read",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reading-sentence-kite-sky",
+      "sentence": "The kite flies in the sky.",
+      "options": [
+        {
+          "id": "kite-sky",
+          "label": "Kite flying",
+          "image": "🪁"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Plane",
+          "image": "🛩️"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Balloon",
+          "image": "🎈"
+        }
+      ],
+      "answer": "kite-sky"
+    },
+    {
+      "id": "skg-reading-comp-lost-ball",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-lost-ball",
+      "passage": [
+        "Ravi lost his red ball in the park.",
+        "A kind girl found it and gave it back."
+      ],
+      "options": [
+        {
+          "id": "girl",
+          "label": "A kind girl"
+        },
+        {
+          "id": "boy",
+          "label": "A boy"
+        },
+        {
+          "id": "dog",
+          "label": "A dog"
+        }
+      ],
+      "answer": "girl"
+    },
+    {
+      "id": "skg-reading-comp-rainy-day",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-rainy-day",
+      "passage": [
+        "It was a rainy day.",
+        "Maya wore her yellow raincoat and boots."
+      ],
+      "options": [
+        {
+          "id": "raincoat",
+          "label": "Raincoat and boots"
+        },
+        {
+          "id": "hat",
+          "label": "A hat"
+        },
+        {
+          "id": "scarf",
+          "label": "A scarf"
+        }
+      ],
+      "answer": "raincoat"
+    },
+    {
+      "id": "skg-reading-comp-garden-seeds",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-garden-seeds",
+      "passage": [
+        "Grandpa planted seeds in the garden.",
+        "Soon small green shoots appeared."
+      ],
+      "options": [
+        {
+          "id": "shoots",
+          "label": "Green shoots"
+        },
+        {
+          "id": "flowers",
+          "label": "Big flowers"
+        },
+        {
+          "id": "rocks",
+          "label": "Rocks"
+        }
+      ],
+      "answer": "shoots"
+    },
+    {
+      "id": "skg-reading-comp-library-book",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-library-book",
+      "passage": [
+        "Anu went to the library.",
+        "She picked a storybook about a brave lion."
+      ],
+      "options": [
+        {
+          "id": "lion",
+          "label": "A story about a lion"
+        },
+        {
+          "id": "fish",
+          "label": "A book about fish"
+        },
+        {
+          "id": "car",
+          "label": "A book about cars"
+        }
+      ],
+      "answer": "lion"
+    },
+    {
+      "id": "skg-reading-comp-picnic-lunch",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-picnic-lunch",
+      "passage": [
+        "The family had a picnic under a big tree.",
+        "They ate sandwiches and juicy mangoes."
+      ],
+      "options": [
+        {
+          "id": "mango",
+          "label": "Mangoes"
+        },
+        {
+          "id": "apple",
+          "label": "Apples"
+        },
+        {
+          "id": "banana",
+          "label": "Bananas"
+        }
+      ],
+      "answer": "mango"
+    },
+    {
+      "id": "skg-reading-comp-puppy-name",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-puppy-name",
+      "passage": [
+        "Leo got a small brown puppy.",
+        "He named the puppy Bruno."
+      ],
+      "options": [
+        {
+          "id": "bruno",
+          "label": "Bruno"
+        },
+        {
+          "id": "leo",
+          "label": "Leo"
+        },
+        {
+          "id": "max",
+          "label": "Max"
+        }
+      ],
+      "answer": "bruno"
+    },
+    {
+      "id": "skg-reading-comp-baking-cookies",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-baking-cookies",
+      "passage": [
+        "Mom and Sara baked cookies.",
+        "The kitchen smelled sweet and warm."
+      ],
+      "options": [
+        {
+          "id": "cookies",
+          "label": "Cookies"
+        },
+        {
+          "id": "bread",
+          "label": "Bread"
+        },
+        {
+          "id": "rice",
+          "label": "Rice"
+        }
+      ],
+      "answer": "cookies"
+    },
+    {
+      "id": "skg-reading-comp-night-sky",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-night-sky",
+      "passage": [
+        "At night, Arjun looked at the sky.",
+        "He counted five bright stars."
+      ],
+      "options": [
+        {
+          "id": "five",
+          "label": "Five stars"
+        },
+        {
+          "id": "two",
+          "label": "Two stars"
+        },
+        {
+          "id": "ten",
+          "label": "Ten stars"
+        }
+      ],
+      "answer": "five"
+    },
+    {
+      "id": "skg-reading-comp-frog-pond",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-frog-pond",
+      "passage": [
+        "A green frog sat on a lily pad.",
+        "It jumped into the cool pond with a splash."
+      ],
+      "options": [
+        {
+          "id": "pond",
+          "label": "Into the pond"
+        },
+        {
+          "id": "tree",
+          "label": "Into a tree"
+        },
+        {
+          "id": "house",
+          "label": "Into a house"
+        }
+      ],
+      "answer": "pond"
+    },
+    {
+      "id": "skg-reading-comp-birthday-cake",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-birthday-cake",
+      "passage": [
+        "It was Riya's birthday.",
+        "Her friends sang and she blew out the candles."
+      ],
+      "options": [
+        {
+          "id": "candles",
+          "label": "The candles"
+        },
+        {
+          "id": "balloons",
+          "label": "Balloons"
+        },
+        {
+          "id": "leaves",
+          "label": "Leaves"
+        }
+      ],
+      "answer": "candles"
+    },
+    {
+      "id": "skg-reading-comp-helping-mom",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-helping-mom",
+      "passage": [
+        "Kabir helped his mom set the table.",
+        "He placed four plates and four spoons."
+      ],
+      "options": [
+        {
+          "id": "four",
+          "label": "Four plates"
+        },
+        {
+          "id": "two",
+          "label": "Two plates"
+        },
+        {
+          "id": "six",
+          "label": "Six plates"
+        }
+      ],
+      "answer": "four"
+    },
+    {
+      "id": "skg-reading-comp-snow-man",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-snow-man",
+      "passage": [
+        "Snow fell on the hill.",
+        "Children built a snowman with a carrot nose."
+      ],
+      "options": [
+        {
+          "id": "carrot",
+          "label": "A carrot nose"
+        },
+        {
+          "id": "stone",
+          "label": "A stone nose"
+        },
+        {
+          "id": "leaf",
+          "label": "A leaf nose"
+        }
+      ],
+      "answer": "carrot"
+    },
+    {
+      "id": "skg-reading-comp-train-trip",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-train-trip",
+      "passage": [
+        "They rode a train to the city.",
+        "From the window they saw fields and rivers."
+      ],
+      "options": [
+        {
+          "id": "train",
+          "label": "By train"
+        },
+        {
+          "id": "bus",
+          "label": "By bus"
+        },
+        {
+          "id": "boat",
+          "label": "By boat"
+        }
+      ],
+      "answer": "train"
+    },
+    {
+      "id": "skg-reading-comp-ants-line",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "read-comprehend",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reading-comp-ants-line",
+      "passage": [
+        "Tiny ants marched in a line.",
+        "They carried crumbs back to their home."
+      ],
+      "options": [
+        {
+          "id": "crumbs",
+          "label": "Crumbs"
+        },
+        {
+          "id": "leaves",
+          "label": "Leaves"
+        },
+        {
+          "id": "stones",
+          "label": "Stones"
+        }
+      ],
+      "answer": "crumbs"
+    }
+  ]
+}

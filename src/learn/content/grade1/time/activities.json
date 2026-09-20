@@ -1,0 +1,275 @@
+{
+  "ageGroup": "grade1",
+  "activities": [
+    {
+      "id": "g1-time-7-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-7-0",
+      "outcomeCode": "FS.N1.4",
+      "hour": 7,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "7 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 7"
+        },
+        {
+          "id": "wrong-1",
+          "label": "8 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-8-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-8-30",
+      "outcomeCode": "FS.N1.4",
+      "hour": 8,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 8"
+        },
+        {
+          "id": "wrong-0",
+          "label": "8 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 9"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-9-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-9-0",
+      "outcomeCode": "FS.N1.4",
+      "hour": 9,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "9 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 9"
+        },
+        {
+          "id": "wrong-1",
+          "label": "10 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-10-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-10-30",
+      "outcomeCode": "FS.N1.4",
+      "hour": 10,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 10"
+        },
+        {
+          "id": "wrong-0",
+          "label": "10 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 11"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-11-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-11-0",
+      "outcomeCode": "FS.N1.4",
+      "hour": 11,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "11 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 11"
+        },
+        {
+          "id": "wrong-1",
+          "label": "12 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-12-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-12-30",
+      "outcomeCode": "FS.N1.4",
+      "hour": 12,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 12"
+        },
+        {
+          "id": "wrong-0",
+          "label": "12 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 1"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-3-15",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-3-15",
+      "outcomeCode": "FS.N1.4",
+      "hour": 3,
+      "minute": 15,
+      "options": [
+        {
+          "id": "correct",
+          "label": "quarter past 3"
+        },
+        {
+          "id": "wrong-0",
+          "label": "3 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "quarter past 4"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-4-45",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-4-45",
+      "outcomeCode": "FS.N1.4",
+      "hour": 4,
+      "minute": 45,
+      "options": [
+        {
+          "id": "correct",
+          "label": "quarter to 5"
+        },
+        {
+          "id": "wrong-0",
+          "label": "4 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "quarter to 6"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-8-0",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-8-0",
+      "outcomeCode": "FS.N1.4",
+      "hour": 8,
+      "minute": 0,
+      "options": [
+        {
+          "id": "correct",
+          "label": "8 o'clock"
+        },
+        {
+          "id": "wrong-0",
+          "label": "half past 8"
+        },
+        {
+          "id": "wrong-1",
+          "label": "9 o'clock"
+        }
+      ],
+      "answer": "correct"
+    },
+    {
+      "id": "g1-time-9-30",
+      "type": "CLOCK_READ",
+      "subjectId": "time",
+      "skill": "clock-read",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-time-9-30",
+      "outcomeCode": "FS.N1.4",
+      "hour": 9,
+      "minute": 30,
+      "options": [
+        {
+          "id": "correct",
+          "label": "half past 9"
+        },
+        {
+          "id": "wrong-0",
+          "label": "9 o'clock"
+        },
+        {
+          "id": "wrong-1",
+          "label": "half past 10"
+        }
+      ],
+      "answer": "correct"
+    }
+  ]
+}

@@ -1,0 +1,1329 @@
+{
+  "ageGroup": "grade1",
+  "activities": [
+    {
+      "id": "g1-reasoning-odd-shapes-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-shapes-odd",
+      "items": [
+        {
+          "id": "sq",
+          "label": "Square",
+          "image": "🟥"
+        },
+        {
+          "id": "tri",
+          "label": "Triangle",
+          "image": "🔺"
+        },
+        {
+          "id": "rect",
+          "label": "Rectangle",
+          "image": "🟧"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        }
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "g1-reasoning-odd-transport-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-transport-odd",
+      "items": [
+        {
+          "id": "bus",
+          "label": "Bus",
+          "image": "🚌"
+        },
+        {
+          "id": "train",
+          "label": "Train",
+          "image": "🚆"
+        },
+        {
+          "id": "plane",
+          "label": "Plane",
+          "image": "✈️"
+        },
+        {
+          "id": "tree",
+          "label": "Tree",
+          "image": "🌳"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "g1-reasoning-odd-weather-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-weather-odd",
+      "items": [
+        {
+          "id": "sun",
+          "label": "Sun",
+          "image": "☀️"
+        },
+        {
+          "id": "rain",
+          "label": "Rain",
+          "image": "🌧️"
+        },
+        {
+          "id": "wind",
+          "label": "Wind",
+          "image": "💨"
+        },
+        {
+          "id": "chair",
+          "label": "Chair",
+          "image": "🪑"
+        }
+      ],
+      "answer": "chair"
+    },
+    {
+      "id": "g1-reasoning-odd-food-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-food-odd",
+      "items": [
+        {
+          "id": "rice",
+          "label": "Rice",
+          "image": "🍚"
+        },
+        {
+          "id": "bread",
+          "label": "Bread",
+          "image": "🍞"
+        },
+        {
+          "id": "milk",
+          "label": "Milk",
+          "image": "🥛"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "ball"
+    },
+    {
+      "id": "g1-reasoning-odd-body-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-body-odd",
+      "items": [
+        {
+          "id": "hand",
+          "label": "Hand",
+          "image": "✋"
+        },
+        {
+          "id": "foot",
+          "label": "Foot",
+          "image": "🦶"
+        },
+        {
+          "id": "eye",
+          "label": "Eye",
+          "image": "👁️"
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "image": "🚗"
+        }
+      ],
+      "answer": "car"
+    },
+    {
+      "id": "g1-reasoning-odd-school-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-school-odd",
+      "items": [
+        {
+          "id": "book",
+          "label": "Book",
+          "image": "📖"
+        },
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "desk",
+          "label": "Desk",
+          "image": "🪑"
+        },
+        {
+          "id": "fish",
+          "label": "Fish",
+          "image": "🐟"
+        }
+      ],
+      "answer": "fish"
+    },
+    {
+      "id": "g1-reasoning-odd-season-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-season-odd",
+      "items": [
+        {
+          "id": "spring",
+          "label": "Spring",
+          "image": "🌸"
+        },
+        {
+          "id": "summer",
+          "label": "Summer",
+          "image": "☀️"
+        },
+        {
+          "id": "winter",
+          "label": "Winter",
+          "image": "❄️"
+        },
+        {
+          "id": "spoon",
+          "label": "Spoon",
+          "image": "🥄"
+        }
+      ],
+      "answer": "spoon"
+    },
+    {
+      "id": "g1-reasoning-odd-music-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-music-odd",
+      "items": [
+        {
+          "id": "drum",
+          "label": "Drum",
+          "image": "🥁"
+        },
+        {
+          "id": "flute",
+          "label": "Flute",
+          "image": "🎵"
+        },
+        {
+          "id": "guitar",
+          "label": "Guitar",
+          "image": "🎸"
+        },
+        {
+          "id": "lamp",
+          "label": "Lamp",
+          "image": "💡"
+        }
+      ],
+      "answer": "lamp"
+    },
+    {
+      "id": "g1-reasoning-sort-living-nonliving",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-living-nonliving",
+      "categories": [
+        {
+          "id": "living",
+          "label": "Living"
+        },
+        {
+          "id": "nonliving",
+          "label": "Non-living"
+        }
+      ],
+      "items": [
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱",
+          "categoryId": "living"
+        },
+        {
+          "id": "plant",
+          "label": "Plant",
+          "image": "🌿",
+          "categoryId": "living"
+        },
+        {
+          "id": "rock",
+          "label": "Rock",
+          "image": "🪨",
+          "categoryId": "nonliving"
+        },
+        {
+          "id": "table",
+          "label": "Table",
+          "image": "🪑",
+          "categoryId": "nonliving"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-sort-land-water",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-land-water",
+      "categories": [
+        {
+          "id": "land",
+          "label": "Land animals"
+        },
+        {
+          "id": "water",
+          "label": "Water animals"
+        }
+      ],
+      "items": [
+        {
+          "id": "lion",
+          "label": "Lion",
+          "image": "🦁",
+          "categoryId": "land"
+        },
+        {
+          "id": "elephant",
+          "label": "Elephant",
+          "image": "🐘",
+          "categoryId": "land"
+        },
+        {
+          "id": "fish",
+          "label": "Fish",
+          "image": "🐟",
+          "categoryId": "water"
+        },
+        {
+          "id": "whale",
+          "label": "Whale",
+          "image": "🐋",
+          "categoryId": "water"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-sort-day-night",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-day-night",
+      "categories": [
+        {
+          "id": "day",
+          "label": "Day sky"
+        },
+        {
+          "id": "night",
+          "label": "Night sky"
+        }
+      ],
+      "items": [
+        {
+          "id": "sun",
+          "label": "Sun",
+          "image": "☀️",
+          "categoryId": "day"
+        },
+        {
+          "id": "cloud",
+          "label": "Cloud",
+          "image": "☁️",
+          "categoryId": "day"
+        },
+        {
+          "id": "moon",
+          "label": "Moon",
+          "image": "🌙",
+          "categoryId": "night"
+        },
+        {
+          "id": "star",
+          "label": "Star",
+          "image": "⭐",
+          "categoryId": "night"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-sort-healthy-junk",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-healthy-junk",
+      "categories": [
+        {
+          "id": "healthy",
+          "label": "Healthy food"
+        },
+        {
+          "id": "junk",
+          "label": "Sometimes food"
+        }
+      ],
+      "items": [
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎",
+          "categoryId": "healthy"
+        },
+        {
+          "id": "carrot",
+          "label": "Carrot",
+          "image": "🥕",
+          "categoryId": "healthy"
+        },
+        {
+          "id": "chips",
+          "label": "Chips",
+          "image": "🍟",
+          "categoryId": "junk"
+        },
+        {
+          "id": "candy",
+          "label": "Candy",
+          "image": "🍬",
+          "categoryId": "junk"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-sort-hot-cold",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-hot-cold",
+      "categories": [
+        {
+          "id": "hot",
+          "label": "Hot places"
+        },
+        {
+          "id": "cold",
+          "label": "Cold places"
+        }
+      ],
+      "items": [
+        {
+          "id": "desert",
+          "label": "Desert",
+          "image": "🏜️",
+          "categoryId": "hot"
+        },
+        {
+          "id": "beach",
+          "label": "Sunny beach",
+          "image": "🏖️",
+          "categoryId": "hot"
+        },
+        {
+          "id": "snow",
+          "label": "Snowy hill",
+          "image": "🏔️",
+          "categoryId": "cold"
+        },
+        {
+          "id": "ice",
+          "label": "Iceberg",
+          "image": "🧊",
+          "categoryId": "cold"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-sort-indoor-outdoor",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-indoor-outdoor",
+      "categories": [
+        {
+          "id": "indoor",
+          "label": "Indoor"
+        },
+        {
+          "id": "outdoor",
+          "label": "Outdoor"
+        }
+      ],
+      "items": [
+        {
+          "id": "bed",
+          "label": "Bedroom",
+          "image": "🛏️",
+          "categoryId": "indoor"
+        },
+        {
+          "id": "kitchen",
+          "label": "Kitchen",
+          "image": "🍳",
+          "categoryId": "indoor"
+        },
+        {
+          "id": "park",
+          "label": "Park",
+          "image": "🌳",
+          "categoryId": "outdoor"
+        },
+        {
+          "id": "playground",
+          "label": "Playground",
+          "image": "🛝",
+          "categoryId": "outdoor"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-sort-tools-materials",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-tools-materials",
+      "categories": [
+        {
+          "id": "tool",
+          "label": "Tools"
+        },
+        {
+          "id": "material",
+          "label": "Materials"
+        }
+      ],
+      "items": [
+        {
+          "id": "hammer",
+          "label": "Hammer",
+          "image": "🔨",
+          "categoryId": "tool"
+        },
+        {
+          "id": "scissors",
+          "label": "Scissors",
+          "image": "✂️",
+          "categoryId": "tool"
+        },
+        {
+          "id": "wood",
+          "label": "Wood",
+          "image": "🪵",
+          "categoryId": "material"
+        },
+        {
+          "id": "cloth",
+          "label": "Cloth",
+          "image": "🧵",
+          "categoryId": "material"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-sort-city-village",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-city-village",
+      "categories": [
+        {
+          "id": "city",
+          "label": "City"
+        },
+        {
+          "id": "village",
+          "label": "Village"
+        }
+      ],
+      "items": [
+        {
+          "id": "building",
+          "label": "Tall building",
+          "image": "🏢",
+          "categoryId": "city"
+        },
+        {
+          "id": "traffic",
+          "label": "Traffic",
+          "image": "🚦",
+          "categoryId": "city"
+        },
+        {
+          "id": "farm",
+          "label": "Farm",
+          "image": "🌾",
+          "categoryId": "village"
+        },
+        {
+          "id": "well",
+          "label": "Well",
+          "image": "🪣",
+          "categoryId": "village"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-day-routine",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-day-routine",
+      "items": [
+        {
+          "id": "wake",
+          "label": "Wake up",
+          "image": "⏰"
+        },
+        {
+          "id": "brush",
+          "label": "Brush teeth",
+          "image": "🪥"
+        },
+        {
+          "id": "breakfast",
+          "label": "Breakfast",
+          "image": "🥣"
+        },
+        {
+          "id": "school",
+          "label": "Go to school",
+          "image": "🏫"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-plant-grow",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-plant-grow",
+      "items": [
+        {
+          "id": "seed",
+          "label": "Seed",
+          "image": "🌰"
+        },
+        {
+          "id": "sprout",
+          "label": "Sprout",
+          "image": "🌱"
+        },
+        {
+          "id": "plant",
+          "label": "Plant",
+          "image": "🌿"
+        },
+        {
+          "id": "fruit",
+          "label": "Fruit",
+          "image": "🍎"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-letter-post",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-letter-post",
+      "items": [
+        {
+          "id": "write",
+          "label": "Write letter",
+          "image": "✍️"
+        },
+        {
+          "id": "envelope",
+          "label": "Put in envelope",
+          "image": "✉️"
+        },
+        {
+          "id": "post",
+          "label": "Post it",
+          "image": "📮"
+        },
+        {
+          "id": "deliver",
+          "label": "Delivered",
+          "image": "📬"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-bake-cookies",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-bake-cookies",
+      "items": [
+        {
+          "id": "mix",
+          "label": "Mix dough",
+          "image": "🥣"
+        },
+        {
+          "id": "shape",
+          "label": "Shape cookies",
+          "image": "🍪"
+        },
+        {
+          "id": "bake",
+          "label": "Bake",
+          "image": "🔥"
+        },
+        {
+          "id": "cool",
+          "label": "Cool and eat",
+          "image": "😋"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-rain-cycle",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-rain-cycle",
+      "items": [
+        {
+          "id": "evaporate",
+          "label": "Water rises",
+          "image": "💧"
+        },
+        {
+          "id": "cloud",
+          "label": "Clouds form",
+          "image": "☁️"
+        },
+        {
+          "id": "rain",
+          "label": "Rain falls",
+          "image": "🌧️"
+        },
+        {
+          "id": "river",
+          "label": "Flows to river",
+          "image": "🏞️"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-build-tower",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-build-tower",
+      "items": [
+        {
+          "id": "base",
+          "label": "Wide base",
+          "image": "🧱"
+        },
+        {
+          "id": "middle",
+          "label": "Middle blocks",
+          "image": "🟧"
+        },
+        {
+          "id": "top",
+          "label": "Narrow top",
+          "image": "🔺"
+        },
+        {
+          "id": "flag",
+          "label": "Add flag",
+          "image": "🚩"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-butterfly-life",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-butterfly-life",
+      "items": [
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        },
+        {
+          "id": "caterpillar",
+          "label": "Caterpillar",
+          "image": "🐛"
+        },
+        {
+          "id": "chrysalis",
+          "label": "Chrysalis",
+          "image": "🛖"
+        },
+        {
+          "id": "butterfly",
+          "label": "Butterfly",
+          "image": "🦋"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-team-project",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-team-project",
+      "items": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "image": "📋"
+        },
+        {
+          "id": "share",
+          "label": "Share tasks",
+          "image": "🤝"
+        },
+        {
+          "id": "build",
+          "label": "Build",
+          "image": "🔧"
+        },
+        {
+          "id": "present",
+          "label": "Present",
+          "image": "🎤"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-seq-seasons",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "reasoning-grade1",
+      "outcomeCode": "FS.R1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-seq-seasons",
+      "items": [
+        {
+          "id": "spring",
+          "label": "Spring",
+          "image": "🌸"
+        },
+        {
+          "id": "summer",
+          "label": "Summer",
+          "image": "☀️"
+        },
+        {
+          "id": "autumn",
+          "label": "Autumn",
+          "image": "🍂"
+        },
+        {
+          "id": "winter",
+          "label": "Winter",
+          "image": "❄️"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-sort-recycle",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "evs-recycle",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-sort-recycle",
+      "outcomeCode": "FS.R1.2",
+      "categories": [
+        {
+          "id": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "id": "compost",
+          "label": "Compost"
+        }
+      ],
+      "items": [
+        {
+          "id": "paper",
+          "label": "Paper",
+          "image": "📄",
+          "categoryId": "recycle"
+        },
+        {
+          "id": "bottle",
+          "label": "Plastic bottle",
+          "image": "🧴",
+          "categoryId": "recycle"
+        },
+        {
+          "id": "peel",
+          "label": "Fruit peel",
+          "image": "🍌",
+          "categoryId": "compost"
+        },
+        {
+          "id": "leaves",
+          "label": "Dry leaves",
+          "image": "🍂",
+          "categoryId": "compost"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-odd-sense-odd",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "five-senses",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-odd-sense-odd",
+      "outcomeCode": "FS.R1.1",
+      "items": [
+        {
+          "id": "sight",
+          "label": "Sight",
+          "image": "👁️"
+        },
+        {
+          "id": "smell",
+          "label": "Smell",
+          "image": "👃"
+        },
+        {
+          "id": "run",
+          "label": "Running",
+          "image": "🏃"
+        },
+        {
+          "id": "taste",
+          "label": "Taste",
+          "image": "👅"
+        }
+      ],
+      "answer": "run"
+    },
+    {
+      "id": "g1-reasoning-research-science-plant-needs",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "evs-science-basics",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-research-science-plant-needs",
+      "outcomeCode": "FS.R1.2",
+      "options": [
+        {
+          "id": "sun-water",
+          "label": "Sun and water",
+          "image": "☀️💧"
+        },
+        {
+          "id": "toys",
+          "label": "Toys",
+          "image": "🧸"
+        },
+        {
+          "id": "ice",
+          "label": "Only ice",
+          "image": "🧊"
+        }
+      ],
+      "answer": "sun-water"
+    },
+    {
+      "id": "g1-reasoning-research-science-plant-air",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "evs-science-basics",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-research-science-plant-air",
+      "outcomeCode": "FS.R1.2",
+      "options": [
+        {
+          "id": "tree",
+          "label": "A tree in fresh air",
+          "image": "🌳"
+        },
+        {
+          "id": "box",
+          "label": "A closed box",
+          "image": "📦"
+        },
+        {
+          "id": "fire",
+          "label": "Smoke and fire",
+          "image": "🔥"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "g1-reasoning-research-body-functions",
+      "type": "MATCHING",
+      "subjectId": "reasoning",
+      "skill": "body-functions",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-research-body-functions",
+      "outcomeCode": "FS.R1.2",
+      "pairs": [
+        {
+          "id": "eyes",
+          "left": "👀",
+          "right": "See"
+        },
+        {
+          "id": "ears",
+          "left": "👂",
+          "right": "Hear"
+        },
+        {
+          "id": "nose",
+          "left": "👃",
+          "right": "Smell"
+        },
+        {
+          "id": "hands",
+          "left": "✋",
+          "right": "Touch and hold"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-research-food-chain",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "evs-food-chain",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-research-food-chain",
+      "outcomeCode": "FS.R1.2",
+      "items": [
+        {
+          "id": "grass",
+          "label": "Grass",
+          "image": "🌿"
+        },
+        {
+          "id": "rabbit",
+          "label": "Rabbit",
+          "image": "🐰"
+        },
+        {
+          "id": "fox",
+          "label": "Fox",
+          "image": "🦊"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-depth-safety-road",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "safety",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-depth-safety-road",
+      "outcomeCode": "FS.R1.2",
+      "passage": [
+        "Ravi wanted to cross the road.",
+        "The traffic light turned green for walkers.",
+        "He looked left and right, then crossed with his mother."
+      ],
+      "options": [
+        {
+          "id": "safe",
+          "label": "Wait for green and look both ways"
+        },
+        {
+          "id": "run",
+          "label": "Run across anytime"
+        },
+        {
+          "id": "close-eyes",
+          "label": "Cross with eyes closed"
+        }
+      ],
+      "answer": "safe"
+    },
+    {
+      "id": "g1-reasoning-depth-safety-stranger",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "safety",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-depth-safety-stranger",
+      "outcomeCode": "FS.R1.2",
+      "passage": [
+        "A stranger offered Sita candy near the gate.",
+        "Sita remembered her teacher's advice.",
+        "She walked away and told a trusted adult."
+      ],
+      "options": [
+        {
+          "id": "tell-adult",
+          "label": "Tell a trusted adult"
+        },
+        {
+          "id": "take-candy",
+          "label": "Take the candy"
+        },
+        {
+          "id": "go-alone",
+          "label": "Go with the stranger"
+        }
+      ],
+      "answer": "tell-adult"
+    },
+    {
+      "id": "g1-reasoning-depth-safety-sharp",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "safety",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-depth-safety-sharp",
+      "outcomeCode": "FS.R1.2",
+      "passage": [
+        "Kiran found a sharp knife on the kitchen counter.",
+        "He did not touch it.",
+        "He called his mother to put it away safely."
+      ],
+      "options": [
+        {
+          "id": "dont-touch",
+          "label": "Do not touch and tell an adult"
+        },
+        {
+          "id": "play",
+          "label": "Play with it"
+        },
+        {
+          "id": "hide",
+          "label": "Hide it in your bag"
+        }
+      ],
+      "answer": "dont-touch"
+    },
+    {
+      "id": "g1-reasoning-depth-env-water",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "environment",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-depth-env-water",
+      "outcomeCode": "FS.R1.2",
+      "passage": [
+        "Leela turned off the tap while brushing her teeth.",
+        "She used a mug of water instead of letting it run.",
+        "Her family saved many buckets each week."
+      ],
+      "options": [
+        {
+          "id": "save-water",
+          "label": "To save water"
+        },
+        {
+          "id": "waste",
+          "label": "To waste water"
+        },
+        {
+          "id": "noise",
+          "label": "To make noise"
+        }
+      ],
+      "answer": "save-water"
+    },
+    {
+      "id": "g1-reasoning-depth-env-litter",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "environment",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-depth-env-litter",
+      "outcomeCode": "FS.R1.2",
+      "passage": [
+        "Students saw wrappers near the school gate.",
+        "They picked up the litter and put it in the bin.",
+        "The entrance looked clean again."
+      ],
+      "options": [
+        {
+          "id": "clean",
+          "label": "To keep surroundings clean"
+        },
+        {
+          "id": "dirty",
+          "label": "To make it dirtier"
+        },
+        {
+          "id": "ignore",
+          "label": "To ignore the mess"
+        }
+      ],
+      "answer": "clean"
+    },
+    {
+      "id": "g1-reasoning-depth-sel-share-crayons",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "sel-problem-solving",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-depth-sel-share-crayons",
+      "outcomeCode": "FS.R1.1",
+      "passage": [
+        "Rohan had many crayons.",
+        "His friend had none for the drawing task.",
+        "Rohan shared half his crayons and they both finished happily."
+      ],
+      "options": [
+        {
+          "id": "share",
+          "label": "Sharing helps everyone"
+        },
+        {
+          "id": "keep",
+          "label": "Keep everything for yourself"
+        },
+        {
+          "id": "break",
+          "label": "Break the crayons"
+        }
+      ],
+      "answer": "share"
+    },
+    {
+      "id": "g1-reasoning-depth-sel-frustration",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "sel-problem-solving",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-depth-sel-frustration",
+      "outcomeCode": "FS.R1.1",
+      "passage": [
+        "Mira could not tie her shoelace on the first try.",
+        "She felt frustrated but took a breath.",
+        "She tried again slowly and succeeded."
+      ],
+      "options": [
+        {
+          "id": "try-again",
+          "label": "Calm down and try again"
+        },
+        {
+          "id": "give-up",
+          "label": "Give up and cry"
+        },
+        {
+          "id": "blame",
+          "label": "Blame someone else"
+        }
+      ],
+      "answer": "try-again"
+    }
+  ]
+}

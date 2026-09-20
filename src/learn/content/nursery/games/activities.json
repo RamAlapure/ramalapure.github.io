@@ -273,10 +273,26 @@
       "ageGroup": "nursery",
       "difficulty": 3,
       "pairs": [
-        { "id": "sun", "left": "☀️", "right": "Sunny" },
-        { "id": "rain", "left": "🌧️", "right": "Rainy" },
-        { "id": "snow", "left": "❄️", "right": "Snowy" },
-        { "id": "wind", "left": "💨", "right": "Windy" }
+        {
+          "id": "sun",
+          "left": "☀️",
+          "right": "Sunny"
+        },
+        {
+          "id": "rain",
+          "left": "🌧️",
+          "right": "Rainy"
+        },
+        {
+          "id": "snow",
+          "left": "❄️",
+          "right": "Snowy"
+        },
+        {
+          "id": "wind",
+          "left": "💨",
+          "right": "Windy"
+        }
       ],
       "instructionKey": "games-weather-match"
     },
@@ -288,12 +304,912 @@
       "ageGroup": "nursery",
       "difficulty": 4,
       "options": [
-        { "id": "two", "label": "2 stars", "image": "⭐⭐" },
-        { "id": "five", "label": "5 stars", "image": "⭐⭐⭐⭐⭐" },
-        { "id": "three", "label": "3 stars", "image": "⭐⭐⭐" }
+        {
+          "id": "two",
+          "label": "2 stars",
+          "image": "⭐⭐"
+        },
+        {
+          "id": "five",
+          "label": "5 stars",
+          "image": "⭐⭐⭐⭐⭐"
+        },
+        {
+          "id": "three",
+          "label": "3 stars",
+          "image": "⭐⭐⭐"
+        }
       ],
       "answer": "five",
       "instructionKey": "games-which-more-stars"
+    },
+    {
+      "id": "games-pick-hat",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "vocabulary-objects",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-pick-hat",
+      "options": [
+        {
+          "id": "hat",
+          "label": "Hat",
+          "image": "🎩"
+        },
+        {
+          "id": "shoe",
+          "label": "Shoe",
+          "image": "👟"
+        },
+        {
+          "id": "cup",
+          "label": "Cup",
+          "image": "☕"
+        }
+      ],
+      "answer": "hat"
+    },
+    {
+      "id": "games-pick-shoe",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "vocabulary-objects",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-pick-shoe",
+      "options": [
+        {
+          "id": "shoe",
+          "label": "Shoe",
+          "image": "👟"
+        },
+        {
+          "id": "hat",
+          "label": "Hat",
+          "image": "🎩"
+        },
+        {
+          "id": "cup",
+          "label": "Cup",
+          "image": "☕"
+        }
+      ],
+      "answer": "shoe"
+    },
+    {
+      "id": "games-pick-cup",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "vocabulary-objects",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-pick-cup",
+      "options": [
+        {
+          "id": "cup",
+          "label": "Cup",
+          "image": "☕"
+        },
+        {
+          "id": "hat",
+          "label": "Hat",
+          "image": "🎩"
+        },
+        {
+          "id": "shoe",
+          "label": "Shoe",
+          "image": "👟"
+        }
+      ],
+      "answer": "cup"
+    },
+    {
+      "id": "games-pick-spoon",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "vocabulary-objects",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-pick-spoon",
+      "options": [
+        {
+          "id": "spoon",
+          "label": "Spoon",
+          "image": "🥄"
+        },
+        {
+          "id": "hat",
+          "label": "Hat",
+          "image": "🎩"
+        },
+        {
+          "id": "shoe",
+          "label": "Shoe",
+          "image": "👟"
+        }
+      ],
+      "answer": "spoon"
+    },
+    {
+      "id": "games-body-pick-hand",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "body-parts",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-body-pick-hand",
+      "options": [
+        {
+          "id": "hand",
+          "label": "Hand",
+          "image": "✋"
+        },
+        {
+          "id": "foot",
+          "label": "Foot",
+          "image": "🦶"
+        },
+        {
+          "id": "eye",
+          "label": "Eye",
+          "image": "👁️"
+        }
+      ],
+      "answer": "hand"
+    },
+    {
+      "id": "games-body-pick-foot",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "body-parts",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-body-pick-foot",
+      "options": [
+        {
+          "id": "foot",
+          "label": "Foot",
+          "image": "🦶"
+        },
+        {
+          "id": "hand",
+          "label": "Hand",
+          "image": "✋"
+        },
+        {
+          "id": "eye",
+          "label": "Eye",
+          "image": "👁️"
+        }
+      ],
+      "answer": "foot"
+    },
+    {
+      "id": "games-body-pick-eye",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "body-parts",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-body-pick-eye",
+      "options": [
+        {
+          "id": "eye",
+          "label": "Eye",
+          "image": "👁️"
+        },
+        {
+          "id": "hand",
+          "label": "Hand",
+          "image": "✋"
+        },
+        {
+          "id": "foot",
+          "label": "Foot",
+          "image": "🦶"
+        }
+      ],
+      "answer": "eye"
+    },
+    {
+      "id": "games-body-pick-mouth",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "body-parts",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-body-pick-mouth",
+      "options": [
+        {
+          "id": "mouth",
+          "label": "Mouth",
+          "image": "👄"
+        },
+        {
+          "id": "hand",
+          "label": "Hand",
+          "image": "✋"
+        },
+        {
+          "id": "foot",
+          "label": "Foot",
+          "image": "🦶"
+        }
+      ],
+      "answer": "mouth"
+    },
+    {
+      "id": "games-body-pick-ear",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "body-parts",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-body-pick-ear",
+      "options": [
+        {
+          "id": "ear",
+          "label": "Ear",
+          "image": "👂"
+        },
+        {
+          "id": "hand",
+          "label": "Hand",
+          "image": "✋"
+        },
+        {
+          "id": "foot",
+          "label": "Foot",
+          "image": "🦶"
+        }
+      ],
+      "answer": "ear"
+    },
+    {
+      "id": "games-body-pick-nose",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "body-parts",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-body-pick-nose",
+      "options": [
+        {
+          "id": "nose",
+          "label": "Nose",
+          "image": "👃"
+        },
+        {
+          "id": "hand",
+          "label": "Hand",
+          "image": "✋"
+        },
+        {
+          "id": "foot",
+          "label": "Foot",
+          "image": "🦶"
+        }
+      ],
+      "answer": "nose"
+    },
+    {
+      "id": "games-body-pick-tongue",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "body-parts",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-body-pick-tongue",
+      "options": [
+        {
+          "id": "tongue",
+          "label": "Tongue",
+          "image": "👅"
+        },
+        {
+          "id": "hand",
+          "label": "Hand",
+          "image": "✋"
+        },
+        {
+          "id": "foot",
+          "label": "Foot",
+          "image": "🦶"
+        }
+      ],
+      "answer": "tongue"
+    },
+    {
+      "id": "games-senses-five",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "five-senses",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-senses-five",
+      "pairs": [
+        {
+          "id": "eyes",
+          "left": "👀",
+          "right": "Sight"
+        },
+        {
+          "id": "ears",
+          "left": "👂",
+          "right": "Hearing"
+        },
+        {
+          "id": "nose",
+          "left": "👃",
+          "right": "Smell"
+        },
+        {
+          "id": "tongue",
+          "left": "👅",
+          "right": "Taste"
+        },
+        {
+          "id": "skin",
+          "left": "✋",
+          "right": "Touch"
+        }
+      ]
+    },
+    {
+      "id": "games-evs-day-night",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "evs-day-night",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-evs-day-night",
+      "pairs": [
+        {
+          "id": "sun",
+          "left": "☀️",
+          "right": "Day"
+        },
+        {
+          "id": "moon",
+          "left": "🌙",
+          "right": "Night"
+        },
+        {
+          "id": "stars",
+          "left": "⭐",
+          "right": "Night sky"
+        }
+      ]
+    },
+    {
+      "id": "games-evs-nature-match",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "evs-nature",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-evs-nature-match",
+      "pairs": [
+        {
+          "id": "fish",
+          "left": "🐟",
+          "right": "River"
+        },
+        {
+          "id": "bird",
+          "left": "🐦",
+          "right": "Sky"
+        },
+        {
+          "id": "tree",
+          "left": "🌳",
+          "right": "Soil"
+        },
+        {
+          "id": "bee",
+          "left": "🐝",
+          "right": "Flower"
+        }
+      ]
+    },
+    {
+      "id": "games-evs-keep-clean",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "evs-cleanliness",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-evs-keep-clean",
+      "options": [
+        {
+          "id": "clean",
+          "label": "Clean park",
+          "image": "🌳🧹"
+        },
+        {
+          "id": "litter",
+          "label": "Litter on ground",
+          "image": "🗑️💨"
+        },
+        {
+          "id": "smoke",
+          "label": "Smoky air",
+          "image": "🏭💨"
+        }
+      ],
+      "answer": "clean"
+    },
+    {
+      "id": "games-evs-seasons",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "evs-seasons",
+      "ageGroup": "nursery",
+      "difficulty": 3,
+      "instructionKey": "games-evs-seasons",
+      "pairs": [
+        {
+          "id": "summer",
+          "left": "☀️",
+          "right": "Summer"
+        },
+        {
+          "id": "rain",
+          "left": "🌧️",
+          "right": "Rainy season"
+        },
+        {
+          "id": "winter",
+          "left": "❄️",
+          "right": "Winter"
+        },
+        {
+          "id": "spring",
+          "left": "🌸",
+          "right": "Spring"
+        }
+      ]
+    },
+    {
+      "id": "games-research-sort-big-small",
+      "type": "SORT_CATEGORY",
+      "subjectId": "games",
+      "skill": "sort-size",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-research-sort-big-small",
+      "categories": [
+        {
+          "id": "big",
+          "label": "Big"
+        },
+        {
+          "id": "small",
+          "label": "Small"
+        }
+      ],
+      "items": [
+        {
+          "id": "elephant",
+          "label": "Elephant",
+          "image": "🐘",
+          "categoryId": "big"
+        },
+        {
+          "id": "mouse",
+          "label": "Mouse",
+          "image": "🐭",
+          "categoryId": "small"
+        },
+        {
+          "id": "whale",
+          "label": "Whale",
+          "image": "🐋",
+          "categoryId": "big"
+        },
+        {
+          "id": "ant",
+          "label": "Ant",
+          "image": "🐜",
+          "categoryId": "small"
+        }
+      ]
+    },
+    {
+      "id": "games-research-sort-long-short",
+      "type": "SORT_CATEGORY",
+      "subjectId": "games",
+      "skill": "sort-size",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-research-sort-long-short",
+      "categories": [
+        {
+          "id": "long",
+          "label": "Long"
+        },
+        {
+          "id": "short",
+          "label": "Short"
+        }
+      ],
+      "items": [
+        {
+          "id": "snake",
+          "label": "Snake",
+          "image": "🐍",
+          "categoryId": "long"
+        },
+        {
+          "id": "worm",
+          "label": "Worm",
+          "image": "🪱",
+          "categoryId": "short"
+        },
+        {
+          "id": "train",
+          "label": "Train",
+          "image": "🚂",
+          "categoryId": "long"
+        },
+        {
+          "id": "pencil",
+          "label": "Pencil",
+          "image": "✏️",
+          "categoryId": "short"
+        }
+      ]
+    },
+    {
+      "id": "games-research-memory-farm",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "memory-pairs",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-research-memory-farm",
+      "pairs": [
+        {
+          "id": "cow",
+          "left": "🐄",
+          "right": "🐄"
+        },
+        {
+          "id": "pig",
+          "left": "🐷",
+          "right": "🐷"
+        },
+        {
+          "id": "hen",
+          "left": "🐔",
+          "right": "🐔"
+        }
+      ]
+    },
+    {
+      "id": "games-research-emotion-happy",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "emotions",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-research-emotion-happy",
+      "options": [
+        {
+          "id": "happy",
+          "label": "Happy",
+          "image": "😊"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Sad",
+          "image": "😢"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Angry",
+          "image": "😠"
+        }
+      ],
+      "answer": "happy"
+    },
+    {
+      "id": "games-research-emotion-sad",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "emotions",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-research-emotion-sad",
+      "options": [
+        {
+          "id": "sad",
+          "label": "Sad",
+          "image": "😢"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Happy",
+          "image": "😊"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Sleepy",
+          "image": "😴"
+        }
+      ],
+      "answer": "sad"
+    },
+    {
+      "id": "games-research-emotion-angry",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "emotions",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-research-emotion-angry",
+      "options": [
+        {
+          "id": "angry",
+          "label": "Angry",
+          "image": "😠"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Happy",
+          "image": "😊"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Scared",
+          "image": "😨"
+        }
+      ],
+      "answer": "angry"
+    },
+    {
+      "id": "games-depth-spatial-up-down",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-position",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-depth-spatial-up-down",
+      "options": [
+        {
+          "id": "up",
+          "label": "Up",
+          "image": "🔴⬆️"
+        },
+        {
+          "id": "down",
+          "label": "Down",
+          "image": "🔵⬇️"
+        },
+        {
+          "id": "side",
+          "label": "Side",
+          "image": "🟢➡️"
+        }
+      ],
+      "answer": "up"
+    },
+    {
+      "id": "games-depth-spatial-in-out",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-position",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-depth-spatial-in-out",
+      "options": [
+        {
+          "id": "in",
+          "label": "In the box",
+          "image": "📦🐱"
+        },
+        {
+          "id": "out",
+          "label": "Out of box",
+          "image": "🐱📦"
+        },
+        {
+          "id": "far",
+          "label": "Far away",
+          "image": "🐱💨"
+        }
+      ],
+      "answer": "in"
+    },
+    {
+      "id": "games-depth-measure-tall-short",
+      "type": "SORT_CATEGORY",
+      "subjectId": "games",
+      "skill": "measurement-compare",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-depth-measure-tall-short",
+      "categories": [
+        {
+          "id": "tall",
+          "label": "Tall"
+        },
+        {
+          "id": "short",
+          "label": "Short"
+        }
+      ],
+      "items": [
+        {
+          "id": "giraffe",
+          "label": "Giraffe",
+          "image": "🦒",
+          "categoryId": "tall"
+        },
+        {
+          "id": "tree",
+          "label": "Tree",
+          "image": "🌳",
+          "categoryId": "tall"
+        },
+        {
+          "id": "flower",
+          "label": "Flower",
+          "image": "🌸",
+          "categoryId": "short"
+        },
+        {
+          "id": "mushroom",
+          "label": "Mushroom",
+          "image": "🍄",
+          "categoryId": "short"
+        }
+      ]
+    },
+    {
+      "id": "games-depth-measure-heavy-light",
+      "type": "SORT_CATEGORY",
+      "subjectId": "games",
+      "skill": "measurement-compare",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-depth-measure-heavy-light",
+      "categories": [
+        {
+          "id": "heavy",
+          "label": "Heavy"
+        },
+        {
+          "id": "light",
+          "label": "Light"
+        }
+      ],
+      "items": [
+        {
+          "id": "rock",
+          "label": "Rock",
+          "image": "🪨",
+          "categoryId": "heavy"
+        },
+        {
+          "id": "elephant",
+          "label": "Elephant",
+          "image": "🐘",
+          "categoryId": "heavy"
+        },
+        {
+          "id": "feather",
+          "label": "Feather",
+          "image": "🪶",
+          "categoryId": "light"
+        },
+        {
+          "id": "balloon",
+          "label": "Balloon",
+          "image": "🎈",
+          "categoryId": "light"
+        }
+      ]
+    },
+    {
+      "id": "games-depth-measure-full-empty",
+      "type": "SORT_CATEGORY",
+      "subjectId": "games",
+      "skill": "measurement-compare",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-depth-measure-full-empty",
+      "categories": [
+        {
+          "id": "full",
+          "label": "Full"
+        },
+        {
+          "id": "empty",
+          "label": "Empty"
+        }
+      ],
+      "items": [
+        {
+          "id": "full-cup",
+          "label": "Full cup",
+          "image": "🥤",
+          "categoryId": "full"
+        },
+        {
+          "id": "full-basket",
+          "label": "Full basket",
+          "image": "🧺",
+          "categoryId": "full"
+        },
+        {
+          "id": "empty-box",
+          "label": "Empty box",
+          "image": "📦",
+          "categoryId": "empty"
+        },
+        {
+          "id": "empty-bottle",
+          "label": "Empty bottle",
+          "image": "🍾",
+          "categoryId": "empty"
+        }
+      ]
+    },
+    {
+      "id": "games-depth-sel-sharing",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "sel-social",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-depth-sel-sharing",
+      "options": [
+        {
+          "id": "share",
+          "label": "Sharing toys",
+          "image": "🧸🤝"
+        },
+        {
+          "id": "grab",
+          "label": "Grabbing toys",
+          "image": "🧸💢"
+        },
+        {
+          "id": "hide",
+          "label": "Hiding toys",
+          "image": "🧸🙈"
+        }
+      ],
+      "answer": "share"
+    },
+    {
+      "id": "games-depth-sel-help",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "sel-social",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "games-depth-sel-help",
+      "options": [
+        {
+          "id": "heavy",
+          "label": "Heavy bag",
+          "image": "🎒😓"
+        },
+        {
+          "id": "light",
+          "label": "Light bag",
+          "image": "🎒😊"
+        },
+        {
+          "id": "empty",
+          "label": "No bag",
+          "image": "🚶"
+        }
+      ],
+      "answer": "heavy"
     }
   ]
 }

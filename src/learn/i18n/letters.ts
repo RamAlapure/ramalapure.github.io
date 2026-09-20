@@ -48,7 +48,7 @@ export function digitLabel(value: string | number, language: LearnLanguage): str
 }
 
 export function letterFromActivityKey(instructionKey: string): string | null {
-  const match = instructionKey.match(/(?:alphabet-letter|alphabet-picture|writing-letter)-([a-j])$/);
+  const match = instructionKey.match(/(?:alphabet-letter|alphabet-picture|writing-letter)-([a-z])$/);
   return match?.[1] ?? null;
 }
 

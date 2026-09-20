@@ -1,0 +1,373 @@
+import type { Activity } from '../app/types';
+import type { LevelId } from '../curriculum/levels';
+import {
+  addition,
+  beginningSound,
+  clockRead,
+  coinCount,
+  colorSelection,
+  counting,
+  imageChoice,
+  letterSound,
+  matching,
+  multipleChoice,
+  numberLine,
+  oddOneOut,
+  patternComplete,
+  placeValue,
+  readComprehend,
+  sentenceRead,
+  sequenceOrder,
+  shapeSelection,
+  sortCategory,
+  tracing,
+  wordBuild,
+  wordSort,
+} from '../curriculum/builders';
+import type { ActivityAuthoring } from './types';
+
+function assertAnswerInOptions(
+  answer: string,
+  options: Array<{ id: string }>,
+  activityId: string,
+): void {
+  if (!options.some((option) => option.id === answer)) {
+    throw new Error(`Activity "${activityId}": answer "${answer}" is not in options.`);
+  }
+}
+
+type CompileHandler = (definition: ActivityAuthoring, level: LevelId) => Activity;
+
+export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> = {
+  MULTIPLE_CHOICE(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'MULTIPLE_CHOICE' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return multipleChoice(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  IMAGE_CHOICE(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'IMAGE_CHOICE' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return imageChoice(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        image: option.image,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  COUNTING(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'COUNTING' }>;
+    return counting(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.itemEmoji,
+      def.count,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  MATCHING(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'MATCHING' }>;
+    return matching(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.pairs,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  COLOR_SELECTION(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'COLOR_SELECTION' }>;
+    return colorSelection(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.target,
+      def.difficulty ?? 1,
+      def.swatchLabels,
+      level,
+    );
+  },
+  SHAPE_SELECTION(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'SHAPE_SELECTION' }>;
+    return shapeSelection(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.target,
+      def.difficulty ?? 1,
+      def.shapeLabels,
+      level,
+    );
+  },
+  TRACING(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'TRACING' }>;
+    return tracing(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.patternId,
+      def.displayLabel,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  LETTER_SOUND(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'LETTER_SOUND' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return letterSound(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.promptText,
+      def.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  BEGINNING_SOUND(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'BEGINNING_SOUND' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return beginningSound(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        image: option.image,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  WORD_BUILD(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'WORD_BUILD' }>;
+    return wordBuild(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.word,
+      def.tiles,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  NUMBER_LINE(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'NUMBER_LINE' }>;
+    return numberLine(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.min,
+      def.max,
+      def.target,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  ADDITION(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'ADDITION' }>;
+    const mode = def.mode ?? 'addition';
+    return addition(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.leftCount,
+      def.rightCount ?? 0,
+      def.itemEmoji,
+      def.difficulty ?? 1,
+      level,
+      mode,
+      { totalCount: def.totalCount, subtractCount: def.subtractCount, sum: def.sum },
+    );
+  },
+  WORD_SORT(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'WORD_SORT' }>;
+    return wordSort(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.categories,
+      def.items,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  SENTENCE_READ(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'SENTENCE_READ' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return sentenceRead(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.sentence,
+      def.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        image: option.image,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  READ_COMPREHEND(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'READ_COMPREHEND' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return readComprehend(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.passage,
+      def.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  PLACE_VALUE(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'PLACE_VALUE' }>;
+    return placeValue(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.tens,
+      def.ones,
+      def.mode,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  CLOCK_READ(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'CLOCK_READ' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return clockRead(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.hour,
+      def.minute,
+      def.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  COIN_COUNT(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'COIN_COUNT' }>;
+    return coinCount(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.targetAmount,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  ODD_ONE_OUT(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'ODD_ONE_OUT' }>;
+    assertAnswerInOptions(def.answer, def.items, def.id);
+    return oddOneOut(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.items,
+      def.answer,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  SORT_CATEGORY(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'SORT_CATEGORY' }>;
+    return sortCategory(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.categories,
+      def.items,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  SEQUENCE_ORDER(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'SEQUENCE_ORDER' }>;
+    return sequenceOrder(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.items,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  PATTERN_COMPLETE(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'PATTERN_COMPLETE' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return patternComplete(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.items,
+      def.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+};

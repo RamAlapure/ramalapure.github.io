@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { Activity } from '../../app/types';
+import { activityCompletion, type OnActivityComplete } from '../../progress/activity-completion';
 import { useLearnAudio } from '../../context/LearnAudioContext';
 import { useLearnI18n } from '../../context/LearnI18nContext';
 import { ActivityFeedback } from '../ActivityFeedback';
-import { completeWithFeedback } from '../complete-with-feedback';
+import { completeWithFeedbackDetailed } from '../complete-with-feedback';
 
 interface MatchingRendererProps {
   activity: Activity & { type: 'MATCHING' };
-  onComplete: (correct: boolean) => void;
+  onComplete: OnActivityComplete;
 }
 
 type MatchSide = 'left' | 'right';
@@ -42,6 +43,7 @@ export function MatchingRenderer({ activity, onComplete }: MatchingRendererProps
   const [matchedRights, setMatchedRights] = useState<string[]>([]);
   const [wrongPair, setWrongPair] = useState(false);
   const [finished, setFinished] = useState(false);
+  const mistakeCountRef = useRef(0);
 
   const totalPairs = activity.content.pairs.length;
   const allMatched = matchedRights.length === totalPairs;
@@ -76,12 +78,17 @@ export function MatchingRenderer({ activity, onComplete }: MatchingRendererProps
 
       if (nextMatched.length === totalPairs) {
         setFinished(true);
-        completeWithFeedback(true, onComplete);
+        const mistakes = mistakeCountRef.current;
+        completeWithFeedbackDetailed(
+          activityCompletion(true, mistakes + totalPairs, mistakes === 0),
+          onComplete,
+        );
       }
       return;
     }
 
     setWrongPair(true);
+    mistakeCountRef.current += 1;
     speakTryAgain();
     window.setTimeout(() => {
       setWrongPair(false);

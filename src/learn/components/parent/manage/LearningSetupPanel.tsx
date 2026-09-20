@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { SubjectId } from '../../../app/types';
-import { getActivityCount, getTotalActivityCount } from '../../../curriculum/nursery';
-import { subjects } from '../../../curriculum/subjects';
+import { getActivityCount, getTotalActivityCount } from '../../../curriculum/activities';
+import { levelLabelKey, normalizeLevel } from '../../../curriculum/levels';
+import { getSubjectsForLevel } from '../../../curriculum/subjects';
 import { useLearnI18n } from '../../../context/LearnI18nContext';
 import {
   DAILY_LIMIT_OPTIONS,
+  getEnabledSubjects,
   getLearnPreferences,
   SESSION_LENGTH_OPTIONS,
+  SUBJECT_SCHEMA_VERSION,
 } from '../../../storage/preferences';
 import type { DifficultyMode, LearnPreferences, LearnStore } from '../../../storage/types';
 
@@ -17,14 +20,15 @@ interface LearningSetupPanelProps {
 
 export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetupPanelProps) {
   const { tUi, tUiDigits, tSubject } = useLearnI18n();
+  const level = normalizeLevel(store.profile?.ageGroup);
+  const levelLabel = tUi(levelLabelKey(level));
+  const levelSubjects = getSubjectsForLevel(level);
   const current = getLearnPreferences(store);
   const [sessionLength, setSessionLength] = useState(current.sessionLength ?? 4);
   const [dailyGoal, setDailyGoal] = useState(current.dailyGoal ?? 12);
   const [difficultyMode, setDifficultyMode] = useState<DifficultyMode>(current.difficultyMode ?? 'adaptive');
   const [dailyLimitMinutes, setDailyLimitMinutes] = useState(current.dailyLimitMinutes ?? 0);
-  const [enabledSubjects, setEnabledSubjects] = useState<SubjectId[]>(
-    current.enabledSubjects ?? subjects.map((subject) => subject.id),
-  );
+  const [enabledSubjects, setEnabledSubjects] = useState<SubjectId[]>(getEnabledSubjects(store));
   const [saveMessage, setSaveMessage] = useState('');
 
   useEffect(() => {
@@ -33,9 +37,9 @@ export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetup
     setDailyGoal(prefs.dailyGoal ?? 12);
     setDifficultyMode(prefs.difficultyMode ?? 'adaptive');
     setDailyLimitMinutes(prefs.dailyLimitMinutes ?? 0);
-    setEnabledSubjects(prefs.enabledSubjects ?? subjects.map((subject) => subject.id));
+    setEnabledSubjects(getEnabledSubjects(store));
     setSaveMessage('');
-  }, [store.profile?.id, store.preferences]);
+  }, [store.profile?.id, store.preferences, levelSubjects]);
 
   function toggleSubject(subjectId: SubjectId) {
     setEnabledSubjects((currentSubjects) => {
@@ -55,6 +59,7 @@ export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetup
       difficultyMode,
       dailyLimitMinutes,
       enabledSubjects,
+      subjectSchemaVersion: SUBJECT_SCHEMA_VERSION,
     });
     setSaveMessage(tUi('parent.saved'));
   }
@@ -139,9 +144,15 @@ export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetup
       </div>
 
       <div className="learn-dashboard-card">
-        <h3 className="learn-dashboard-heading">{tUi('parent.learning.subjects')}</h3>
+        <div className="learn-subjects-header">
+          <h3 className="learn-dashboard-heading">{tUi('parent.learning.subjects')}</h3>
+          <span className="learn-level-pill">{levelLabel}</span>
+        </div>
         <p className="learn-subtitle">
-          {tUiDigits('parent.subjectsSummary', { count: getTotalActivityCount() })}
+          {tUiDigits('parent.subjectsSummary', {
+            count: getTotalActivityCount(level),
+            level: levelLabel,
+          })}
         </p>
         <table className="learn-data-table learn-subject-table">
           <thead>
@@ -152,12 +163,12 @@ export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetup
             </tr>
           </thead>
           <tbody>
-            {subjects.map((subject) => {
+            {levelSubjects.map((subject) => {
               const enabled = enabledSubjects.includes(subject.id);
               return (
                 <tr key={subject.id}>
                   <td>{subject.emoji} {tSubject(subject.id)}</td>
-                  <td className="is-num">{getActivityCount(subject.id)}</td>
+                  <td className="is-num">{getActivityCount(level, subject.id)}</td>
                   <td className="is-check">
                     <input
                       type="checkbox"

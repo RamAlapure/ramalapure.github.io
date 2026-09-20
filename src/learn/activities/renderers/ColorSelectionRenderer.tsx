@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import type { Activity } from '../../app/types';
+import type { OnActivityComplete } from '../../progress/activity-completion';
 import { ActivityFeedback } from '../ActivityFeedback';
 import { completeWithFeedback } from '../complete-with-feedback';
 
 interface ColorSelectionRendererProps {
   activity: Activity & { type: 'COLOR_SELECTION' };
-  onComplete: (correct: boolean) => void;
+  onComplete: OnActivityComplete;
 }
 
 export function ColorSelectionRenderer({ activity, onComplete }: ColorSelectionRendererProps) {

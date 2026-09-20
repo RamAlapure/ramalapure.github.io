@@ -1,0 +1,395 @@
+{
+  "ageGroup": "jkg",
+  "activities": [
+    {
+      "id": "jkg-patterns-ab-red-blue-1",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-ab-red-blue-1",
+      "items": [
+        "🔴",
+        "🔵",
+        "🔴",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "blue",
+          "label": "🔵"
+        },
+        {
+          "id": "red",
+          "label": "🔴"
+        },
+        {
+          "id": "green",
+          "label": "🟢"
+        }
+      ],
+      "answer": "blue"
+    },
+    {
+      "id": "jkg-patterns-ab-circle-square-2",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-ab-circle-square-2",
+      "items": [
+        "⬤",
+        "⬜",
+        "⬤",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "square",
+          "label": "⬜"
+        },
+        {
+          "id": "circle",
+          "label": "⬤"
+        },
+        {
+          "id": "triangle",
+          "label": "🔺"
+        }
+      ],
+      "answer": "square"
+    },
+    {
+      "id": "jkg-patterns-aab-star-3",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-aab-star-3",
+      "items": [
+        "⭐",
+        "⭐",
+        "🌙",
+        "⭐",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "moon",
+          "label": "🌙"
+        },
+        {
+          "id": "star",
+          "label": "⭐"
+        },
+        {
+          "id": "sun",
+          "label": "☀️"
+        }
+      ],
+      "answer": "moon"
+    },
+    {
+      "id": "jkg-patterns-abc-colors-4",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-abc-colors-4",
+      "items": [
+        "🔴",
+        "🟠",
+        "🟡",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "green",
+          "label": "🟢"
+        },
+        {
+          "id": "yellow",
+          "label": "🟡"
+        },
+        {
+          "id": "orange",
+          "label": "🟠"
+        }
+      ],
+      "answer": "green"
+    },
+    {
+      "id": "jkg-patterns-grow-plant-5",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-grow-plant-5",
+      "items": [
+        "🌱",
+        "🌿",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "tree",
+          "label": "🌳"
+        },
+        {
+          "id": "seed",
+          "label": "🌱"
+        },
+        {
+          "id": "leaf",
+          "label": "🍃"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "jkg-patterns-ab-heart-6",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-ab-heart-6",
+      "items": [
+        "💛",
+        "💙",
+        "💛",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "blue",
+          "label": "💙"
+        },
+        {
+          "id": "yellow",
+          "label": "💛"
+        },
+        {
+          "id": "pink",
+          "label": "💗"
+        }
+      ],
+      "answer": "blue"
+    },
+    {
+      "id": "jkg-patterns-ab-red-blue-7",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-ab-red-blue-7",
+      "items": [
+        "🔴",
+        "🔵",
+        "🔴",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "blue",
+          "label": "🔵"
+        },
+        {
+          "id": "red",
+          "label": "🔴"
+        },
+        {
+          "id": "green",
+          "label": "🟢"
+        }
+      ],
+      "answer": "blue"
+    },
+    {
+      "id": "jkg-patterns-ab-circle-square-8",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-ab-circle-square-8",
+      "items": [
+        "⬤",
+        "⬜",
+        "⬤",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "square",
+          "label": "⬜"
+        },
+        {
+          "id": "circle",
+          "label": "⬤"
+        },
+        {
+          "id": "triangle",
+          "label": "🔺"
+        }
+      ],
+      "answer": "square"
+    },
+    {
+      "id": "jkg-patterns-aab-star-9",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-aab-star-9",
+      "items": [
+        "⭐",
+        "⭐",
+        "🌙",
+        "⭐",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "moon",
+          "label": "🌙"
+        },
+        {
+          "id": "star",
+          "label": "⭐"
+        },
+        {
+          "id": "sun",
+          "label": "☀️"
+        }
+      ],
+      "answer": "moon"
+    },
+    {
+      "id": "jkg-patterns-abc-colors-10",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-abc-colors-10",
+      "items": [
+        "🔴",
+        "🟠",
+        "🟡",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "green",
+          "label": "🟢"
+        },
+        {
+          "id": "yellow",
+          "label": "🟡"
+        },
+        {
+          "id": "orange",
+          "label": "🟠"
+        }
+      ],
+      "answer": "green"
+    },
+    {
+      "id": "jkg-patterns-grow-plant-11",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-grow-plant-11",
+      "items": [
+        "🌱",
+        "🌿",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "tree",
+          "label": "🌳"
+        },
+        {
+          "id": "seed",
+          "label": "🌱"
+        },
+        {
+          "id": "leaf",
+          "label": "🍃"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "jkg-patterns-ab-heart-12",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "pattern-complete",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-ab-heart-12",
+      "items": [
+        "💛",
+        "💙",
+        "💛",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "blue",
+          "label": "💙"
+        },
+        {
+          "id": "yellow",
+          "label": "💛"
+        },
+        {
+          "id": "pink",
+          "label": "💗"
+        }
+      ],
+      "answer": "blue"
+    },
+    {
+      "id": "jkg-patterns-depth-shape-ab",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "patterns",
+      "skill": "shape-patterns",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-patterns-depth-shape-ab",
+      "items": [
+        "⭕",
+        "⬜",
+        "⭕",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "sq",
+          "label": "⬜"
+        },
+        {
+          "id": "circ",
+          "label": "⭕"
+        },
+        {
+          "id": "tri",
+          "label": "🔺"
+        }
+      ],
+      "answer": "sq"
+    }
+  ]
+}

@@ -80,14 +80,16 @@ export function FocusPanel({ store, onPracticeSubject }: FocusPanelProps) {
           <ul className="learn-recommendation-list">
             {recommendations.map((item) => (
               <li key={`${item.subjectId}-${item.skillLabel}`} className="learn-recommendation-item">
-                <strong>{item.subjectEmoji} {item.subjectLabel}</strong>
-                <span>{item.skillLabel}</span>
-                <span className="learn-recommendation-suggestion">
-                  {tUiDigits('parent.suggestedActivities', { count: item.suggestedCount })}
-                </span>
+                <div className="learn-recommendation-copy">
+                  <strong>{item.subjectEmoji} {item.subjectLabel}</strong>
+                  <span>{item.skillLabel}</span>
+                  <span className="learn-recommendation-suggestion">
+                    {tUiDigits('parent.suggestedActivities', { count: item.suggestedCount })}
+                  </span>
+                </div>
                 <button
                   type="button"
-                  className="learn-btn learn-btn-compact"
+                  className="learn-btn learn-btn-compact learn-recommendation-action"
                   onClick={() => onPracticeSubject(item.subjectId)}
                 >
                   {tUi('parent.practiceNow')}

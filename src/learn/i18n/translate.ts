@@ -1,4 +1,5 @@
 import { getCatalog } from './catalog';
+import { formatSkillIdAsLabel } from './skill-labels';
 import type { LearnLanguage } from './types';
 
 function interpolate(template: string, params?: Record<string, string | number>): string {
@@ -61,7 +62,9 @@ export function translateAudio(
 }
 
 export function translateSkill(language: LearnLanguage, skillId: string): string {
-  return translate(language, 'skills', skillId);
+  const translated = translate(language, 'skills', skillId);
+  if (translated !== skillId) return translated;
+  return formatSkillIdAsLabel(skillId);
 }
 
 export function translateBadge(language: LearnLanguage, subjectId: string): string {

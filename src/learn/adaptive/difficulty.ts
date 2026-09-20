@@ -3,6 +3,11 @@ import type { Activity } from '../app/types';
 export const MIN_DIFFICULTY = 1;
 export const MAX_DIFFICULTY = 4;
 
+/** Authored difficulty band on the activity (1–4). */
+export function activityDifficultyBand(activity: Activity): number {
+  return clampDifficulty(activity.difficulty);
+}
+
 /** Derive a stable 1–4 difficulty from activity content. */
 export function getEffectiveDifficulty(activity: Activity): number {
   if (activity.type === 'COUNTING') {
@@ -56,18 +61,40 @@ export function clampDifficulty(level: number): number {
   return Math.min(MAX_DIFFICULTY, Math.max(MIN_DIFFICULTY, level));
 }
 
+import type { ActivityResult } from '../storage/types';
+import type { DifficultyBandStats } from '../progress/mastery-score';
+import { buildDifficultyBands, targetDifficultyFromBands } from '../progress/mastery-score';
+
 /**
  * Map mastery to the difficulty band the child should practice next.
- * >=90% harder, 70–89% steady, <70% easier.
+ * Uses per-band progress when attempt history exists.
  */
-export function targetDifficultyForMastery(masteryPercent: number, attempts: number): number {
-  if (attempts === 0) return 2;
+export function targetDifficultyForMastery(
+  masteryPercent: number,
+  attempts: number,
+  results: ActivityResult[] = [],
+): number {
+  if (results.length > 0) {
+    const bands = buildDifficultyBands(results);
+    return targetDifficultyFromBands(bands, masteryPercent, attempts);
+  }
+
+  if (attempts === 0) return 1;
   if (masteryPercent >= 90) return 4;
   if (masteryPercent >= 70) return 3;
   if (masteryPercent >= 50) return 2;
   return 1;
 }
 
+export function targetDifficultyForSkillResults(
+  results: ActivityResult[],
+  masteryPercent: number,
+  attempts: number,
+): number {
+  const bands: DifficultyBandStats[] = buildDifficultyBands(results);
+  return targetDifficultyFromBands(bands, masteryPercent, attempts);
+}
+
 export function difficultyDistance(activity: Activity, targetDifficulty: number): number {
-  return Math.abs(getEffectiveDifficulty(activity) - targetDifficulty);
+  return Math.abs(activityDifficultyBand(activity) - targetDifficulty);
 }

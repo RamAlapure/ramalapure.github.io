@@ -1,0 +1,783 @@
+{
+  "ageGroup": "jkg",
+  "activities": [
+    {
+      "id": "jkg-words-build-cat",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-cat",
+      "word": "CAT",
+      "tiles": [
+        "C",
+        "A",
+        "T",
+        "B",
+        "R"
+      ]
+    },
+    {
+      "id": "jkg-words-build-dog",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-dog",
+      "word": "DOG",
+      "tiles": [
+        "D",
+        "O",
+        "G",
+        "P",
+        "L"
+      ]
+    },
+    {
+      "id": "jkg-words-build-sun",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-sun",
+      "word": "SUN",
+      "tiles": [
+        "S",
+        "U",
+        "N",
+        "M",
+        "T"
+      ]
+    },
+    {
+      "id": "jkg-words-build-hat",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-hat",
+      "word": "HAT",
+      "tiles": [
+        "H",
+        "A",
+        "T",
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "jkg-words-build-bus",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-bus",
+      "word": "BUS",
+      "tiles": [
+        "B",
+        "U",
+        "S",
+        "D",
+        "G"
+      ]
+    },
+    {
+      "id": "jkg-words-build-bed",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-bed",
+      "word": "BED",
+      "tiles": [
+        "B",
+        "E",
+        "D",
+        "R",
+        "P"
+      ]
+    },
+    {
+      "id": "jkg-words-build-pen",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-pen",
+      "word": "PEN",
+      "tiles": [
+        "P",
+        "E",
+        "N",
+        "T",
+        "L"
+      ]
+    },
+    {
+      "id": "jkg-words-build-cup",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-cup",
+      "word": "CUP",
+      "tiles": [
+        "C",
+        "U",
+        "P",
+        "A",
+        "S"
+      ]
+    },
+    {
+      "id": "jkg-words-build-map",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-map",
+      "word": "MAP",
+      "tiles": [
+        "M",
+        "A",
+        "P",
+        "C",
+        "T"
+      ]
+    },
+    {
+      "id": "jkg-words-build-red",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-red",
+      "word": "RED",
+      "tiles": [
+        "R",
+        "E",
+        "D",
+        "B",
+        "G"
+      ]
+    },
+    {
+      "id": "jkg-words-build-box",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-box",
+      "word": "BOX",
+      "tiles": [
+        "B",
+        "O",
+        "X",
+        "Y",
+        "P"
+      ]
+    },
+    {
+      "id": "jkg-words-build-jam",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-jam",
+      "word": "JAM",
+      "tiles": [
+        "J",
+        "A",
+        "M",
+        "B",
+        "K"
+      ]
+    },
+    {
+      "id": "jkg-words-build-fun",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-fun",
+      "word": "FUN",
+      "tiles": [
+        "F",
+        "U",
+        "N",
+        "T",
+        "B"
+      ]
+    },
+    {
+      "id": "jkg-words-build-big",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-big",
+      "word": "BIG",
+      "tiles": [
+        "B",
+        "I",
+        "G",
+        "D",
+        "P"
+      ]
+    },
+    {
+      "id": "jkg-words-build-run",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-run",
+      "word": "RUN",
+      "tiles": [
+        "R",
+        "U",
+        "N",
+        "M",
+        "T"
+      ]
+    },
+    {
+      "id": "jkg-words-picture-cat",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-cat",
+      "options": [
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶"
+        },
+        {
+          "id": "sun",
+          "label": "Sun",
+          "image": "☀️"
+        }
+      ],
+      "answer": "cat"
+    },
+    {
+      "id": "jkg-words-picture-dog",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-dog",
+      "options": [
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "sun",
+          "label": "Sun",
+          "image": "☀️"
+        }
+      ],
+      "answer": "dog"
+    },
+    {
+      "id": "jkg-words-picture-sun",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-sun",
+      "options": [
+        {
+          "id": "sun",
+          "label": "Sun",
+          "image": "☀️"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶"
+        }
+      ],
+      "answer": "sun"
+    },
+    {
+      "id": "jkg-words-picture-hat",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-hat",
+      "options": [
+        {
+          "id": "hat",
+          "label": "Hat",
+          "image": "🎩"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶"
+        }
+      ],
+      "answer": "hat"
+    },
+    {
+      "id": "jkg-words-picture-bus",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-bus",
+      "options": [
+        {
+          "id": "bus",
+          "label": "Bus",
+          "image": "🚌"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶"
+        }
+      ],
+      "answer": "bus"
+    },
+    {
+      "id": "jkg-words-picture-pen",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-pen",
+      "options": [
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        },
+        {
+          "id": "ice",
+          "label": "Ice",
+          "image": "🧊"
+        }
+      ],
+      "answer": "pen"
+    },
+    {
+      "id": "jkg-words-picture-egg",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-egg",
+      "options": [
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        },
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "ice",
+          "label": "Ice",
+          "image": "🧊"
+        }
+      ],
+      "answer": "egg"
+    },
+    {
+      "id": "jkg-words-picture-ice",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-ice",
+      "options": [
+        {
+          "id": "ice",
+          "label": "Ice",
+          "image": "🧊"
+        },
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        }
+      ],
+      "answer": "ice"
+    },
+    {
+      "id": "jkg-words-picture-jam",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-jam",
+      "options": [
+        {
+          "id": "jam",
+          "label": "Jam",
+          "image": "🍓"
+        },
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        }
+      ],
+      "answer": "jam"
+    },
+    {
+      "id": "jkg-words-picture-key",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-key",
+      "options": [
+        {
+          "id": "key",
+          "label": "Key",
+          "image": "🔑"
+        },
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        }
+      ],
+      "answer": "key"
+    },
+    {
+      "id": "jkg-words-picture-log",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-log",
+      "options": [
+        {
+          "id": "log",
+          "label": "Log",
+          "image": "🪵"
+        },
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        }
+      ],
+      "answer": "log"
+    },
+    {
+      "id": "jkg-words-picture-mop",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-mop",
+      "options": [
+        {
+          "id": "mop",
+          "label": "Mop",
+          "image": "🧹"
+        },
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        }
+      ],
+      "answer": "mop"
+    },
+    {
+      "id": "jkg-words-picture-net",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "word-picture-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-picture-net",
+      "options": [
+        {
+          "id": "net",
+          "label": "Net",
+          "image": "🥅"
+        },
+        {
+          "id": "pen",
+          "label": "Pen",
+          "image": "🖊️"
+        },
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        }
+      ],
+      "answer": "net"
+    },
+    {
+      "id": "jkg-reading-research-story-farm",
+      "type": "READ_COMPREHEND",
+      "subjectId": "words",
+      "skill": "story-comprehension",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-reading-research-story-farm",
+      "passage": [
+        "Old MacDonald had a little farm.",
+        "A cow said moo and a dog said woof.",
+        "The hen laid eggs in the red barn."
+      ],
+      "options": [
+        {
+          "id": "farm",
+          "label": "A farm with animals"
+        },
+        {
+          "id": "beach",
+          "label": "A beach with shells"
+        },
+        {
+          "id": "space",
+          "label": "A rocket in space"
+        }
+      ],
+      "answer": "farm"
+    },
+    {
+      "id": "jkg-reading-research-story-park",
+      "type": "READ_COMPREHEND",
+      "subjectId": "words",
+      "skill": "story-comprehension",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-reading-research-story-park",
+      "passage": [
+        "Maya went to the park with her kite.",
+        "The wind blew and the kite flew high.",
+        "She laughed and ran on the green grass."
+      ],
+      "options": [
+        {
+          "id": "park",
+          "label": "Flying a kite in the park"
+        },
+        {
+          "id": "kitchen",
+          "label": "Cooking in the kitchen"
+        },
+        {
+          "id": "bed",
+          "label": "Sleeping in bed"
+        }
+      ],
+      "answer": "park"
+    },
+    {
+      "id": "jkg-reading-research-story-rain",
+      "type": "READ_COMPREHEND",
+      "subjectId": "words",
+      "skill": "story-comprehension",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-reading-research-story-rain",
+      "passage": [
+        "Dark clouds covered the sky.",
+        "Ravi opened his umbrella and walked home.",
+        "He splashed in a small puddle and smiled."
+      ],
+      "options": [
+        {
+          "id": "rain",
+          "label": "Walking home in the rain"
+        },
+        {
+          "id": "desert",
+          "label": "Riding a camel in the desert"
+        },
+        {
+          "id": "snow",
+          "label": "Building a snowman"
+        }
+      ],
+      "answer": "rain"
+    },
+    {
+      "id": "jkg-words-depth-spell-cat",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "cvc-spelling",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-depth-spell-cat",
+      "word": "CAT",
+      "tiles": [
+        "C",
+        "A",
+        "T",
+        "B",
+        "R"
+      ]
+    },
+    {
+      "id": "jkg-words-depth-spell-dog",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "cvc-spelling",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-depth-spell-dog",
+      "word": "DOG",
+      "tiles": [
+        "D",
+        "O",
+        "G",
+        "P",
+        "L"
+      ]
+    },
+    {
+      "id": "jkg-words-depth-spell-hat",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "cvc-spelling",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-depth-spell-hat",
+      "word": "HAT",
+      "tiles": [
+        "H",
+        "A",
+        "T",
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "jkg-words-depth-spell-pen",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "cvc-spelling",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-depth-spell-pen",
+      "word": "PEN",
+      "tiles": [
+        "P",
+        "E",
+        "N",
+        "T",
+        "L"
+      ]
+    },
+    {
+      "id": "jkg-words-depth-spell-bus",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "cvc-spelling",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-depth-spell-bus",
+      "word": "BUS",
+      "tiles": [
+        "B",
+        "U",
+        "S",
+        "D",
+        "G"
+      ]
+    }
+  ]
+}

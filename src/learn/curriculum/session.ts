@@ -1,10 +1,10 @@
 import type { AdaptiveSessionPlan } from '../adaptive/engine';
 import { buildAdaptiveSubjectSession } from '../adaptive/engine';
 import type { Activity, SubjectId } from '../app/types';
+import { getActivitiesForSubjectForProfile } from './activities';
 import type { LearnLanguage } from '../i18n/types';
 import type { LearnStore } from '../storage/types';
 import { shuffle } from './builders';
-import { getActivitiesForSubject } from './nursery';
 
 export const SESSION_SIZE = 4;
 
@@ -15,8 +15,9 @@ export function buildSubjectSession(
   subjectId: SubjectId,
   size = SESSION_SIZE,
   language: LearnLanguage = 'en',
+  ageGroup?: string,
 ): Activity[] {
-  const pool = getActivitiesForSubject(subjectId, language);
+  const pool = getActivitiesForSubjectForProfile(ageGroup, subjectId, language);
   if (pool.length === 0) return [];
   return shuffle(pool).slice(0, Math.min(size, pool.length));
 }

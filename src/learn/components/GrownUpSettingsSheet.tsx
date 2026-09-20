@@ -1,17 +1,26 @@
 import { useEffect, useState } from 'react';
 import { applyPref, THEME_CHANGE_EVENT, type ResolvedTheme } from '../../scripts/theme';
-import { LANGUAGE_LABELS, useLearnI18n } from '../context/LearnI18nContext';
+import { LEVELS, levelLabelKey, type LevelId } from '../curriculum/levels';
+import { useLearnI18n } from '../context/LearnI18nContext';
+
 interface GrownUpSettingsSheetProps {
   onOpenParentHub: () => void;
   onClose: () => void;
+  level?: LevelId;
+  onLevelChange?: (level: LevelId) => void;
 }
 
 function readResolvedTheme(): ResolvedTheme {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
 
-export function GrownUpSettingsSheet({ onOpenParentHub, onClose }: GrownUpSettingsSheetProps) {
-  const { language, languages, setLanguage, tUi } = useLearnI18n();
+export function GrownUpSettingsSheet({
+  onOpenParentHub,
+  onClose,
+  level,
+  onLevelChange,
+}: GrownUpSettingsSheetProps) {
+  const { tUi } = useLearnI18n();
   const [theme, setTheme] = useState<ResolvedTheme>(readResolvedTheme());
 
   useEffect(() => {
@@ -48,22 +57,24 @@ export function GrownUpSettingsSheet({ onOpenParentHub, onClose }: GrownUpSettin
         </div>
         <p className="learn-subtitle">{tUi('settings.grownUpHint')}</p>
 
-        <div className="learn-grownup-field">
-          <span className="learn-field-label">{tUi('parent.language')}</span>
-          <div className="learn-setting-chips" role="group" aria-label={tUi('parent.language')}>
-            {languages.map((code) => (
-              <button
-                key={code}
-                type="button"
-                className={`learn-profile-chip ${language === code ? 'is-active' : ''}`.trim()}
-                aria-pressed={language === code}
-                onClick={() => setLanguage(code)}
-              >
-                {LANGUAGE_LABELS[code]}
-              </button>
-            ))}
+        {level && onLevelChange ? (
+          <div className="learn-grownup-field">
+            <span className="learn-field-label">{tUi('settings.classLevel')}</span>
+            <div className="learn-setting-chips" role="group" aria-label={tUi('settings.classLevel')}>
+              {LEVELS.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  className={`learn-profile-chip ${level === option ? 'is-active' : ''}`.trim()}
+                  aria-pressed={level === option}
+                  onClick={() => onLevelChange(option)}
+                >
+                  {tUi(levelLabelKey(option))}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div className="learn-grownup-field">
           <span className="learn-field-label">{tUi('settings.theme')}</span>

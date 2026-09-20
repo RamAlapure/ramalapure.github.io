@@ -5,9 +5,17 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/split-posts.mjs && npm run validate-content && astro build",
+    "build": "node scripts/split-posts.mjs && npm run test && npm run validate-content && astro build",
     "preview": "astro preview",
     "split-posts": "node scripts/split-posts.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate-jkg": "node scripts/generate/jkg-content.mjs",
+    "generate-skg": "node scripts/generate/skg-content.mjs",
+    "generate-grade1": "node scripts/generate/grade1-content.mjs",
+    "enrich-gaps": "node scripts/generate/enrich-gaps.mjs",
+    "sync-skill-registry": "node scripts/generate/sync-skill-registry.mjs",
+    "generate-languages": "node scripts/generate/language-subjects.mjs",
     "validate-content": "npx tsx scripts/validate-learn-content.mjs",
     "export-content": "npx tsx scripts/export-learn-content.mjs",
     "generate-learn-icons": "node scripts/generate-learn-icons.mjs",
@@ -25,6 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "@vite-pwa/astro": "^1.2.0",
     "sharp": "^0.35.4",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.7"
   }
 }

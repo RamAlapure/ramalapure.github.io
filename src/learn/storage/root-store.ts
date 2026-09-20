@@ -1,4 +1,10 @@
+import type { LevelId } from '../curriculum/levels';
+import { normalizeLevel } from '../curriculum/levels';
+import { canonicalSubjectId, type SubjectId } from '../curriculum/subjects';
 import type { LearnLanguage } from '../i18n/types';
+import { skillKey } from '../progress/mastery';
+import { normalizeBadgeKeys } from '../rewards/badges';
+import { normalizeActivityResult } from './attempt-metadata';
 import type {
   ActivityResult,
   ChildProfile,
@@ -9,10 +15,14 @@ import type {
   LearnStore,
   SkillRecord,
 } from './types';
-import { defaultLearnPreferences } from './preferences';
+import {
+  defaultLearnPreferences,
+  migrateLearnPreferences,
+  SUBJECT_SCHEMA_VERSION,
+} from './preferences';
 import { normalizeLearnerAvatar, type LearnerAvatar } from './profile-avatar';
 
-export type AgeGroup = 'nursery' | 'class1';
+export type AgeGroup = LevelId;
 
 export interface ProfileData {
   profile: ChildProfile;
@@ -85,7 +95,7 @@ export function emptyProfileData(
       sessionsCompleted: 0,
       bySubject: {},
     },
-    preferences: defaultLearnPreferences(),
+    preferences: defaultLearnPreferences(ageGroup),
   };
 }
 
@@ -105,16 +115,95 @@ export function emptyRootStore(): LearnRootStore {
   };
 }
 
+function isOldBySubjectFormat(
+  bySubject: Record<string, unknown> | undefined,
+): bySubject is Partial<Record<SubjectId, number>> {
+  if (!bySubject) return false;
+  return Object.values(bySubject).some((value) => typeof value === 'number');
+}
+
+function normalizeBySubject(
+  bySubject: Record<string, unknown> | undefined,
+): LearnSessions['bySubject'] {
+  if (!bySubject || Object.keys(bySubject).length === 0) return {};
+
+  if (isOldBySubjectFormat(bySubject)) {
+    const subjects: Partial<Record<SubjectId, number>> = {};
+    for (const [subjectId, count] of Object.entries(bySubject)) {
+      if (typeof count === 'number') {
+        const canonical = canonicalSubjectId(subjectId);
+        subjects[canonical] = (subjects[canonical] ?? 0) + count;
+      }
+    }
+    return { nursery: subjects };
+  }
+
+  const normalized: LearnSessions['bySubject'] = {};
+  for (const [levelKey, levelValue] of Object.entries(bySubject)) {
+    if (!levelValue || typeof levelValue !== 'object') continue;
+    const level = normalizeLevel(levelKey);
+    const subjects: Partial<Record<SubjectId, number>> = {};
+    for (const [subjectId, count] of Object.entries(levelValue as Record<string, unknown>)) {
+      if (typeof count === 'number') {
+        const canonical = canonicalSubjectId(subjectId);
+        subjects[canonical] = (subjects[canonical] ?? 0) + count;
+      }
+    }
+    normalized[level] = subjects;
+  }
+  return normalized;
+}
+
 function normalizeSkills(skills: Record<string, SkillRecord> | undefined): Record<string, SkillRecord> {
   if (!skills) return {};
-  return Object.fromEntries(
-    Object.entries(skills).filter(
-      ([, record]) =>
-        record &&
-        typeof record.skill === 'string' &&
-        record.skill.length > 0 &&
-        typeof record.attempts === 'number' &&
-        typeof record.correct === 'number',
+  const next: Record<string, SkillRecord> = {};
+  for (const record of Object.values(skills)) {
+    if (
+      !record ||
+      typeof record.skill !== 'string' ||
+      record.skill.length === 0 ||
+      typeof record.attempts !== 'number' ||
+      typeof record.correct !== 'number'
+    ) {
+      continue;
+    }
+    const subjectId = canonicalSubjectId(record.subjectId, record.skill);
+    const key = skillKey(subjectId, record.skill);
+    const existing = next[key];
+    if (existing) {
+      next[key] = {
+        ...existing,
+        correct: existing.correct + record.correct,
+        attempts: existing.attempts + record.attempts,
+        lastPracticedAt: record.lastPracticedAt ?? existing.lastPracticedAt,
+        firstAttemptCorrect:
+          (existing.firstAttemptCorrect ?? 0) + (record.firstAttemptCorrect ?? 0),
+        maxDifficulty: Math.max(existing.maxDifficulty ?? 0, record.maxDifficulty ?? 0),
+      };
+      continue;
+    }
+    next[key] = {
+      ...record,
+      subjectId,
+      firstAttemptCorrect: record.firstAttemptCorrect ?? 0,
+      maxDifficulty: record.maxDifficulty,
+    };
+  }
+  return next;
+}
+
+function normalizeActivityResults(
+  results: ActivityResult[] | undefined,
+  profileLevel: LevelId,
+): ActivityResult[] {
+  if (!Array.isArray(results)) return [];
+  return results.map((result) =>
+    normalizeActivityResult(
+      {
+        ...result,
+        subjectId: canonicalSubjectId(result.subjectId, result.skill),
+      },
+      profileLevel,
     ),
   );
 }
@@ -125,28 +214,30 @@ function normalizeProfileData(parsed: Partial<ProfileData>, fallbackName: string
   return {
     profile: {
       ...profile,
-      ageGroup: profile.ageGroup === 'class1' ? 'class1' : 'nursery',
+      ageGroup: normalizeLevel(profile.ageGroup),
       avatar: normalizeLearnerAvatar(profile.avatar),
       language: profile.language,
     },
-    activityResults: parsed.activityResults ?? [],
+    activityResults: normalizeActivityResults(parsed.activityResults, normalizeLevel(profile.ageGroup)),
     skills: normalizeSkills(parsed.skills),
     rewards: {
       points: parsed.rewards?.points ?? 0,
       totalStars: parsed.rewards?.totalStars ?? 0,
-      badges: parsed.rewards?.badges ?? [],
+      badges: normalizeBadgeKeys(parsed.rewards?.badges),
       dailyStreak: parsed.rewards?.dailyStreak ?? 0,
       lastPlayedDate: parsed.rewards?.lastPlayedDate,
     },
     sessions: {
       sessionsCompleted: parsed.sessions?.sessionsCompleted ?? 0,
-      bySubject: parsed.sessions?.bySubject ?? {},
-      lastSubject: parsed.sessions?.lastSubject,
+      bySubject: normalizeBySubject(parsed.sessions?.bySubject as Record<string, unknown>),
+      lastSubject: parsed.sessions?.lastSubject
+        ? canonicalSubjectId(parsed.sessions.lastSubject)
+        : undefined,
     },
-    preferences: {
-      ...defaultLearnPreferences(),
-      ...parsed.preferences,
-    },
+    preferences: migrateLearnPreferences(
+      parsed.preferences ?? {},
+      normalizeLevel(profile.ageGroup),
+    ),
   };
 }
 
@@ -158,7 +249,7 @@ function migrateV2Store(parsed: Partial<LearnStore>): LearnRootStore {
         ? {
             ...parsed.profile,
             id: profileId,
-            ageGroup: parsed.profile.ageGroup === 'class1' ? 'class1' : 'nursery',
+            ageGroup: normalizeLevel(parsed.profile.ageGroup),
           }
         : undefined,
       activityResults: parsed.activityResults,
@@ -226,10 +317,10 @@ export function profileToLearnStore(root: LearnRootStore, profileId = root.activ
   }
   return {
     ...profileData,
-    preferences: {
-      ...defaultLearnPreferences(),
-      ...profileData.preferences,
-    },
+    preferences: migrateLearnPreferences(
+      profileData.preferences ?? {},
+      normalizeLevel(profileData.profile.ageGroup),
+    ),
     settings: root.settings,
   };
 }
@@ -238,7 +329,17 @@ export function readRootStore(): LearnRootStore {
   try {
     const rawV3 = localStorage.getItem(ROOT_KEY);
     if (rawV3) {
-      return normalizeRoot(JSON.parse(rawV3) as Partial<LearnRootStore>);
+      const parsed = JSON.parse(rawV3) as Partial<LearnRootStore>;
+      const normalized = normalizeRoot(parsed);
+      const needsSubjectMigration = Object.entries(normalized.profiles).some(([id, data]) => {
+        const rawVersion = parsed.profiles?.[id]?.preferences?.subjectSchemaVersion ?? 0;
+        const nextVersion = data.preferences.subjectSchemaVersion ?? 0;
+        return rawVersion < SUBJECT_SCHEMA_VERSION && nextVersion >= SUBJECT_SCHEMA_VERSION;
+      });
+      if (needsSubjectMigration) {
+        writeRootStore(normalized);
+      }
+      return normalized;
     }
 
     const rawV2 = localStorage.getItem(LEGACY_V2_KEY);
@@ -378,7 +479,7 @@ export function resetProfileData(root: LearnRootStore, profileId: string): Learn
 
   const reset = emptyProfileData(
     current.profile.name,
-    current.profile.ageGroup === 'class1' ? 'class1' : 'nursery',
+    normalizeLevel(current.profile.ageGroup),
     current.profile.avatar,
     current.profile.language ?? root.settings.language ?? 'en',
   );

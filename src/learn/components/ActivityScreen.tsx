@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ActivityEngine } from '../activities/ActivityEngine';
 import type { Activity } from '../app/types';
+import type { OnActivityComplete } from '../progress/activity-completion';
+import { contentLanguageForSubject } from '../curriculum/content-policy';
 import { useLearnAudio } from '../context/LearnAudioContext';
 import { useLearnI18n } from '../context/LearnI18nContext';
 import { AudioControls } from './AudioControls';
@@ -10,7 +12,8 @@ interface ActivityScreenProps {
   subjectLabel: string;
   sessionProgress: { current: number; total: number };
   answerStreak: number;
-  onComplete: (correct: boolean) => void;
+  onComplete: OnActivityComplete;
+  onSkip: () => void;
   onBack: () => void;
 }
 
@@ -20,15 +23,27 @@ export function ActivityScreen({
   sessionProgress,
   answerStreak,
   onComplete,
+  onSkip,
   onBack,
 }: ActivityScreenProps) {
   const { speakInstruction } = useLearnAudio();
-  const { language, tUi, tUiDigits } = useLearnI18n();
+  const { tUi, tUiDigits } = useLearnI18n();
   const [confirmExit, setConfirmExit] = useState(false);
+  const [showSkip, setShowSkip] = useState(activity.type !== 'TRACING');
 
   useEffect(() => {
-    speakInstruction(activity.instruction);
-  }, [activity.instruction, language, speakInstruction]);
+    speakInstruction(activity.instruction, contentLanguageForSubject(activity.subjectId, activity.skill));
+  }, [activity.instruction, activity.skill, activity.subjectId, speakInstruction]);
+
+  useEffect(() => {
+    if (activity.type !== 'TRACING') {
+      setShowSkip(true);
+      return undefined;
+    }
+    setShowSkip(false);
+    const timer = window.setTimeout(() => setShowSkip(true), 16000);
+    return () => window.clearTimeout(timer);
+  }, [activity.id, activity.type]);
 
   function handleBack() {
     setConfirmExit(true);
@@ -70,7 +85,22 @@ export function ActivityScreen({
 
       <section className="learn-panel" aria-live="polite">
         <p className="learn-instruction" id="learn-current-instruction">{activity.instruction}</p>
-        <ActivityEngine activity={activity} onComplete={onComplete} />
+        <ActivityEngine
+          activity={activity}
+          onComplete={onComplete}
+          onUnlockSkip={() => setShowSkip(true)}
+        />
+        <div className="learn-activity-actions">
+          {showSkip ? (
+            <button
+              type="button"
+              className={`learn-btn learn-btn-secondary learn-skip-btn ${activity.type === 'TRACING' ? 'is-quiet' : ''}`.trim()}
+              onClick={onSkip}
+            >
+              {tUi('activity.skip')}
+            </button>
+          ) : null}
+        </div>
       </section>
 
       {confirmExit ? (

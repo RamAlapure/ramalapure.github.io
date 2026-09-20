@@ -40,7 +40,7 @@ export function LearnI18nProvider({
   onSettingsChange,
   children,
 }: LearnI18nProviderProps) {
-  const language = settings.language ?? 'en';
+  const language: LearnLanguage = 'en';
 
   const value = useMemo<LearnI18nContextValue>(
     () => ({

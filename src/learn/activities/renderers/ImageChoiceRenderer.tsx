@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import type { Activity } from '../../app/types';
+import type { OnActivityComplete } from '../../progress/activity-completion';
 import { ActivityFeedback } from '../ActivityFeedback';
 import { completeWithFeedback } from '../complete-with-feedback';
 
 interface ImageChoiceRendererProps {
-  activity: Activity & { type: 'IMAGE_CHOICE' };
-  onComplete: (correct: boolean) => void;
+  activity: Activity & { type: 'IMAGE_CHOICE' | 'BEGINNING_SOUND' };
+  onComplete: OnActivityComplete;
 }
 
 export function ImageChoiceRenderer({ activity, onComplete }: ImageChoiceRendererProps) {

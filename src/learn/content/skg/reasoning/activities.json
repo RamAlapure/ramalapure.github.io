@@ -1,0 +1,1050 @@
+{
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-reasoning-odd-fruits",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "odd-one-out",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-odd-fruits",
+      "items": [
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        },
+        {
+          "id": "banana",
+          "label": "Banana",
+          "image": "🍌"
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "image": "🚗"
+        },
+        {
+          "id": "grape",
+          "label": "Grape",
+          "image": "🍇"
+        }
+      ],
+      "answer": "car"
+    },
+    {
+      "id": "skg-reasoning-odd-animals",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "odd-one-out",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-odd-animals",
+      "items": [
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "cow",
+          "label": "Cow",
+          "image": "🐄"
+        },
+        {
+          "id": "chair",
+          "label": "Chair",
+          "image": "🪑"
+        }
+      ],
+      "answer": "chair"
+    },
+    {
+      "id": "skg-reasoning-odd-shapes",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "odd-one-out",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-odd-shapes",
+      "items": [
+        {
+          "id": "circle",
+          "label": "Circle",
+          "image": "⭕"
+        },
+        {
+          "id": "square",
+          "label": "Square",
+          "image": "🟥"
+        },
+        {
+          "id": "triangle",
+          "label": "Triangle",
+          "image": "🔺"
+        },
+        {
+          "id": "fish",
+          "label": "Fish",
+          "image": "🐟"
+        }
+      ],
+      "answer": "fish"
+    },
+    {
+      "id": "skg-reasoning-odd-weather",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "odd-one-out",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-odd-weather",
+      "items": [
+        {
+          "id": "sun",
+          "label": "Sun",
+          "image": "☀️"
+        },
+        {
+          "id": "rain",
+          "label": "Rain",
+          "image": "🌧️"
+        },
+        {
+          "id": "cloud",
+          "label": "Cloud",
+          "image": "☁️"
+        },
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎"
+        }
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "skg-reasoning-odd-transport",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "odd-one-out",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-odd-transport",
+      "items": [
+        {
+          "id": "bus",
+          "label": "Bus",
+          "image": "🚌"
+        },
+        {
+          "id": "train",
+          "label": "Train",
+          "image": "🚆"
+        },
+        {
+          "id": "plane",
+          "label": "Plane",
+          "image": "✈️"
+        },
+        {
+          "id": "tree",
+          "label": "Tree",
+          "image": "🌳"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "skg-reasoning-odd-clothes",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "odd-one-out",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-odd-clothes",
+      "items": [
+        {
+          "id": "hat",
+          "label": "Hat",
+          "image": "🎩"
+        },
+        {
+          "id": "shoe",
+          "label": "Shoe",
+          "image": "👟"
+        },
+        {
+          "id": "shirt",
+          "label": "Shirt",
+          "image": "👕"
+        },
+        {
+          "id": "banana",
+          "label": "Banana",
+          "image": "🍌"
+        }
+      ],
+      "answer": "banana"
+    },
+    {
+      "id": "skg-reasoning-odd-tools",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "odd-one-out",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-odd-tools",
+      "items": [
+        {
+          "id": "hammer",
+          "label": "Hammer",
+          "image": "🔨"
+        },
+        {
+          "id": "wrench",
+          "label": "Wrench",
+          "image": "🔧"
+        },
+        {
+          "id": "screw",
+          "label": "Screw",
+          "image": "🔩"
+        },
+        {
+          "id": "flower",
+          "label": "Flower",
+          "image": "🌸"
+        }
+      ],
+      "answer": "flower"
+    },
+    {
+      "id": "skg-reasoning-sort-living",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "sort-category",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-sort-living",
+      "categories": [
+        {
+          "id": "living",
+          "label": "Living things"
+        },
+        {
+          "id": "nonliving",
+          "label": "Non-living things"
+        }
+      ],
+      "items": [
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶",
+          "categoryId": "living"
+        },
+        {
+          "id": "tree",
+          "label": "Tree",
+          "image": "🌳",
+          "categoryId": "living"
+        },
+        {
+          "id": "rock",
+          "label": "Rock",
+          "image": "🪨",
+          "categoryId": "nonliving"
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "image": "🚗",
+          "categoryId": "nonliving"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-sort-food-groups",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "sort-category",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-sort-food-groups",
+      "categories": [
+        {
+          "id": "fruit",
+          "label": "Fruits"
+        },
+        {
+          "id": "veg",
+          "label": "Vegetables"
+        }
+      ],
+      "items": [
+        {
+          "id": "apple",
+          "label": "Apple",
+          "image": "🍎",
+          "categoryId": "fruit"
+        },
+        {
+          "id": "banana",
+          "label": "Banana",
+          "image": "🍌",
+          "categoryId": "fruit"
+        },
+        {
+          "id": "carrot",
+          "label": "Carrot",
+          "image": "🥕",
+          "categoryId": "veg"
+        },
+        {
+          "id": "potato",
+          "label": "Potato",
+          "image": "🥔",
+          "categoryId": "veg"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-seq-seed-plant",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "sequence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-seq-seed-plant",
+      "items": [
+        {
+          "id": "seed",
+          "label": "Seed",
+          "image": "🌰"
+        },
+        {
+          "id": "sprout",
+          "label": "Sprout",
+          "image": "🌱"
+        },
+        {
+          "id": "plant",
+          "label": "Plant",
+          "image": "🌿"
+        },
+        {
+          "id": "flower",
+          "label": "Flower",
+          "image": "🌸"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-seq-egg-butterfly",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "sequence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-seq-egg-butterfly",
+      "items": [
+        {
+          "id": "egg",
+          "label": "Egg",
+          "image": "🥚"
+        },
+        {
+          "id": "caterpillar",
+          "label": "Caterpillar",
+          "image": "🐛"
+        },
+        {
+          "id": "cocoon",
+          "label": "Cocoon",
+          "image": "🛖"
+        },
+        {
+          "id": "butterfly",
+          "label": "Butterfly",
+          "image": "🦋"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-seq-morning-day",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "sequence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-seq-morning-day",
+      "items": [
+        {
+          "id": "wake",
+          "label": "Wake up",
+          "image": "⏰"
+        },
+        {
+          "id": "breakfast",
+          "label": "Breakfast",
+          "image": "🍳"
+        },
+        {
+          "id": "school",
+          "label": "School",
+          "image": "🏫"
+        },
+        {
+          "id": "play",
+          "label": "Play",
+          "image": "⚽"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-seq-paint-picture",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "sequence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-seq-paint-picture",
+      "items": [
+        {
+          "id": "paper",
+          "label": "Paper",
+          "image": "📄"
+        },
+        {
+          "id": "draw",
+          "label": "Draw",
+          "image": "✏️"
+        },
+        {
+          "id": "color",
+          "label": "Color",
+          "image": "🎨"
+        },
+        {
+          "id": "frame",
+          "label": "Frame",
+          "image": "🖼️"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-seq-bake-cake",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "sequence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-seq-bake-cake",
+      "items": [
+        {
+          "id": "mix",
+          "label": "Mix",
+          "image": "🥣"
+        },
+        {
+          "id": "bake",
+          "label": "Bake",
+          "image": "🔥"
+        },
+        {
+          "id": "cool",
+          "label": "Cool",
+          "image": "❄️"
+        },
+        {
+          "id": "eat",
+          "label": "Eat",
+          "image": "🍰"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-seq-build-house",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "sequence-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-seq-build-house",
+      "items": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "image": "📐"
+        },
+        {
+          "id": "bricks",
+          "label": "Bricks",
+          "image": "🧱"
+        },
+        {
+          "id": "roof",
+          "label": "Roof",
+          "image": "🏠"
+        },
+        {
+          "id": "door",
+          "label": "Door",
+          "image": "🚪"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-sort-fruits-veg",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "sort-category",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-sort-fruits-veg",
+      "categories": [
+        {
+          "id": "fruit",
+          "label": "Fruits"
+        },
+        {
+          "id": "veg",
+          "label": "Vegetables"
+        }
+      ],
+      "items": [
+        {
+          "id": "mango",
+          "label": "Mango",
+          "image": "🥭",
+          "categoryId": "fruit"
+        },
+        {
+          "id": "peach",
+          "label": "Peach",
+          "image": "🍑",
+          "categoryId": "fruit"
+        },
+        {
+          "id": "onion",
+          "label": "Onion",
+          "image": "🧅",
+          "categoryId": "veg"
+        },
+        {
+          "id": "pea",
+          "label": "Peas",
+          "image": "🫛",
+          "categoryId": "veg"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-sort-sports-music",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "sort-category",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-sort-sports-music",
+      "categories": [
+        {
+          "id": "sport",
+          "label": "Sports"
+        },
+        {
+          "id": "music",
+          "label": "Music"
+        }
+      ],
+      "items": [
+        {
+          "id": "cricket",
+          "label": "Cricket",
+          "image": "🏏",
+          "categoryId": "sport"
+        },
+        {
+          "id": "swim",
+          "label": "Swimming",
+          "image": "🏊",
+          "categoryId": "sport"
+        },
+        {
+          "id": "piano",
+          "label": "Piano",
+          "image": "🎹",
+          "categoryId": "music"
+        },
+        {
+          "id": "drums",
+          "label": "Drums",
+          "image": "🥁",
+          "categoryId": "music"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-sort-jobs-places",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "sort-category",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-sort-jobs-places",
+      "categories": [
+        {
+          "id": "job",
+          "label": "Jobs"
+        },
+        {
+          "id": "place",
+          "label": "Places"
+        }
+      ],
+      "items": [
+        {
+          "id": "doctor",
+          "label": "Doctor",
+          "image": "👨‍⚕️",
+          "categoryId": "job"
+        },
+        {
+          "id": "farmer",
+          "label": "Farmer",
+          "image": "👨‍🌾",
+          "categoryId": "job"
+        },
+        {
+          "id": "hospital",
+          "label": "Hospital",
+          "image": "🏥",
+          "categoryId": "place"
+        },
+        {
+          "id": "school",
+          "label": "School",
+          "image": "🏫",
+          "categoryId": "place"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-sort-weather-clothes",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "sort-category",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-sort-weather-clothes",
+      "categories": [
+        {
+          "id": "rainy",
+          "label": "Rainy day"
+        },
+        {
+          "id": "sunny",
+          "label": "Sunny day"
+        }
+      ],
+      "items": [
+        {
+          "id": "umbrella",
+          "label": "Umbrella",
+          "image": "☔",
+          "categoryId": "rainy"
+        },
+        {
+          "id": "raincoat",
+          "label": "Raincoat",
+          "image": "🧥",
+          "categoryId": "rainy"
+        },
+        {
+          "id": "sunglasses",
+          "label": "Sunglasses",
+          "image": "🕶️",
+          "categoryId": "sunny"
+        },
+        {
+          "id": "cap",
+          "label": "Cap",
+          "image": "🧢",
+          "categoryId": "sunny"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-sort-living-nonliving",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "evs-living-nonliving",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-sort-living-nonliving",
+      "categories": [
+        {
+          "id": "living",
+          "label": "Living"
+        },
+        {
+          "id": "nonliving",
+          "label": "Non-living"
+        }
+      ],
+      "items": [
+        {
+          "id": "dog",
+          "label": "Dog",
+          "image": "🐶",
+          "categoryId": "living"
+        },
+        {
+          "id": "tree",
+          "label": "Tree",
+          "image": "🌳",
+          "categoryId": "living"
+        },
+        {
+          "id": "rock",
+          "label": "Rock",
+          "image": "🪨",
+          "categoryId": "nonliving"
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "image": "🚗",
+          "categoryId": "nonliving"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-seq-day-cycle",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "evs-day-cycle",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-seq-day-cycle",
+      "items": [
+        {
+          "id": "sunrise",
+          "label": "Sunrise",
+          "image": "🌅"
+        },
+        {
+          "id": "day",
+          "label": "Bright day",
+          "image": "☀️"
+        },
+        {
+          "id": "sunset",
+          "label": "Sunset",
+          "image": "🌇"
+        },
+        {
+          "id": "night",
+          "label": "Night",
+          "image": "🌙"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-research-helper-doctor",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "community-helpers",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-research-helper-doctor",
+      "options": [
+        {
+          "id": "doctor",
+          "label": "Doctor",
+          "image": "🩺"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Hammer",
+          "image": "🔨"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Guitar",
+          "image": "🎸"
+        }
+      ],
+      "answer": "doctor"
+    },
+    {
+      "id": "skg-reasoning-research-helper-teacher",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "community-helpers",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-research-helper-teacher",
+      "options": [
+        {
+          "id": "teacher",
+          "label": "Teacher",
+          "image": "📚"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Pan",
+          "image": "🍳"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Ball",
+          "image": "⚽"
+        }
+      ],
+      "answer": "teacher"
+    },
+    {
+      "id": "skg-reasoning-research-helper-firefighter",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "community-helpers",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-research-helper-firefighter",
+      "options": [
+        {
+          "id": "firefighter",
+          "label": "Firefighter",
+          "image": "🚒"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Cart",
+          "image": "🛒"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Piano",
+          "image": "🎹"
+        }
+      ],
+      "answer": "firefighter"
+    },
+    {
+      "id": "skg-reasoning-research-helper-police",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "community-helpers",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-research-helper-police",
+      "options": [
+        {
+          "id": "police",
+          "label": "Police officer",
+          "image": "🚓"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Cake",
+          "image": "🎂"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Teddy bear",
+          "image": "🧸"
+        }
+      ],
+      "answer": "police"
+    },
+    {
+      "id": "skg-reasoning-research-measure-length",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "measurement-length",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-research-measure-length",
+      "items": [
+        {
+          "id": "eraser",
+          "label": "Eraser",
+          "image": "🧽"
+        },
+        {
+          "id": "pencil",
+          "label": "Pencil",
+          "image": "✏️"
+        },
+        {
+          "id": "ruler",
+          "label": "Ruler",
+          "image": "📏"
+        },
+        {
+          "id": "broom",
+          "label": "Broom",
+          "image": "🧹"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-research-seasons-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "evs-seasons-order",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-research-seasons-order",
+      "items": [
+        {
+          "id": "spring",
+          "label": "Spring",
+          "image": "🌸"
+        },
+        {
+          "id": "summer",
+          "label": "Summer",
+          "image": "☀️"
+        },
+        {
+          "id": "rainy",
+          "label": "Rainy season",
+          "image": "🌧️"
+        },
+        {
+          "id": "winter",
+          "label": "Winter",
+          "image": "❄️"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-depth-measure-weight",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "measurement-weight",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measure-weight",
+      "categories": [
+        {
+          "id": "heavy",
+          "label": "Heavy"
+        },
+        {
+          "id": "light",
+          "label": "Light"
+        }
+      ],
+      "items": [
+        {
+          "id": "iron",
+          "label": "Iron",
+          "image": "🏋️",
+          "categoryId": "heavy"
+        },
+        {
+          "id": "truck",
+          "label": "Truck",
+          "image": "🚚",
+          "categoryId": "heavy"
+        },
+        {
+          "id": "leaf",
+          "label": "Leaf",
+          "image": "🍃",
+          "categoryId": "light"
+        },
+        {
+          "id": "paper",
+          "label": "Paper",
+          "image": "📄",
+          "categoryId": "light"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-depth-measure-capacity",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "measurement-capacity",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measure-capacity",
+      "categories": [
+        {
+          "id": "more",
+          "label": "Holds more"
+        },
+        {
+          "id": "less",
+          "label": "Holds less"
+        }
+      ],
+      "items": [
+        {
+          "id": "bucket",
+          "label": "Bucket",
+          "image": "🪣",
+          "categoryId": "more"
+        },
+        {
+          "id": "bathtub",
+          "label": "Bathtub",
+          "image": "🛁",
+          "categoryId": "more"
+        },
+        {
+          "id": "cup",
+          "label": "Cup",
+          "image": "☕",
+          "categoryId": "less"
+        },
+        {
+          "id": "spoon",
+          "label": "Spoon",
+          "image": "🥄",
+          "categoryId": "less"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-depth-sel-patience",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "sel-patience",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-sel-patience",
+      "passage": [
+        "Amit waited in line for the slide.",
+        "Another child tried to cut in front.",
+        "Amit took a deep breath and asked politely."
+      ],
+      "options": [
+        {
+          "id": "wait",
+          "label": "Wait and ask politely"
+        },
+        {
+          "id": "push",
+          "label": "Push to the front"
+        },
+        {
+          "id": "leave",
+          "label": "Leave angrily"
+        }
+      ],
+      "answer": "wait"
+    }
+  ]
+}

@@ -1,13 +1,10 @@
-export type LearnScreen = 'welcome' | 'home' | 'activity' | 'result' | 'parent';
+import type { TracePatternId } from '../tracing/types';
 
-export type SubjectId =
-  | 'alphabet'
-  | 'numbers'
-  | 'colors'
-  | 'shapes'
-  | 'animals'
-  | 'games'
-  | 'writing';
+export type { SubjectId } from '../curriculum/subjects';
+export type { Subject } from '../curriculum/subjects';
+export type { TracePatternId };
+
+export type LearnScreen = 'welcome' | 'home' | 'activity' | 'result' | 'parent';
 
 export type ActivityType =
   | 'MULTIPLE_CHOICE'
@@ -16,24 +13,35 @@ export type ActivityType =
   | 'MATCHING'
   | 'COLOR_SELECTION'
   | 'SHAPE_SELECTION'
-  | 'TRACING';
+  | 'TRACING'
+  | 'LETTER_SOUND'
+  | 'BEGINNING_SOUND'
+  | 'WORD_BUILD'
+  | 'NUMBER_LINE'
+  | 'ADDITION'
+  | 'PATTERN_COMPLETE'
+  | 'WORD_SORT'
+  | 'SENTENCE_READ'
+  | 'READ_COMPREHEND'
+  | 'PLACE_VALUE'
+  | 'CLOCK_READ'
+  | 'COIN_COUNT'
+  | 'ODD_ONE_OUT'
+  | 'SORT_CATEGORY'
+  | 'SEQUENCE_ORDER';
 
 export type ShapeKind = 'circle' | 'square' | 'triangle' | 'rectangle' | 'oval';
-
-export interface Subject {
-  id: SubjectId;
-  label: string;
-  emoji: string;
-}
 
 export interface ActivityBase {
   id: string;
   type: ActivityType;
-  subjectId: SubjectId;
+  subjectId: import('../curriculum/subjects').SubjectId;
   skill: string;
   ageGroup: string;
   difficulty: number;
   instruction: string;
+  /** NCF-FS / CBSE outcome code for school-aligned packs. */
+  outcomeCode?: string;
 }
 
 export interface MultipleChoiceContent {
@@ -64,30 +72,92 @@ export interface ShapeSelectionContent {
   shapes: Array<{ id: string; kind: ShapeKind; label: string }>;
 }
 
+export interface LetterSoundContent {
+  promptText: string;
+  choices: Array<{ id: string; label: string; correct: boolean }>;
+}
+
+export interface WordBuildContent {
+  word: string;
+  tiles: Array<{ id: string; letter: string }>;
+}
+
+export interface NumberLineContent {
+  min: number;
+  max: number;
+  target: number;
+  choices: number[];
+}
+
+export type MathMode = 'addition' | 'subtraction' | 'missing-addend';
+
+export interface AdditionContent {
+  mode: MathMode;
+  itemEmoji: string;
+  choices: number[];
+  leftCount?: number;
+  rightCount?: number;
+  totalCount?: number;
+  subtractCount?: number;
+  sum?: number;
+}
+
+export interface WordSortContent {
+  categories: Array<{ id: string; label: string }>;
+  items: Array<{ id: string; label: string; categoryId: string }>;
+}
+
+export interface SentenceReadContent {
+  sentence: string;
+  choices: Array<{ id: string; label: string; image: string; correct: boolean }>;
+}
+
+export interface ReadComprehendContent {
+  passage: string[];
+  choices: Array<{ id: string; label: string; correct: boolean }>;
+}
+
+export type PlaceValueMode = 'count-tens' | 'count-ones' | 'total';
+
+export interface PlaceValueContent {
+  tens: number;
+  ones: number;
+  mode: PlaceValueMode;
+  choices: number[];
+}
+
+export interface ClockReadContent {
+  hour: number;
+  minute: number;
+  choices: Array<{ id: string; label: string; correct: boolean }>;
+}
+
+export interface CoinCountContent {
+  targetAmount: number;
+  coins: number[];
+}
+
+export interface OddOneOutContent {
+  items: Array<{ id: string; label: string; image: string }>;
+  answerId: string;
+}
+
+export interface SortCategoryContent {
+  categories: Array<{ id: string; label: string }>;
+  items: Array<{ id: string; label: string; image: string; categoryId: string }>;
+}
+
+export interface SequenceOrderContent {
+  items: Array<{ id: string; label: string; image: string }>;
+}
+
+export interface PatternCompleteContent {
+  items: string[];
+  choices: Array<{ id: string; label: string; correct: boolean }>;
+}
+
 export interface TracingContent {
-  patternId:
-    | 'line-horizontal'
-    | 'line-vertical'
-    | 'curve'
-    | 'circle'
-    | 'zigzag'
-    | 'letter-a'
-    | 'letter-b'
-    | 'number-1'
-    | 'number-2'
-    | 'shape-triangle'
-    | 'devanagari-a'
-    | 'devanagari-b'
-    | 'devanagari-c'
-    | 'devanagari-d'
-    | 'devanagari-e'
-    | 'devanagari-f'
-    | 'devanagari-g'
-    | 'devanagari-h'
-    | 'devanagari-i'
-    | 'devanagari-j'
-    | 'devanagari-1'
-    | 'devanagari-2';
+  patternId: TracePatternId;
   displayLabel?: string;
 }
 
@@ -98,10 +168,25 @@ export type Activity =
   | (ActivityBase & { type: 'MATCHING'; content: MatchingContent })
   | (ActivityBase & { type: 'COLOR_SELECTION'; content: ColorSelectionContent })
   | (ActivityBase & { type: 'SHAPE_SELECTION'; content: ShapeSelectionContent })
-  | (ActivityBase & { type: 'TRACING'; content: TracingContent });
+  | (ActivityBase & { type: 'TRACING'; content: TracingContent })
+  | (ActivityBase & { type: 'LETTER_SOUND'; content: LetterSoundContent })
+  | (ActivityBase & { type: 'BEGINNING_SOUND'; content: ImageChoiceContent })
+  | (ActivityBase & { type: 'WORD_BUILD'; content: WordBuildContent })
+  | (ActivityBase & { type: 'NUMBER_LINE'; content: NumberLineContent })
+  | (ActivityBase & { type: 'ADDITION'; content: AdditionContent })
+  | (ActivityBase & { type: 'PATTERN_COMPLETE'; content: PatternCompleteContent })
+  | (ActivityBase & { type: 'WORD_SORT'; content: WordSortContent })
+  | (ActivityBase & { type: 'SENTENCE_READ'; content: SentenceReadContent })
+  | (ActivityBase & { type: 'READ_COMPREHEND'; content: ReadComprehendContent })
+  | (ActivityBase & { type: 'PLACE_VALUE'; content: PlaceValueContent })
+  | (ActivityBase & { type: 'CLOCK_READ'; content: ClockReadContent })
+  | (ActivityBase & { type: 'COIN_COUNT'; content: CoinCountContent })
+  | (ActivityBase & { type: 'ODD_ONE_OUT'; content: OddOneOutContent })
+  | (ActivityBase & { type: 'SORT_CATEGORY'; content: SortCategoryContent })
+  | (ActivityBase & { type: 'SEQUENCE_ORDER'; content: SequenceOrderContent });
 
 export interface SessionResult {
-  subjectId: SubjectId;
+  subjectId: import('../curriculum/subjects').SubjectId;
   activityId: string;
   correct: boolean;
   completedAt: string;

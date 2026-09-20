@@ -1,0 +1,964 @@
+{
+  "ageGroup": "jkg",
+  "activities": [
+    {
+      "id": "jkg-hindi-letter-a",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-a",
+      "options": [
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        },
+        {
+          "id": "i",
+          "label": "इ"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "jkg-hindi-picture-a",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-a",
+      "options": [
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        },
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "jkg-hindi-letter-aa",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-aa",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आ"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "i",
+          "label": "इ"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "jkg-hindi-picture-aa",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-aa",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "jkg-hindi-letter-i",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-i",
+      "options": [
+        {
+          "id": "i",
+          "label": "इ"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "jkg-hindi-picture-i",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-i",
+      "options": [
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "jkg-hindi-letter-ee",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-ee",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ई"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "jkg-hindi-picture-ee",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-ee",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ईख",
+          "image": "🎋"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "jkg-hindi-letter-ka",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-ka",
+      "options": [
+        {
+          "id": "ka",
+          "label": "क"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "jkg-hindi-picture-ka",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-ka",
+      "options": [
+        {
+          "id": "ka",
+          "label": "कमल",
+          "image": "🪷"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "jkg-hindi-letter-ga",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-ga",
+      "options": [
+        {
+          "id": "ga",
+          "label": "ग"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ga"
+    },
+    {
+      "id": "jkg-hindi-picture-ga",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-ga",
+      "options": [
+        {
+          "id": "ga",
+          "label": "गमला",
+          "image": "🪴"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ga"
+    },
+    {
+      "id": "jkg-hindi-letter-ja",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-ja",
+      "options": [
+        {
+          "id": "ja",
+          "label": "ज"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ja"
+    },
+    {
+      "id": "jkg-hindi-picture-ja",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-ja",
+      "options": [
+        {
+          "id": "ja",
+          "label": "जहाज",
+          "image": "🚢"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ja"
+    },
+    {
+      "id": "jkg-hindi-letter-da",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-da",
+      "options": [
+        {
+          "id": "da",
+          "label": "द"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "da"
+    },
+    {
+      "id": "jkg-hindi-picture-da",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-da",
+      "options": [
+        {
+          "id": "da",
+          "label": "दवा",
+          "image": "💊"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "da"
+    },
+    {
+      "id": "jkg-hindi-letter-ba",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-ba",
+      "options": [
+        {
+          "id": "ba",
+          "label": "ब"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ba"
+    },
+    {
+      "id": "jkg-hindi-picture-ba",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-ba",
+      "options": [
+        {
+          "id": "ba",
+          "label": "बकरी",
+          "image": "🐐"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ba"
+    },
+    {
+      "id": "jkg-hindi-letter-ha",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-letter-ha",
+      "options": [
+        {
+          "id": "ha",
+          "label": "ह"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ha"
+    },
+    {
+      "id": "jkg-hindi-picture-ha",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-picture-ha",
+      "options": [
+        {
+          "id": "ha",
+          "label": "हाथी",
+          "image": "🐘"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ha"
+    },
+    {
+      "id": "jkg-hindi-match-letters",
+      "type": "MATCHING",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-match-letters",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "अ",
+          "right": "अनार"
+        },
+        {
+          "id": "aa",
+          "left": "आ",
+          "right": "आम"
+        },
+        {
+          "id": "i",
+          "left": "इ",
+          "right": "इमली"
+        },
+        {
+          "id": "ee",
+          "left": "ई",
+          "right": "ईख"
+        }
+      ]
+    },
+    {
+      "id": "jkg-hindi-trace-a",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-trace-a",
+      "patternId": "devanagari-a",
+      "displayLabel": "अ"
+    },
+    {
+      "id": "jkg-hindi-trace-aa",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-trace-aa",
+      "patternId": "devanagari-aa",
+      "displayLabel": "आ"
+    },
+    {
+      "id": "jkg-hindi-trace-i",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-trace-i",
+      "patternId": "devanagari-ishort",
+      "displayLabel": "इ"
+    },
+    {
+      "id": "jkg-hindi-trace-ee",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-trace-ee",
+      "patternId": "devanagari-ee",
+      "displayLabel": "ई"
+    },
+    {
+      "id": "jkg-hindi-trace-ka",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-trace-ka",
+      "patternId": "devanagari-ka",
+      "displayLabel": "क"
+    },
+    {
+      "id": "jkg-hindi-trace-ga",
+      "type": "TRACING",
+      "subjectId": "hindi",
+      "skill": "hindi-tracing",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-trace-ga",
+      "patternId": "devanagari-ga",
+      "displayLabel": "ग"
+    },
+    {
+      "id": "jkg-hindi-vocab-apple",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-vocab-apple",
+      "options": [
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        },
+        {
+          "id": "cat",
+          "label": "बिल्ली",
+          "image": "🐱"
+        }
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "jkg-hindi-vocab-ball",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-vocab-ball",
+      "options": [
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "cat",
+          "label": "बिल्ली",
+          "image": "🐱"
+        }
+      ],
+      "answer": "ball"
+    },
+    {
+      "id": "jkg-hindi-vocab-cat",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-vocab-cat",
+      "options": [
+        {
+          "id": "cat",
+          "label": "बिल्ली",
+          "image": "🐱"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        }
+      ],
+      "answer": "cat"
+    },
+    {
+      "id": "jkg-hindi-vocab-water",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-vocab-water",
+      "options": [
+        {
+          "id": "water",
+          "label": "पानी",
+          "image": "💧"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        }
+      ],
+      "answer": "water"
+    },
+    {
+      "id": "jkg-hindi-vocab-sun",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-vocab-sun",
+      "options": [
+        {
+          "id": "sun",
+          "label": "सूरज",
+          "image": "☀️"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        }
+      ],
+      "answer": "sun"
+    },
+    {
+      "id": "jkg-hindi-vocab-tree",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-vocabulary",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-hindi-vocab-tree",
+      "options": [
+        {
+          "id": "tree",
+          "label": "पेड़",
+          "image": "🌳"
+        },
+        {
+          "id": "apple",
+          "label": "सेब",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "गेंद",
+          "image": "⚽"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "jkg-hindi-sentence-cat",
+      "type": "SENTENCE_READ",
+      "subjectId": "hindi",
+      "skill": "hindi-reading",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-sentence-cat",
+      "sentence": "बिल्ली दूध पीती है।",
+      "options": [
+        {
+          "id": "cat",
+          "label": "बिल्ली",
+          "image": "🐱"
+        },
+        {
+          "id": "dog",
+          "label": "कुत्ता",
+          "image": "🐶"
+        },
+        {
+          "id": "cow",
+          "label": "गाय",
+          "image": "🐄"
+        }
+      ],
+      "answer": "cat"
+    },
+    {
+      "id": "jkg-hindi-word-a",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-word-a",
+      "options": [
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        },
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "jkg-hindi-word-aa",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-word-aa",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "jkg-hindi-word-i",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-word-i",
+      "options": [
+        {
+          "id": "i",
+          "label": "इमली",
+          "image": "🫘"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "jkg-hindi-word-ee",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-word-ee",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ईख",
+          "image": "🎋"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "jkg-hindi-word-ka",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-word-ka",
+      "options": [
+        {
+          "id": "ka",
+          "label": "कमल",
+          "image": "🪷"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "jkg-hindi-word-ga",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "hindi",
+      "skill": "hindi-word-match",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-hindi-word-ga",
+      "options": [
+        {
+          "id": "ga",
+          "label": "गमला",
+          "image": "🪴"
+        },
+        {
+          "id": "a",
+          "label": "अनार",
+          "image": "🍎"
+        },
+        {
+          "id": "aa",
+          "label": "आम",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ga"
+    }
+  ]
+}

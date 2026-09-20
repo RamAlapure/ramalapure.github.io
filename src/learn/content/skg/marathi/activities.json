@@ -1,0 +1,1050 @@
+{
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-marathi-letter-a",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-a",
+      "options": [
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        },
+        {
+          "id": "i",
+          "label": "इ"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "skg-marathi-picture-a",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-a",
+      "options": [
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        },
+        {
+          "id": "i",
+          "label": "इमारत",
+          "image": "🏢"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "skg-marathi-letter-aa",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-aa",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आ"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "i",
+          "label": "इ"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "skg-marathi-picture-aa",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-aa",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "i",
+          "label": "इमारत",
+          "image": "🏢"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "skg-marathi-letter-i",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-i",
+      "options": [
+        {
+          "id": "i",
+          "label": "इ"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "skg-marathi-picture-i",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-i",
+      "options": [
+        {
+          "id": "i",
+          "label": "इमारत",
+          "image": "🏢"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "skg-marathi-letter-ee",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-ee",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ई"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "skg-marathi-picture-ee",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-ee",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ईड",
+          "image": "🍬"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "skg-marathi-letter-ka",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-ka",
+      "options": [
+        {
+          "id": "ka",
+          "label": "क"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "skg-marathi-picture-ka",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-ka",
+      "options": [
+        {
+          "id": "ka",
+          "label": "कमळ",
+          "image": "🪷"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "skg-marathi-letter-ga",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-ga",
+      "options": [
+        {
+          "id": "ga",
+          "label": "ग"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ga"
+    },
+    {
+      "id": "skg-marathi-picture-ga",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-ga",
+      "options": [
+        {
+          "id": "ga",
+          "label": "गाय",
+          "image": "🐄"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ga"
+    },
+    {
+      "id": "skg-marathi-letter-ja",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-ja",
+      "options": [
+        {
+          "id": "ja",
+          "label": "ज"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ja"
+    },
+    {
+      "id": "skg-marathi-picture-ja",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-ja",
+      "options": [
+        {
+          "id": "ja",
+          "label": "जहाज",
+          "image": "🚢"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ja"
+    },
+    {
+      "id": "skg-marathi-letter-ba",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-ba",
+      "options": [
+        {
+          "id": "ba",
+          "label": "ब"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ba"
+    },
+    {
+      "id": "skg-marathi-picture-ba",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-ba",
+      "options": [
+        {
+          "id": "ba",
+          "label": "बकऱ्या",
+          "image": "🐐"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ba"
+    },
+    {
+      "id": "skg-marathi-letter-la",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-la",
+      "options": [
+        {
+          "id": "la",
+          "label": "ल"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "la"
+    },
+    {
+      "id": "skg-marathi-picture-la",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-la",
+      "options": [
+        {
+          "id": "la",
+          "label": "लिंबू",
+          "image": "🍋"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "la"
+    },
+    {
+      "id": "skg-marathi-letter-ha",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-letter-recognition",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-letter-ha",
+      "options": [
+        {
+          "id": "ha",
+          "label": "ह"
+        },
+        {
+          "id": "a",
+          "label": "अ"
+        },
+        {
+          "id": "aa",
+          "label": "आ"
+        }
+      ],
+      "answer": "ha"
+    },
+    {
+      "id": "skg-marathi-picture-ha",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-picture-ha",
+      "options": [
+        {
+          "id": "ha",
+          "label": "हत्ती",
+          "image": "🐘"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ha"
+    },
+    {
+      "id": "skg-marathi-match-letters",
+      "type": "MATCHING",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-match-letters",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "अ",
+          "right": "अननस"
+        },
+        {
+          "id": "aa",
+          "left": "आ",
+          "right": "आंबा"
+        },
+        {
+          "id": "i",
+          "left": "इ",
+          "right": "इमारत"
+        },
+        {
+          "id": "ee",
+          "left": "ई",
+          "right": "ईड"
+        }
+      ]
+    },
+    {
+      "id": "skg-marathi-trace-a",
+      "type": "TRACING",
+      "subjectId": "marathi",
+      "skill": "marathi-tracing",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-trace-a",
+      "patternId": "devanagari-a",
+      "displayLabel": "अ"
+    },
+    {
+      "id": "skg-marathi-trace-aa",
+      "type": "TRACING",
+      "subjectId": "marathi",
+      "skill": "marathi-tracing",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-trace-aa",
+      "patternId": "devanagari-aa",
+      "displayLabel": "आ"
+    },
+    {
+      "id": "skg-marathi-trace-i",
+      "type": "TRACING",
+      "subjectId": "marathi",
+      "skill": "marathi-tracing",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-trace-i",
+      "patternId": "devanagari-ishort",
+      "displayLabel": "इ"
+    },
+    {
+      "id": "skg-marathi-trace-ee",
+      "type": "TRACING",
+      "subjectId": "marathi",
+      "skill": "marathi-tracing",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-trace-ee",
+      "patternId": "devanagari-ee",
+      "displayLabel": "ई"
+    },
+    {
+      "id": "skg-marathi-trace-ka",
+      "type": "TRACING",
+      "subjectId": "marathi",
+      "skill": "marathi-tracing",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-trace-ka",
+      "patternId": "devanagari-ka",
+      "displayLabel": "क"
+    },
+    {
+      "id": "skg-marathi-trace-ga",
+      "type": "TRACING",
+      "subjectId": "marathi",
+      "skill": "marathi-tracing",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-trace-ga",
+      "patternId": "devanagari-ga",
+      "displayLabel": "ग"
+    },
+    {
+      "id": "skg-marathi-vocab-apple",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-vocab-apple",
+      "options": [
+        {
+          "id": "apple",
+          "label": "सफरचंद",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "चेंडू",
+          "image": "⚽"
+        },
+        {
+          "id": "cat",
+          "label": "मांजर",
+          "image": "🐱"
+        }
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "skg-marathi-vocab-ball",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-vocab-ball",
+      "options": [
+        {
+          "id": "ball",
+          "label": "चेंडू",
+          "image": "⚽"
+        },
+        {
+          "id": "apple",
+          "label": "सफरचंद",
+          "image": "🍎"
+        },
+        {
+          "id": "cat",
+          "label": "मांजर",
+          "image": "🐱"
+        }
+      ],
+      "answer": "ball"
+    },
+    {
+      "id": "skg-marathi-vocab-cat",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-vocab-cat",
+      "options": [
+        {
+          "id": "cat",
+          "label": "मांजर",
+          "image": "🐱"
+        },
+        {
+          "id": "apple",
+          "label": "सफरचंद",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "चेंडू",
+          "image": "⚽"
+        }
+      ],
+      "answer": "cat"
+    },
+    {
+      "id": "skg-marathi-vocab-water",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-vocab-water",
+      "options": [
+        {
+          "id": "water",
+          "label": "पाणी",
+          "image": "💧"
+        },
+        {
+          "id": "apple",
+          "label": "सफरचंद",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "चेंडू",
+          "image": "⚽"
+        }
+      ],
+      "answer": "water"
+    },
+    {
+      "id": "skg-marathi-vocab-sun",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-vocab-sun",
+      "options": [
+        {
+          "id": "sun",
+          "label": "सूर्य",
+          "image": "☀️"
+        },
+        {
+          "id": "apple",
+          "label": "सफरचंद",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "चेंडू",
+          "image": "⚽"
+        }
+      ],
+      "answer": "sun"
+    },
+    {
+      "id": "skg-marathi-vocab-tree",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-vocabulary",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-marathi-vocab-tree",
+      "options": [
+        {
+          "id": "tree",
+          "label": "झाड",
+          "image": "🌳"
+        },
+        {
+          "id": "apple",
+          "label": "सफरचंद",
+          "image": "🍎"
+        },
+        {
+          "id": "ball",
+          "label": "चेंडू",
+          "image": "⚽"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "skg-marathi-sentence-sun",
+      "type": "SENTENCE_READ",
+      "subjectId": "marathi",
+      "skill": "marathi-reading",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-sentence-sun",
+      "outcomeCode": "FS.L1.1",
+      "sentence": "सकाळी सूर्य चमकतो.",
+      "options": [
+        {
+          "id": "sun",
+          "label": "सूर्य",
+          "image": "☀️"
+        },
+        {
+          "id": "moon",
+          "label": "चंद्र",
+          "image": "🌙"
+        },
+        {
+          "id": "rain",
+          "label": "पाऊस",
+          "image": "🌧️"
+        }
+      ],
+      "answer": "sun"
+    },
+    {
+      "id": "skg-marathi-comp-tree",
+      "type": "READ_COMPREHEND",
+      "subjectId": "marathi",
+      "skill": "marathi-reading",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-marathi-comp-tree",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "मीरा ने एक झाड लावले.",
+        "ती दररोज झाडाला पाणी देते.",
+        "झाड मोठे होऊन सावली देते."
+      ],
+      "question": "मीरा झाडाला काय देते?",
+      "options": [
+        {
+          "id": "water",
+          "label": "पाणी"
+        },
+        {
+          "id": "stone",
+          "label": "दगड"
+        },
+        {
+          "id": "fire",
+          "label": "आग"
+        }
+      ],
+      "answer": "water"
+    },
+    {
+      "id": "skg-marathi-word-a",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-word-match",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-word-a",
+      "options": [
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        },
+        {
+          "id": "i",
+          "label": "इमारत",
+          "image": "🏢"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "skg-marathi-word-aa",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-word-match",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-word-aa",
+      "options": [
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "i",
+          "label": "इमारत",
+          "image": "🏢"
+        }
+      ],
+      "answer": "aa"
+    },
+    {
+      "id": "skg-marathi-word-i",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-word-match",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-word-i",
+      "options": [
+        {
+          "id": "i",
+          "label": "इमारत",
+          "image": "🏢"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "skg-marathi-word-ee",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-word-match",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-word-ee",
+      "options": [
+        {
+          "id": "ee",
+          "label": "ईड",
+          "image": "🍬"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ee"
+    },
+    {
+      "id": "skg-marathi-word-ka",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-word-match",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-word-ka",
+      "options": [
+        {
+          "id": "ka",
+          "label": "कमळ",
+          "image": "🪷"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ka"
+    },
+    {
+      "id": "skg-marathi-word-ga",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-word-match",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-word-ga",
+      "options": [
+        {
+          "id": "ga",
+          "label": "गाय",
+          "image": "🐄"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ga"
+    },
+    {
+      "id": "skg-marathi-word-ja",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-word-match",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-word-ja",
+      "options": [
+        {
+          "id": "ja",
+          "label": "जहाज",
+          "image": "🚢"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ja"
+    },
+    {
+      "id": "skg-marathi-word-ba",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "marathi",
+      "skill": "marathi-word-match",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-marathi-word-ba",
+      "options": [
+        {
+          "id": "ba",
+          "label": "बकऱ्या",
+          "image": "🐐"
+        },
+        {
+          "id": "a",
+          "label": "अननस",
+          "image": "🍍"
+        },
+        {
+          "id": "aa",
+          "label": "आंबा",
+          "image": "🥭"
+        }
+      ],
+      "answer": "ba"
+    }
+  ]
+}

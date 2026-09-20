@@ -10,6 +10,7 @@ import {
 import { speak, stopSpeech } from '../audio/speech';
 import { localizeUiParams } from '../i18n/digits';
 import { translateAudio } from '../i18n/translate';
+import type { LearnLanguage } from '../i18n/types';
 import type { LearnSettings } from '../storage/types';
 
 interface LearnAudioContextValue {
@@ -17,7 +18,7 @@ interface LearnAudioContextValue {
   slowSpeech: boolean;
   toggleSound: () => void;
   toggleSlowSpeech: () => void;
-  speakInstruction: (text: string) => void;
+  speakInstruction: (text: string, language?: LearnLanguage) => void;
   speakSuccess: () => void;
   speakTryAgain: () => void;
   speakCompletion: (subjectLabel: string, correct: number, total: number) => void;
@@ -37,7 +38,7 @@ export function LearnAudioProvider({
   onSettingsChange,
   children,
 }: LearnAudioProviderProps) {
-  const lastSpokenRef = useRef('');
+  const lastSpokenRef = useRef({ text: '', language: 'en' as LearnLanguage });
 
   useEffect(() => {
     document.body.dataset.highContrast = settings.highContrast ? 'true' : 'false';
@@ -48,15 +49,15 @@ export function LearnAudioProvider({
 
   useEffect(() => () => stopSpeech(), []);
 
-  const language = settings.language ?? 'en';
+  const language: LearnLanguage = 'en';
 
   const speakText = useCallback(
-    (text: string) => {
-      lastSpokenRef.current = text;
+    (text: string, spokenLanguage: LearnLanguage = language) => {
+      lastSpokenRef.current = { text, language: spokenLanguage };
       speak(text, {
         enabled: settings.soundEnabled,
         slow: settings.slowSpeech,
-        language,
+        language: spokenLanguage,
       });
     },
     [language, settings.soundEnabled, settings.slowSpeech],
@@ -84,11 +85,11 @@ export function LearnAudioProvider({
           ),
         ),
       repeatLast: () => {
-        if (!lastSpokenRef.current) return;
-        speak(lastSpokenRef.current, {
+        if (!lastSpokenRef.current.text) return;
+        speak(lastSpokenRef.current.text, {
           enabled: settings.soundEnabled,
           slow: settings.slowSpeech,
-          language,
+          language: lastSpokenRef.current.language,
         });
       },
     }),

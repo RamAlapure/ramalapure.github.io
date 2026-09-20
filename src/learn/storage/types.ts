@@ -1,4 +1,5 @@
 import type { SubjectId } from '../app/types';
+import type { LevelId } from '../curriculum/levels';
 import type { LearnLanguage } from '../i18n/types';
 import type { LearnerAvatar } from './profile-avatar';
 
@@ -19,6 +20,9 @@ export interface ActivityResult {
   attempts: number;
   responseTimeMs: number;
   completedAt: string;
+  difficulty: number;
+  level: LevelId;
+  firstAttemptCorrect: boolean;
 }
 
 export interface SkillRecord {
@@ -27,6 +31,10 @@ export interface SkillRecord {
   correct: number;
   attempts: number;
   lastPracticedAt?: string;
+  /** Count of completions that were correct on the first in-activity try. */
+  firstAttemptCorrect?: number;
+  /** Highest activity difficulty completed correctly. */
+  maxDifficulty?: number;
 }
 
 export type DifficultyMode = 'adaptive' | 'easier' | 'harder';
@@ -35,6 +43,7 @@ export interface LearnPreferences {
   sessionLength?: number;
   dailyGoal?: number;
   enabledSubjects?: SubjectId[];
+  subjectSchemaVersion?: number;
   difficultyMode?: DifficultyMode;
   dailyLimitMinutes?: number;
 }
@@ -50,14 +59,14 @@ export interface LearnSettings {
 export interface LearnRewards {
   points: number;
   totalStars: number;
-  badges: SubjectId[];
+  badges: string[];
   dailyStreak: number;
   lastPlayedDate?: string;
 }
 
 export interface LearnSessions {
   sessionsCompleted: number;
-  bySubject: Partial<Record<SubjectId, number>>;
+  bySubject: Partial<Record<LevelId, Partial<Record<SubjectId, number>>>>;
   lastSubject?: SubjectId;
 }
 
@@ -78,4 +87,8 @@ export interface ActivityAttemptInput {
   correct: boolean;
   responseTimeMs: number;
   completedAt: string;
+  difficulty: number;
+  level: LevelId;
+  attempts: number;
+  firstAttemptCorrect: boolean;
 }

@@ -1,5 +1,4 @@
 import { useLearnI18n } from '../context/LearnI18nContext';
-import { LanguageSelector } from './LanguageSelector';
 import { ThemeSelector } from './ThemeSelector';
 
 interface LearnHeaderActionsProps {
@@ -11,7 +10,6 @@ export function LearnHeaderActions({ onOpenParent }: LearnHeaderActionsProps) {
 
   return (
     <div className="learn-header-actions">
-      <LanguageSelector />
       <ThemeSelector />
       {onOpenParent ? (
         <button

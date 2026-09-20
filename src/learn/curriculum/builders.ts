@@ -1,30 +1,48 @@
 import type {
   Activity,
+  AdditionContent,
+  ClockReadContent,
+  CoinCountContent,
   ColorSelectionContent,
   CountingContent,
   ImageChoiceContent,
+  LetterSoundContent,
   MatchingContent,
+  MathMode,
   MultipleChoiceContent,
+  NumberLineContent,
+  OddOneOutContent,
+  PatternCompleteContent,
+  PlaceValueContent,
+  PlaceValueMode,
+  ReadComprehendContent,
+  SentenceReadContent,
+  SequenceOrderContent,
   ShapeKind,
   ShapeSelectionContent,
-  SubjectId,
+  SortCategoryContent,
   TracingContent,
+  WordBuildContent,
+  WordSortContent,
 } from '../app/types';
+import type { LevelId } from './levels';
+import { canonicalSubjectId } from './subjects';
 
 type Choice = { id: string; label: string; correct: boolean };
 
 function base(
   id: string,
-  subjectId: SubjectId,
+  subjectId: string,
   skill: string,
   instruction: string,
   difficulty: number,
+  ageGroup: LevelId,
 ) {
   return {
     id,
-    subjectId,
+    subjectId: canonicalSubjectId(subjectId, skill),
     skill,
-    ageGroup: 'nursery',
+    ageGroup,
     difficulty,
     instruction,
   };
@@ -41,36 +59,39 @@ export function shuffle<T>(items: T[]): T[] {
 
 export function multipleChoice(
   id: string,
-  subjectId: SubjectId,
+  subjectId: string,
   skill: string,
   instruction: string,
   choices: Choice[],
   difficulty = 1,
+  level: LevelId = 'nursery',
 ): Activity {
   const content: MultipleChoiceContent = { choices: shuffle(choices) };
-  return { ...base(id, subjectId, skill, instruction, difficulty), type: 'MULTIPLE_CHOICE', content };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'MULTIPLE_CHOICE', content };
 }
 
 export function imageChoice(
   id: string,
-  subjectId: SubjectId,
+  subjectId: string,
   skill: string,
   instruction: string,
   choices: Array<Choice & { image: string }>,
   difficulty = 1,
+  level: LevelId = 'nursery',
 ): Activity {
   const content: ImageChoiceContent = { choices: shuffle(choices) };
-  return { ...base(id, subjectId, skill, instruction, difficulty), type: 'IMAGE_CHOICE', content };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'IMAGE_CHOICE', content };
 }
 
 export function counting(
   id: string,
-  subjectId: SubjectId,
+  subjectId: string,
   skill: string,
   instruction: string,
   itemEmoji: string,
   count: number,
   difficulty = 1,
+  level: LevelId = 'nursery',
 ): Activity {
   const options = new Set<number>([count]);
   let offset = 1;
@@ -87,7 +108,7 @@ export function counting(
     count,
     choices: shuffle([...options]),
   };
-  return { ...base(id, subjectId, skill, instruction, difficulty), type: 'COUNTING', content };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'COUNTING', content };
 }
 
 const defaultSwatches = [
@@ -105,12 +126,13 @@ const defaultSwatches = [
 
 export function colorSelection(
   id: string,
-  subjectId: SubjectId,
+  subjectId: string,
   skill: string,
   instruction: string,
   targetId: string,
   difficulty = 1,
   swatchLabels?: Record<string, string>,
+  level: LevelId = 'nursery',
 ): Activity {
   const content: ColorSelectionContent = {
     targetId,
@@ -125,7 +147,7 @@ export function colorSelection(
         label: swatchLabels?.[swatch.id] ?? swatch.label,
       })),
   };
-  return { ...base(id, subjectId, skill, instruction, difficulty), type: 'COLOR_SELECTION', content };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'COLOR_SELECTION', content };
 }
 
 const defaultShapes: Array<{ id: string; kind: ShapeKind; label: string }> = [
@@ -138,12 +160,13 @@ const defaultShapes: Array<{ id: string; kind: ShapeKind; label: string }> = [
 
 export function shapeSelection(
   id: string,
-  subjectId: SubjectId,
+  subjectId: string,
   skill: string,
   instruction: string,
   targetId: string,
   difficulty = 1,
   shapeLabels?: Record<string, string>,
+  level: LevelId = 'nursery',
 ): Activity {
   const content: ShapeSelectionContent = {
     targetId,
@@ -152,32 +175,315 @@ export function shapeSelection(
       label: shapeLabels?.[shape.id] ?? shape.label,
     })),
   };
-  return { ...base(id, subjectId, skill, instruction, difficulty), type: 'SHAPE_SELECTION', content };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'SHAPE_SELECTION', content };
 }
 
 export function matching(
   id: string,
-  subjectId: SubjectId,
+  subjectId: string,
   skill: string,
   instruction: string,
   pairs: MatchingContent['pairs'],
   difficulty = 1,
+  level: LevelId = 'nursery',
 ): Activity {
   const content: MatchingContent = { pairs };
-  return { ...base(id, subjectId, skill, instruction, difficulty), type: 'MATCHING', content };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'MATCHING', content };
 }
 
 export function tracing(
   id: string,
-  subjectId: SubjectId,
+  subjectId: string,
   skill: string,
   instruction: string,
   patternId: TracingContent['patternId'],
   displayLabel?: string,
   difficulty = 1,
+  level: LevelId = 'nursery',
 ): Activity {
   const content: TracingContent = { patternId, displayLabel };
-  return { ...base(id, subjectId, skill, instruction, difficulty), type: 'TRACING', content };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'TRACING', content };
+}
+
+function numericChoices(correct: number, spread = 2): number[] {
+  const options = new Set<number>([correct]);
+  let offset = 1;
+  while (options.size < 3) {
+    options.add(Math.max(0, correct + offset));
+    if (options.size < 3) {
+      options.add(Math.max(0, correct - offset));
+    }
+    offset += 1;
+  }
+  return shuffle([...options]);
+}
+
+export function letterSound(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  promptText: string,
+  choices: Choice[],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: LetterSoundContent = { promptText, choices: shuffle(choices) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'LETTER_SOUND', content };
+}
+
+export function beginningSound(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  choices: Array<Choice & { image: string }>,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: ImageChoiceContent = { choices: shuffle(choices) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'BEGINNING_SOUND', content };
+}
+
+export function wordBuild(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  word: string,
+  tiles: string[],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: WordBuildContent = {
+    word,
+    tiles: shuffle(tiles.map((letter, index) => ({ id: `tile-${index}`, letter }))),
+  };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'WORD_BUILD', content };
+}
+
+export function numberLine(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  min: number,
+  max: number,
+  target: number,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: NumberLineContent = {
+    min,
+    max,
+    target,
+    choices: numericChoices(target),
+  };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'NUMBER_LINE', content };
+}
+
+export function addition(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  leftCount: number,
+  rightCount: number,
+  itemEmoji: string,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+  mode: MathMode = 'addition',
+  extras?: { totalCount?: number; subtractCount?: number; sum?: number },
+): Activity {
+  const mathMode = mode;
+  let answer = leftCount + rightCount;
+  const content: AdditionContent = {
+    mode: mathMode,
+    leftCount,
+    rightCount,
+    itemEmoji,
+    choices: numericChoices(answer),
+  };
+
+  if (mathMode === 'subtraction') {
+    const totalCount = extras?.totalCount ?? leftCount + rightCount;
+    const subtractCount = extras?.subtractCount ?? rightCount;
+    answer = totalCount - subtractCount;
+    content.totalCount = totalCount;
+    content.subtractCount = subtractCount;
+    content.leftCount = undefined;
+    content.rightCount = undefined;
+    content.choices = numericChoices(answer);
+  } else if (mathMode === 'missing-addend') {
+    const sum = extras?.sum ?? leftCount + (rightCount ?? 0);
+    answer = sum - leftCount;
+    content.sum = sum;
+    content.rightCount = undefined;
+    content.choices = numericChoices(answer);
+  }
+
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'ADDITION', content };
+}
+
+export function wordSort(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  categories: WordSortContent['categories'],
+  items: WordSortContent['items'],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: WordSortContent = { categories, items: shuffle(items) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'WORD_SORT', content };
+}
+
+export function sentenceRead(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  sentence: string,
+  choices: Array<{ id: string; label: string; image: string; correct: boolean }>,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: SentenceReadContent = { sentence, choices: shuffle(choices) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'SENTENCE_READ', content };
+}
+
+export function readComprehend(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  passage: string[],
+  choices: Choice[],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: ReadComprehendContent = { passage, choices: shuffle(choices) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'READ_COMPREHEND', content };
+}
+
+function placeValueAnswer(tens: number, ones: number, mode: PlaceValueMode): number {
+  switch (mode) {
+    case 'count-tens':
+      return tens;
+    case 'count-ones':
+      return ones;
+    case 'total':
+      return tens * 10 + ones;
+    default: {
+      const unexpected: never = mode;
+      return unexpected;
+    }
+  }
+}
+
+export function placeValue(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  tens: number,
+  ones: number,
+  mode: PlaceValueMode,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const answer = placeValueAnswer(tens, ones, mode);
+  const content: PlaceValueContent = {
+    tens,
+    ones,
+    mode,
+    choices: numericChoices(answer, mode === 'total' ? 10 : 2),
+  };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'PLACE_VALUE', content };
+}
+
+export function clockRead(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  hour: number,
+  minute: number,
+  choices: Choice[],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: ClockReadContent = { hour, minute, choices: shuffle(choices) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'CLOCK_READ', content };
+}
+
+export function coinCount(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  targetAmount: number,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: CoinCountContent = { targetAmount, coins: [1, 2, 5, 10] };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'COIN_COUNT', content };
+}
+
+export function oddOneOut(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  items: OddOneOutContent['items'],
+  answerId: string,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: OddOneOutContent = { items: shuffle(items), answerId };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'ODD_ONE_OUT', content };
+}
+
+export function sortCategory(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  categories: SortCategoryContent['categories'],
+  items: SortCategoryContent['items'],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: SortCategoryContent = { categories, items: shuffle(items) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'SORT_CATEGORY', content };
+}
+
+export function sequenceOrder(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  items: SequenceOrderContent['items'],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: SequenceOrderContent = { items: shuffle(items) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'SEQUENCE_ORDER', content };
+}
+
+export function patternComplete(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  items: string[],
+  choices: Choice[],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: PatternCompleteContent = { items, choices: shuffle(choices) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'PATTERN_COMPLETE', content };
 }
 
 export function letterChoices(correct: string, pool: string[]): Choice[] {

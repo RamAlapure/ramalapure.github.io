@@ -1,29 +1,13 @@
 import type { SubjectId } from '../app/types';
-import { subjects } from '../curriculum/subjects';
 import { translateMastery, translateSkill, translateSubject } from '../i18n/translate';
 import type { LearnLanguage } from '../i18n/types';
 import type { LearnStore, SkillRecord } from '../storage/types';
+import { computeSkillMasteryMetrics } from './mastery-score';
+
+export type { SkillMasteryMetrics } from './mastery-score';
+export { computeSkillMasteryMetrics, getSkillResults } from './mastery-score';
 
 export type MasteryLevel = 'needs-practice' | 'learning' | 'good' | 'mastered';
-
-const skillLabels: Record<string, string> = {
-  'letter-recognition': 'Letter recognition',
-  'picture-to-letter': 'Picture to letter',
-  'count-objects': 'Counting objects',
-  'color-recognition': 'Color recognition',
-  'shape-recognition': 'Shape recognition',
-  'animal-recognition': 'Animal recognition',
-  'animal-sounds': 'Animal sounds',
-  'matching-pairs': 'Matching pairs',
-  'vocabulary-food': 'Food vocabulary',
-  'vocabulary-toys': 'Toy vocabulary',
-  'vocabulary-vehicles': 'Vehicle vocabulary',
-  'vocabulary-objects': 'Object vocabulary',
-  'tracing-patterns': 'Tracing patterns',
-  'tracing-shapes': 'Tracing shapes',
-  'tracing-letters': 'Tracing letters',
-  'tracing-numbers': 'Tracing numbers',
-};
 
 export interface SkillSummary {
   key: string;
@@ -45,7 +29,7 @@ export function skillKey(subjectId: SubjectId, skill: string): string {
 
 export function formatSkillLabel(skill?: string): string {
   if (!skill) return 'Unknown skill';
-  return skillLabels[skill] ?? skill.replace(/-/g, ' ');
+  return translateSkill('en', skill);
 }
 
 function isValidSkillRecord(record: SkillRecord | undefined): record is SkillRecord {
@@ -94,22 +78,20 @@ const levelRank: Record<MasteryLevel, number> = {
   mastered: 3,
 };
 
-function toSkillSummary(record: SkillRecord, key: string): SkillSummary {
-  const percent = masteryPercent(record.correct, record.attempts);
-  const level = masteryLevel(percent);
-  const status = masteryStatus(level);
-  const subjectLabel = subjects.find((subject) => subject.id === record.subjectId)?.label ?? record.subjectId;
+function toSkillSummary(record: SkillRecord, key: string, store: LearnStore): SkillSummary {
+  const metrics = computeSkillMasteryMetrics(store, record.subjectId, record.skill);
+  const status = masteryStatus(metrics.level);
 
   return {
     key,
     skill: record.skill,
     subjectId: record.subjectId,
     label: formatSkillLabel(record.skill),
-    subjectLabel,
+    subjectLabel: record.subjectId,
     correct: record.correct,
     attempts: record.attempts,
-    masteryPercent: percent,
-    level,
+    masteryPercent: metrics.percent,
+    level: metrics.level,
     statusEmoji: status.emoji,
     statusLabel: status.label,
   };
@@ -118,7 +100,7 @@ function toSkillSummary(record: SkillRecord, key: string): SkillSummary {
 export function getSkillSummaries(store: LearnStore): SkillSummary[] {
   return Object.entries(store.skills ?? {})
     .filter(([, record]) => isValidSkillRecord(record))
-    .map(([key, record]) => toSkillSummary(record, key))
+    .map(([key, record]) => toSkillSummary(record, key, store))
     .sort((left, right) => {
       const levelDiff = levelRank[left.level] - levelRank[right.level];
       if (levelDiff !== 0) return levelDiff;

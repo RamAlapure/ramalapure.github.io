@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 import { useLearnAudio } from '../context/LearnAudioContext';
 import { useLearnI18n } from '../context/LearnI18nContext';
 import type { SubjectId } from '../app/types';
-import { subjects } from '../curriculum/subjects';
+import { normalizeLevel } from '../curriculum/levels';
 import type { Badge } from '../rewards/badges';
-import { badgesBySubject } from '../rewards/badges';
+import { getBadgesForLevel, hasBadge } from '../rewards/badges';
 import { renderStars } from '../rewards/stars';
 
 interface ResultScreenProps {
@@ -16,7 +16,8 @@ interface ResultScreenProps {
   sessionPoints: number;
   sessionFocus?: string;
   badgeUnlocked: Badge | null;
-  earnedBadges: SubjectId[];
+  earnedBadges: string[];
+  learnerLevel: string;
   onPlayAgain: () => void;
   onHome: () => void;
 }
@@ -31,14 +32,18 @@ export function ResultScreen({
   sessionFocus,
   badgeUnlocked,
   earnedBadges,
+  learnerLevel,
   onPlayAgain,
   onHome,
 }: ResultScreenProps) {
   const { speakCompletion } = useLearnAudio();
   const { tUi, tUiDigits, tBadge } = useLearnI18n();
   const perfectRound = correctCount === totalCount;
-  const nextBadgeSubject = subjects.find((subject) => !earnedBadges.includes(subject.id));
-  const nextBadge = nextBadgeSubject ? badgesBySubject[nextBadgeSubject.id] : null;
+  const level = normalizeLevel(learnerLevel);
+  const levelBadges = getBadgesForLevel(level);
+  const nextBadge = levelBadges.find(
+    (badge) => !hasBadge(earnedBadges, level, badge.id as SubjectId),
+  );
   const starsToNext = Math.max(0, 3 - starsEarned);
 
   useEffect(() => {

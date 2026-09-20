@@ -1,0 +1,485 @@
+{
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-phonics-blend-bl",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-bl",
+      "options": [
+        {
+          "id": "blue",
+          "label": "blue"
+        },
+        {
+          "id": "tree",
+          "label": "tree"
+        },
+        {
+          "id": "moon",
+          "label": "moon"
+        }
+      ],
+      "answer": "blue"
+    },
+    {
+      "id": "skg-phonics-blend-cl",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-cl",
+      "options": [
+        {
+          "id": "clap",
+          "label": "clap"
+        },
+        {
+          "id": "tree",
+          "label": "tree"
+        },
+        {
+          "id": "moon",
+          "label": "moon"
+        }
+      ],
+      "answer": "clap"
+    },
+    {
+      "id": "skg-phonics-blend-fl",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-fl",
+      "options": [
+        {
+          "id": "flag",
+          "label": "flag"
+        },
+        {
+          "id": "tree",
+          "label": "tree"
+        },
+        {
+          "id": "moon",
+          "label": "moon"
+        }
+      ],
+      "answer": "flag"
+    },
+    {
+      "id": "skg-phonics-blend-gr",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-gr",
+      "options": [
+        {
+          "id": "green",
+          "label": "green"
+        },
+        {
+          "id": "tree",
+          "label": "tree"
+        },
+        {
+          "id": "moon",
+          "label": "moon"
+        }
+      ],
+      "answer": "green"
+    },
+    {
+      "id": "skg-phonics-blend-sh",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-sh",
+      "options": [
+        {
+          "id": "ship",
+          "label": "ship"
+        },
+        {
+          "id": "tree",
+          "label": "tree"
+        },
+        {
+          "id": "moon",
+          "label": "moon"
+        }
+      ],
+      "answer": "ship"
+    },
+    {
+      "id": "skg-phonics-blend-ch",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-ch",
+      "options": [
+        {
+          "id": "chair",
+          "label": "chair"
+        },
+        {
+          "id": "tree",
+          "label": "tree"
+        },
+        {
+          "id": "moon",
+          "label": "moon"
+        }
+      ],
+      "answer": "chair"
+    },
+    {
+      "id": "skg-phonics-blend-st",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-st",
+      "options": [
+        {
+          "id": "star",
+          "label": "star"
+        },
+        {
+          "id": "wrong-0",
+          "label": "tree"
+        },
+        {
+          "id": "wrong-1",
+          "label": "moon"
+        }
+      ],
+      "answer": "star"
+    },
+    {
+      "id": "skg-phonics-blend-tr",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-tr",
+      "options": [
+        {
+          "id": "tree",
+          "label": "tree"
+        },
+        {
+          "id": "wrong-0",
+          "label": "ship"
+        },
+        {
+          "id": "wrong-1",
+          "label": "ball"
+        }
+      ],
+      "answer": "tree"
+    },
+    {
+      "id": "skg-phonics-blend-dr",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-dr",
+      "options": [
+        {
+          "id": "drum",
+          "label": "drum"
+        },
+        {
+          "id": "wrong-0",
+          "label": "cat"
+        },
+        {
+          "id": "wrong-1",
+          "label": "sun"
+        }
+      ],
+      "answer": "drum"
+    },
+    {
+      "id": "skg-phonics-blend-pl",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-pl",
+      "options": [
+        {
+          "id": "plant",
+          "label": "plant"
+        },
+        {
+          "id": "wrong-0",
+          "label": "dog"
+        },
+        {
+          "id": "wrong-1",
+          "label": "fish"
+        }
+      ],
+      "answer": "plant"
+    },
+    {
+      "id": "skg-phonics-blend-cr",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-cr",
+      "options": [
+        {
+          "id": "crab",
+          "label": "crab"
+        },
+        {
+          "id": "wrong-0",
+          "label": "hat"
+        },
+        {
+          "id": "wrong-1",
+          "label": "bed"
+        }
+      ],
+      "answer": "crab"
+    },
+    {
+      "id": "skg-phonics-blend-sn",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "beginning-sounds",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-blend-sn",
+      "options": [
+        {
+          "id": "snail",
+          "label": "snail"
+        },
+        {
+          "id": "wrong-0",
+          "label": "cup"
+        },
+        {
+          "id": "wrong-1",
+          "label": "kite"
+        }
+      ],
+      "answer": "snail"
+    },
+    {
+      "id": "skg-phonics-depth-segment-cat",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "cvc-segmentation",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-depth-segment-cat",
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "wrong-0",
+          "label": "2"
+        },
+        {
+          "id": "wrong-1",
+          "label": "4"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "skg-phonics-depth-segment-dog",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "cvc-segmentation",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-depth-segment-dog",
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "wrong-0",
+          "label": "2"
+        },
+        {
+          "id": "wrong-1",
+          "label": "4"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "skg-phonics-depth-segment-ship",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "cvc-segmentation",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-depth-segment-ship",
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "wrong-0",
+          "label": "2"
+        },
+        {
+          "id": "wrong-1",
+          "label": "4"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "skg-phonics-depth-segment-frog",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "cvc-segmentation",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-phonics-depth-segment-frog",
+      "options": [
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "wrong-0",
+          "label": "3"
+        },
+        {
+          "id": "wrong-1",
+          "label": "5"
+        }
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "skg-phonics-depth-vowel-cap",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "vowel-sounds",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-phonics-depth-vowel-cap",
+      "options": [
+        {
+          "id": "short",
+          "label": "Short"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Long"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Silent"
+        }
+      ],
+      "answer": "short"
+    },
+    {
+      "id": "skg-phonics-depth-vowel-cake",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "vowel-sounds",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-phonics-depth-vowel-cake",
+      "options": [
+        {
+          "id": "long",
+          "label": "Long"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Short"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Silent"
+        }
+      ],
+      "answer": "long"
+    },
+    {
+      "id": "skg-phonics-depth-vowel-pin",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "vowel-sounds",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-phonics-depth-vowel-pin",
+      "options": [
+        {
+          "id": "short",
+          "label": "Short"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Long"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Silent"
+        }
+      ],
+      "answer": "short"
+    },
+    {
+      "id": "skg-phonics-depth-vowel-pipe",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "phonics",
+      "skill": "vowel-sounds",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-phonics-depth-vowel-pipe",
+      "options": [
+        {
+          "id": "long",
+          "label": "Long"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Short"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Silent"
+        }
+      ],
+      "answer": "long"
+    }
+  ]
+}

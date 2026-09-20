@@ -1,10 +1,20 @@
-import type { ActivityType, ShapeKind, SubjectId } from '../app/types';
+import type {
+  ActivityType,
+  MathMode,
+  PlaceValueMode,
+  ShapeKind,
+} from '../app/types';
+import type { SubjectId } from '../curriculum/subjects';
+import type { TracePatternId } from '../tracing/types';
+
+/** Pack JSON may still use legacy folder subject ids; compile remaps to CBSE subjects. */
+export type AuthoringSubjectId = SubjectId | string;
 
 /** Author-friendly activity JSON — compiled into runtime `Activity` objects. */
 export interface ActivityAuthoringBase {
   id: string;
   type: ActivityType;
-  subjectId: SubjectId;
+  subjectId: AuthoringSubjectId;
   skill: string;
   /** Translation key — resolved to `instruction` at load time. */
   instructionKey: string;
@@ -12,6 +22,8 @@ export interface ActivityAuthoringBase {
   instruction?: string;
   ageGroup?: string;
   difficulty?: number;
+  /** NCF-FS outcome code — required for grade1 CBSE pack activities. */
+  outcomeCode?: string;
 }
 
 export interface MultipleChoiceAuthoring extends ActivityAuthoringBase {
@@ -51,31 +63,110 @@ export interface ShapeSelectionAuthoring extends ActivityAuthoringBase {
   shapeLabels?: Record<string, string>;
 }
 
+export interface LetterSoundAuthoring extends ActivityAuthoringBase {
+  type: 'LETTER_SOUND';
+  promptText: string;
+  options: Array<{ id: string; label: string }>;
+  answer: string;
+}
+
+export interface BeginningSoundAuthoring extends ActivityAuthoringBase {
+  type: 'BEGINNING_SOUND';
+  options: Array<{ id: string; label: string; image: string }>;
+  answer: string;
+}
+
+export interface WordBuildAuthoring extends ActivityAuthoringBase {
+  type: 'WORD_BUILD';
+  word: string;
+  tiles: string[];
+}
+
+export interface NumberLineAuthoring extends ActivityAuthoringBase {
+  type: 'NUMBER_LINE';
+  min: number;
+  max: number;
+  target: number;
+}
+
+export interface AdditionAuthoring extends ActivityAuthoringBase {
+  type: 'ADDITION';
+  mode?: MathMode;
+  leftCount: number;
+  rightCount?: number;
+  totalCount?: number;
+  subtractCount?: number;
+  sum?: number;
+  itemEmoji: string;
+}
+
+export interface WordSortAuthoring extends ActivityAuthoringBase {
+  type: 'WORD_SORT';
+  categories: Array<{ id: string; label: string }>;
+  items: Array<{ id: string; label: string; categoryId: string }>;
+}
+
+export interface SentenceReadAuthoring extends ActivityAuthoringBase {
+  type: 'SENTENCE_READ';
+  sentence: string;
+  options: Array<{ id: string; label: string; image: string }>;
+  answer: string;
+}
+
+export interface ReadComprehendAuthoring extends ActivityAuthoringBase {
+  type: 'READ_COMPREHEND';
+  passage: string[];
+  options: Array<{ id: string; label: string }>;
+  answer: string;
+}
+
+export interface PlaceValueAuthoring extends ActivityAuthoringBase {
+  type: 'PLACE_VALUE';
+  tens: number;
+  ones: number;
+  mode: PlaceValueMode;
+}
+
+export interface ClockReadAuthoring extends ActivityAuthoringBase {
+  type: 'CLOCK_READ';
+  hour: number;
+  minute: number;
+  options: Array<{ id: string; label: string }>;
+  answer: string;
+}
+
+export interface CoinCountAuthoring extends ActivityAuthoringBase {
+  type: 'COIN_COUNT';
+  targetAmount: number;
+}
+
+export interface OddOneOutAuthoring extends ActivityAuthoringBase {
+  type: 'ODD_ONE_OUT';
+  items: Array<{ id: string; label: string; image: string }>;
+  answer: string;
+}
+
+export interface SortCategoryAuthoring extends ActivityAuthoringBase {
+  type: 'SORT_CATEGORY';
+  categories: Array<{ id: string; label: string }>;
+  items: Array<{ id: string; label: string; image: string; categoryId: string }>;
+}
+
+export interface SequenceOrderAuthoring extends ActivityAuthoringBase {
+  type: 'SEQUENCE_ORDER';
+  items: Array<{ id: string; label: string; image: string }>;
+}
+
+export interface PatternCompleteAuthoring extends ActivityAuthoringBase {
+  type: 'PATTERN_COMPLETE';
+  items: string[];
+  options: Array<{ id: string; label: string }>;
+  answer: string;
+}
+
 export interface TracingAuthoring extends ActivityAuthoringBase {
   type: 'TRACING';
-  patternId:
-    | 'line-horizontal'
-    | 'line-vertical'
-    | 'curve'
-    | 'circle'
-    | 'zigzag'
-    | 'letter-a'
-    | 'letter-b'
-    | 'number-1'
-    | 'number-2'
-    | 'shape-triangle'
-    | 'devanagari-a'
-    | 'devanagari-b'
-    | 'devanagari-c'
-    | 'devanagari-d'
-    | 'devanagari-e'
-    | 'devanagari-f'
-    | 'devanagari-g'
-    | 'devanagari-h'
-    | 'devanagari-i'
-    | 'devanagari-j'
-    | 'devanagari-1'
-    | 'devanagari-2';
+  patternId: TracePatternId;
   displayLabel?: string;
 }
 
@@ -86,7 +177,22 @@ export type ActivityAuthoring =
   | MatchingAuthoring
   | ColorSelectionAuthoring
   | ShapeSelectionAuthoring
-  | TracingAuthoring;
+  | LetterSoundAuthoring
+  | BeginningSoundAuthoring
+  | WordBuildAuthoring
+  | NumberLineAuthoring
+  | AdditionAuthoring
+  | PatternCompleteAuthoring
+  | TracingAuthoring
+  | WordSortAuthoring
+  | SentenceReadAuthoring
+  | ReadComprehendAuthoring
+  | PlaceValueAuthoring
+  | ClockReadAuthoring
+  | CoinCountAuthoring
+  | OddOneOutAuthoring
+  | SortCategoryAuthoring
+  | SequenceOrderAuthoring;
 
 export interface SubjectActivityPack {
   ageGroup: string;

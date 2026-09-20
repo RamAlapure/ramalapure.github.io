@@ -1,0 +1,389 @@
+{
+  "ageGroup": "jkg",
+  "activities": [
+    {
+      "id": "jkg-alphabet-letter-k",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-k",
+      "options": [
+        {
+          "id": "k",
+          "label": "K"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "k"
+    },
+    {
+      "id": "jkg-alphabet-letter-l",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-l",
+      "options": [
+        {
+          "id": "l",
+          "label": "L"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "l"
+    },
+    {
+      "id": "jkg-alphabet-letter-m",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-m",
+      "options": [
+        {
+          "id": "m",
+          "label": "M"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "n",
+          "label": "N"
+        }
+      ],
+      "answer": "m"
+    },
+    {
+      "id": "jkg-alphabet-letter-n",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-n",
+      "options": [
+        {
+          "id": "n",
+          "label": "N"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "n"
+    },
+    {
+      "id": "jkg-alphabet-letter-o",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-o",
+      "options": [
+        {
+          "id": "o",
+          "label": "O"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "o"
+    },
+    {
+      "id": "jkg-alphabet-letter-p",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-p",
+      "options": [
+        {
+          "id": "p",
+          "label": "P"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "p"
+    },
+    {
+      "id": "jkg-alphabet-letter-q",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-q",
+      "options": [
+        {
+          "id": "q",
+          "label": "Q"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "q"
+    },
+    {
+      "id": "jkg-alphabet-letter-r",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-r",
+      "options": [
+        {
+          "id": "r",
+          "label": "R"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "r"
+    },
+    {
+      "id": "jkg-alphabet-letter-s",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-s",
+      "options": [
+        {
+          "id": "s",
+          "label": "S"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "s"
+    },
+    {
+      "id": "jkg-alphabet-letter-t",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-t",
+      "options": [
+        {
+          "id": "t",
+          "label": "T"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "t"
+    },
+    {
+      "id": "jkg-alphabet-letter-u",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-u",
+      "options": [
+        {
+          "id": "u",
+          "label": "U"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "u"
+    },
+    {
+      "id": "jkg-alphabet-letter-v",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-v",
+      "options": [
+        {
+          "id": "v",
+          "label": "V"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "v"
+    },
+    {
+      "id": "jkg-alphabet-letter-w",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-w",
+      "options": [
+        {
+          "id": "w",
+          "label": "W"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "w"
+    },
+    {
+      "id": "jkg-alphabet-letter-x",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-x",
+      "options": [
+        {
+          "id": "x",
+          "label": "X"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "x"
+    },
+    {
+      "id": "jkg-alphabet-letter-y",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-y",
+      "options": [
+        {
+          "id": "y",
+          "label": "Y"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "y"
+    },
+    {
+      "id": "jkg-alphabet-letter-z",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "letter-recognition",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-alphabet-letter-z",
+      "options": [
+        {
+          "id": "z",
+          "label": "Z"
+        },
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "m",
+          "label": "M"
+        }
+      ],
+      "answer": "z"
+    }
+  ]
+}

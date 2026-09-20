@@ -1,0 +1,153 @@
+{
+  "ageGroup": "grade1",
+  "activities": [
+    {
+      "id": "g1-money-coins-13",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-coins-13",
+      "outcomeCode": "FS.N1.2",
+      "targetAmount": 13
+    },
+    {
+      "id": "g1-money-coins-14",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-coins-14",
+      "outcomeCode": "FS.N1.2",
+      "targetAmount": 14
+    },
+    {
+      "id": "g1-money-coins-15",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-coins-15",
+      "outcomeCode": "FS.N1.2",
+      "targetAmount": 15
+    },
+    {
+      "id": "g1-money-coins-16",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-coins-16",
+      "outcomeCode": "FS.N1.2",
+      "targetAmount": 16
+    },
+    {
+      "id": "g1-money-coins-17",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-coins-17",
+      "outcomeCode": "FS.N1.2",
+      "targetAmount": 17
+    },
+    {
+      "id": "g1-money-coins-18",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-coins-18",
+      "outcomeCode": "FS.N1.2",
+      "targetAmount": 18
+    },
+    {
+      "id": "g1-money-coins-19",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-coins-19",
+      "outcomeCode": "FS.N1.2",
+      "targetAmount": 19
+    },
+    {
+      "id": "g1-money-coins-20",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-coins-20",
+      "outcomeCode": "FS.N1.2",
+      "targetAmount": 20
+    },
+    {
+      "id": "g1-money-depth-change-market-13",
+      "type": "READ_COMPREHEND",
+      "subjectId": "money",
+      "skill": "money-change",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-depth-change-market-13",
+      "outcomeCode": "FS.N1.2",
+      "passage": [
+        "You have ₹20.",
+        "You buy a notebook for ₹13.",
+        "How much money is left?"
+      ],
+      "options": [
+        {
+          "id": "7",
+          "label": "₹7"
+        },
+        {
+          "id": "13",
+          "label": "₹13"
+        },
+        {
+          "id": "20",
+          "label": "₹20"
+        }
+      ],
+      "answer": "7"
+    },
+    {
+      "id": "g1-money-depth-change-market-15",
+      "type": "READ_COMPREHEND",
+      "subjectId": "money",
+      "skill": "money-change",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-money-depth-change-market-15",
+      "outcomeCode": "FS.N1.2",
+      "passage": [
+        "You have ₹20.",
+        "You buy milk for ₹15.",
+        "How much change do you get?"
+      ],
+      "options": [
+        {
+          "id": "5",
+          "label": "₹5"
+        },
+        {
+          "id": "15",
+          "label": "₹15"
+        },
+        {
+          "id": "35",
+          "label": "₹35"
+        }
+      ],
+      "answer": "5"
+    }
+  ]
+}

@@ -1,21 +1,18 @@
 import { useState } from 'react';
 import type { Activity } from '../../app/types';
-import { useLearnI18n } from '../../context/LearnI18nContext';
-import { usesIndicScript } from '../../i18n/letters';
+import type { OnActivityComplete } from '../../progress/activity-completion';
 import { ActivityFeedback } from '../ActivityFeedback';
 import { completeWithFeedback } from '../complete-with-feedback';
 
 interface MultipleChoiceRendererProps {
   activity: Activity & { type: 'MULTIPLE_CHOICE' };
-  onComplete: (correct: boolean) => void;
+  onComplete: OnActivityComplete;
 }
 
 export function MultipleChoiceRenderer({ activity, onComplete }: MultipleChoiceRendererProps) {
-  const { language } = useLearnI18n();
   const indicLetters =
-    activity.subjectId === 'alphabet' &&
-    activity.skill === 'letter-recognition' &&
-    usesIndicScript(language);
+    (activity.subjectId === 'hindi' || activity.subjectId === 'marathi') &&
+    activity.skill.includes('letter-recognition');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const answered = selectedId !== null;
   const selected = activity.content.choices.find((choice) => choice.id === selectedId);

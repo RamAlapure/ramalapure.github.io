@@ -1,0 +1,2329 @@
+{
+  "ageGroup": "grade1",
+  "activities": [
+    {
+      "id": "g1-reading-sentence-park-kite",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-park-kite",
+      "sentence": "Rohan flew a red kite in the windy park.",
+      "options": [
+        {
+          "id": "park-kite",
+          "label": "Flying a kite",
+          "image": "🪁"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Swimming",
+          "image": "🏊"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Shopping",
+          "image": "🛒"
+        }
+      ],
+      "answer": "park-kite"
+    },
+    {
+      "id": "g1-reading-sentence-library-book",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-library-book",
+      "sentence": "Sita borrowed a storybook from the school library.",
+      "options": [
+        {
+          "id": "library-book",
+          "label": "Library books",
+          "image": "📚"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Cooking",
+          "image": "🍳"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Playing football",
+          "image": "⚽"
+        }
+      ],
+      "answer": "library-book"
+    },
+    {
+      "id": "g1-reading-sentence-farm-hens",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-farm-hens",
+      "sentence": "The farmer feeds the hens every morning.",
+      "options": [
+        {
+          "id": "farm-hens",
+          "label": "Farm hens",
+          "image": "🐔"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Fish tank",
+          "image": "🐠"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Train ride",
+          "image": "🚂"
+        }
+      ],
+      "answer": "farm-hens"
+    },
+    {
+      "id": "g1-reading-sentence-rain-umbrella",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-rain-umbrella",
+      "sentence": "We opened our umbrellas when the rain began.",
+      "options": [
+        {
+          "id": "rain-umbrella",
+          "label": "Rain umbrellas",
+          "image": "☔"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Beach day",
+          "image": "🏖️"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Campfire",
+          "image": "🔥"
+        }
+      ],
+      "answer": "rain-umbrella"
+    },
+    {
+      "id": "g1-reading-sentence-doctor-help",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-doctor-help",
+      "sentence": "The doctor helped the boy feel better.",
+      "options": [
+        {
+          "id": "doctor-help",
+          "label": "Doctor visit",
+          "image": "👨‍⚕️"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Circus",
+          "image": "🎪"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Concert",
+          "image": "🎸"
+        }
+      ],
+      "answer": "doctor-help"
+    },
+    {
+      "id": "g1-reading-sentence-bake-bread",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-bake-bread",
+      "sentence": "Grandma baked fresh bread in the oven.",
+      "options": [
+        {
+          "id": "bake-bread",
+          "label": "Fresh bread",
+          "image": "🍞"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Ice cubes",
+          "image": "🧊"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Salad only",
+          "image": "🥗"
+        }
+      ],
+      "answer": "bake-bread"
+    },
+    {
+      "id": "g1-reading-sentence-plant-seed",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-plant-seed",
+      "sentence": "They planted a seed and watered it daily.",
+      "options": [
+        {
+          "id": "plant-seed",
+          "label": "Planting seeds",
+          "image": "🌱"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Mountain climb",
+          "image": "🏔️"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Skiing",
+          "image": "🎿"
+        }
+      ],
+      "answer": "plant-seed"
+    },
+    {
+      "id": "g1-reading-sentence-post-letter",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-post-letter",
+      "sentence": "Amit posted a letter to his grandmother.",
+      "options": [
+        {
+          "id": "post-letter",
+          "label": "Posting a letter",
+          "image": "✉️"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Watching TV",
+          "image": "📺"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Sleeping",
+          "image": "🛏️"
+        }
+      ],
+      "answer": "post-letter"
+    },
+    {
+      "id": "g1-reading-sentence-team-win",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-team-win",
+      "sentence": "Our team won the match with a last goal.",
+      "options": [
+        {
+          "id": "team-win",
+          "label": "Winning match",
+          "image": "🏆"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Napping",
+          "image": "😴"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Cleaning room",
+          "image": "🧹"
+        }
+      ],
+      "answer": "team-win"
+    },
+    {
+      "id": "g1-reading-sentence-moon-night",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-moon-night",
+      "sentence": "The bright moon lit up the quiet village.",
+      "options": [
+        {
+          "id": "moon-night",
+          "label": "Moon at night",
+          "image": "🌙"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Noon sun",
+          "image": "🌞"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Rainbow only",
+          "image": "🌈"
+        }
+      ],
+      "answer": "moon-night"
+    },
+    {
+      "id": "g1-reading-sentence-river-bridge",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-river-bridge",
+      "sentence": "We crossed the old bridge over the river.",
+      "options": [
+        {
+          "id": "river-bridge",
+          "label": "River bridge",
+          "image": "🌉"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Desert",
+          "image": "🏜️"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Roller coaster",
+          "image": "🎢"
+        }
+      ],
+      "answer": "river-bridge"
+    },
+    {
+      "id": "g1-reading-sentence-puppy-play",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-puppy-play",
+      "sentence": "The playful puppy chased the yellow ball.",
+      "options": [
+        {
+          "id": "puppy-play",
+          "label": "Puppy playing",
+          "image": "🐶"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Owl",
+          "image": "🦉"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Turtle",
+          "image": "🐢"
+        }
+      ],
+      "answer": "puppy-play"
+    },
+    {
+      "id": "g1-reading-sentence-art-class",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-art-class",
+      "sentence": "Children painted colorful flowers in art class.",
+      "options": [
+        {
+          "id": "art-class",
+          "label": "Art class",
+          "image": "🎨"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Running race",
+          "image": "🏃"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Abacus only",
+          "image": "🧮"
+        }
+      ],
+      "answer": "art-class"
+    },
+    {
+      "id": "g1-reading-sentence-bus-stop",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-bus-stop",
+      "sentence": "Students waited at the bus stop after school.",
+      "options": [
+        {
+          "id": "bus-stop",
+          "label": "Bus stop",
+          "image": "🚏"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Helicopter",
+          "image": "🚁"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Sailing",
+          "image": "⛵"
+        }
+      ],
+      "answer": "bus-stop"
+    },
+    {
+      "id": "g1-reading-sentence-honey-bee",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-honey-bee",
+      "sentence": "Busy bees collect nectar from flowers.",
+      "options": [
+        {
+          "id": "honey-bee",
+          "label": "Bees and flowers",
+          "image": "🐝"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Shark",
+          "image": "🦈"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Penguin",
+          "image": "🐧"
+        }
+      ],
+      "answer": "honey-bee"
+    },
+    {
+      "id": "g1-reading-sentence-snow-hill",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-snow-hill",
+      "sentence": "Children rolled big snowballs down the hill.",
+      "options": [
+        {
+          "id": "snow-hill",
+          "label": "Snow fun",
+          "image": "⛄"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Cactus",
+          "image": "🌵"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Coconut tree",
+          "image": "🥥"
+        }
+      ],
+      "answer": "snow-hill"
+    },
+    {
+      "id": "g1-reading-sentence-music-class",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-music-class",
+      "sentence": "The class clapped along to a happy song.",
+      "options": [
+        {
+          "id": "music-class",
+          "label": "Music class",
+          "image": "🎵"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Fixing tools",
+          "image": "🔧"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Measuring only",
+          "image": "📐"
+        }
+      ],
+      "answer": "music-class"
+    },
+    {
+      "id": "g1-reading-sentence-market-fruit",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-market-fruit",
+      "sentence": "Mother bought ripe mangoes from the market.",
+      "options": [
+        {
+          "id": "market-fruit",
+          "label": "Market mangoes",
+          "image": "🥭"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Ice factory",
+          "image": "🧊"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Rocks",
+          "image": "🪨"
+        }
+      ],
+      "answer": "market-fruit"
+    },
+    {
+      "id": "g1-reading-sentence-nest-birds",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-nest-birds",
+      "sentence": "Two baby birds waited in the cozy nest.",
+      "options": [
+        {
+          "id": "nest-birds",
+          "label": "Birds in nest",
+          "image": "🪺"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Brick house",
+          "image": "🏠"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Garage",
+          "image": "🚗"
+        }
+      ],
+      "answer": "nest-birds"
+    },
+    {
+      "id": "g1-reading-sentence-clean-park",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "outcomeCode": "FS.L1.1",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-clean-park",
+      "sentence": "Volunteers cleaned the park on Sunday.",
+      "options": [
+        {
+          "id": "clean-park",
+          "label": "Cleaning park",
+          "image": "🧹"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Video games",
+          "image": "🎮"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Pizza party only",
+          "image": "🍕"
+        }
+      ],
+      "answer": "clean-park"
+    },
+    {
+      "id": "g1-reading-comp-science-fair",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-science-fair",
+      "passage": [
+        "The school held a science fair on Friday.",
+        "Ravi showed a volcano model that bubbled safely.",
+        "Judges gave him a blue ribbon for creativity."
+      ],
+      "options": [
+        {
+          "id": "volcano",
+          "label": "A volcano model"
+        },
+        {
+          "id": "robot",
+          "label": "A robot"
+        },
+        {
+          "id": "kite",
+          "label": "A kite"
+        }
+      ],
+      "answer": "volcano"
+    },
+    {
+      "id": "g1-reading-comp-field-trip",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-field-trip",
+      "passage": [
+        "Class Four visited the city museum.",
+        "They saw dinosaur bones and old pottery.",
+        "The guide explained how people lived long ago."
+      ],
+      "options": [
+        {
+          "id": "museum",
+          "label": "The museum"
+        },
+        {
+          "id": "zoo",
+          "label": "The zoo"
+        },
+        {
+          "id": "beach",
+          "label": "The beach"
+        }
+      ],
+      "answer": "museum"
+    },
+    {
+      "id": "g1-reading-comp-garden-harvest",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-garden-harvest",
+      "passage": [
+        "The school garden was full of vegetables.",
+        "Students picked tomatoes, carrots, and beans.",
+        "They made a healthy salad for lunch."
+      ],
+      "options": [
+        {
+          "id": "salad",
+          "label": "A healthy salad"
+        },
+        {
+          "id": "cake",
+          "label": "A birthday cake"
+        },
+        {
+          "id": "soup",
+          "label": "Only soup"
+        }
+      ],
+      "answer": "salad"
+    },
+    {
+      "id": "g1-reading-comp-lost-pencil",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-lost-pencil",
+      "passage": [
+        "Meera could not find her new pencil.",
+        "She looked in her bag and under the desk.",
+        "Her friend returned it after art class."
+      ],
+      "options": [
+        {
+          "id": "friend",
+          "label": "Her friend"
+        },
+        {
+          "id": "teacher",
+          "label": "The principal"
+        },
+        {
+          "id": "stranger",
+          "label": "A stranger"
+        }
+      ],
+      "answer": "friend"
+    },
+    {
+      "id": "g1-reading-comp-storm-night",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-storm-night",
+      "passage": [
+        "A loud storm woke the family at night.",
+        "They moved to the safe room with flashlights.",
+        "By morning the rain had stopped."
+      ],
+      "options": [
+        {
+          "id": "morning",
+          "label": "By morning"
+        },
+        {
+          "id": "noon",
+          "label": "At noon"
+        },
+        {
+          "id": "never",
+          "label": "It never stopped"
+        }
+      ],
+      "answer": "morning"
+    },
+    {
+      "id": "g1-reading-comp-charity-drive",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-charity-drive",
+      "passage": [
+        "The school collected clothes for families in need.",
+        "Each class packed boxes with warm sweaters.",
+        "A truck took the donations to the shelter."
+      ],
+      "options": [
+        {
+          "id": "clothes",
+          "label": "Clothes"
+        },
+        {
+          "id": "toys",
+          "label": "Only toys"
+        },
+        {
+          "id": "books",
+          "label": "Only books"
+        }
+      ],
+      "answer": "clothes"
+    },
+    {
+      "id": "g1-reading-comp-swim-lesson",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-swim-lesson",
+      "passage": [
+        "Kabir took his first swimming lesson.",
+        "He practiced floating with a coach nearby.",
+        "By the end he could swim a short lap."
+      ],
+      "options": [
+        {
+          "id": "swim",
+          "label": "To swim a short lap"
+        },
+        {
+          "id": "dive",
+          "label": "To dive deep"
+        },
+        {
+          "id": "sail",
+          "label": "To sail a boat"
+        }
+      ],
+      "answer": "swim"
+    },
+    {
+      "id": "g1-reading-comp-map-project",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-map-project",
+      "passage": [
+        "Students drew maps of their neighborhoods.",
+        "They marked homes, parks, and the school.",
+        "The teacher hung the maps on the wall."
+      ],
+      "options": [
+        {
+          "id": "maps",
+          "label": "Maps of neighborhoods"
+        },
+        {
+          "id": "faces",
+          "label": "Self portraits"
+        },
+        {
+          "id": "charts",
+          "label": "Weather charts"
+        }
+      ],
+      "answer": "maps"
+    },
+    {
+      "id": "g1-reading-comp-bird-watch",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-bird-watch",
+      "passage": [
+        "The nature club watched birds near the lake.",
+        "They counted eight egrets and two kingfishers.",
+        "They wrote the names in their notebooks."
+      ],
+      "options": [
+        {
+          "id": "lake",
+          "label": "Near the lake"
+        },
+        {
+          "id": "mall",
+          "label": "At the mall"
+        },
+        {
+          "id": "stadium",
+          "label": "In a stadium"
+        }
+      ],
+      "answer": "lake"
+    },
+    {
+      "id": "g1-reading-comp-bicycle-repair",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-bicycle-repair",
+      "passage": [
+        "Arjun's bicycle chain came loose.",
+        "His uncle tightened it with a small tool.",
+        "Arjun rode safely to school the next day."
+      ],
+      "options": [
+        {
+          "id": "uncle",
+          "label": "His uncle"
+        },
+        {
+          "id": "neighbor",
+          "label": "A neighbor dog"
+        },
+        {
+          "id": "mailman",
+          "label": "The mail carrier"
+        }
+      ],
+      "answer": "uncle"
+    },
+    {
+      "id": "g1-reading-comp-play-rehearsal",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-play-rehearsal",
+      "passage": [
+        "The drama club rehearsed a short play.",
+        "They practiced lines about a brave explorer.",
+        "Parents clapped loudly on opening night."
+      ],
+      "options": [
+        {
+          "id": "play",
+          "label": "A short play"
+        },
+        {
+          "id": "dance",
+          "label": "A dance only"
+        },
+        {
+          "id": "song",
+          "label": "A song only"
+        }
+      ],
+      "answer": "play"
+    },
+    {
+      "id": "g1-reading-comp-recycle-day",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-recycle-day",
+      "passage": [
+        "On recycle day students sorted paper and plastic.",
+        "They learned how recycling saves trees.",
+        "The bins were full by afternoon."
+      ],
+      "options": [
+        {
+          "id": "recycle",
+          "label": "Paper and plastic"
+        },
+        {
+          "id": "food",
+          "label": "Only food waste"
+        },
+        {
+          "id": "metal",
+          "label": "Only metal"
+        }
+      ],
+      "answer": "recycle"
+    },
+    {
+      "id": "g1-reading-comp-math-puzzle",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-math-puzzle",
+      "passage": [
+        "The teacher gave a puzzle with number clues.",
+        "Anita solved it by adding tens and ones.",
+        "She shared her method with the class."
+      ],
+      "options": [
+        {
+          "id": "tens",
+          "label": "By adding tens and ones"
+        },
+        {
+          "id": "guess",
+          "label": "By guessing"
+        },
+        {
+          "id": "skip",
+          "label": "She skipped it"
+        }
+      ],
+      "answer": "tens"
+    },
+    {
+      "id": "g1-reading-comp-pet-hamster",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-pet-hamster",
+      "passage": [
+        "The class pet is a brown hamster named Coco.",
+        "Students take turns filling the water bottle.",
+        "Coco runs on the wheel after lunch."
+      ],
+      "options": [
+        {
+          "id": "hamster",
+          "label": "A hamster named Coco"
+        },
+        {
+          "id": "rabbit",
+          "label": "A rabbit"
+        },
+        {
+          "id": "parrot",
+          "label": "A parrot"
+        }
+      ],
+      "answer": "hamster"
+    },
+    {
+      "id": "g1-reading-comp-festival-lamps",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-festival-lamps",
+      "passage": [
+        "Families lit lamps for the festival evening.",
+        "Children wore new clothes and shared sweets.",
+        "The street glowed with colorful lights."
+      ],
+      "options": [
+        {
+          "id": "lamps",
+          "label": "Lamps"
+        },
+        {
+          "id": "candles",
+          "label": "Only candles on cake"
+        },
+        {
+          "id": "torches",
+          "label": "Camp torches"
+        }
+      ],
+      "answer": "lamps"
+    },
+    {
+      "id": "g1-reading-comp-hike-hill",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-hike-hill",
+      "passage": [
+        "The scouts hiked up a small forest hill.",
+        "They spotted a deer and many butterflies.",
+        "They rested near a cool stream."
+      ],
+      "options": [
+        {
+          "id": "deer",
+          "label": "A deer"
+        },
+        {
+          "id": "lion",
+          "label": "A lion"
+        },
+        {
+          "id": "whale",
+          "label": "A whale"
+        }
+      ],
+      "answer": "deer"
+    },
+    {
+      "id": "g1-reading-comp-pen-pal",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-pen-pal",
+      "passage": [
+        "Isha wrote to her pen pal in another city.",
+        "She described her school and favorite sport.",
+        "A reply arrived two weeks later."
+      ],
+      "options": [
+        {
+          "id": "isha",
+          "label": "Isha"
+        },
+        {
+          "id": "teacher",
+          "label": "The coach"
+        },
+        {
+          "id": "principal",
+          "label": "The guard"
+        }
+      ],
+      "answer": "isha"
+    },
+    {
+      "id": "g1-reading-comp-weather-chart",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-weather-chart",
+      "passage": [
+        "Each morning the class recorded the weather.",
+        "They used sunny, cloudy, or rainy symbols.",
+        "At month end they made a bar chart."
+      ],
+      "options": [
+        {
+          "id": "weather",
+          "label": "The weather"
+        },
+        {
+          "id": "lunch",
+          "label": "Lunch menu"
+        },
+        {
+          "id": "shoes",
+          "label": "Shoe sizes"
+        }
+      ],
+      "answer": "weather"
+    },
+    {
+      "id": "g1-reading-comp-book-fair",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-book-fair",
+      "passage": [
+        "The annual book fair opened in the hall.",
+        "Leo chose a book about space travel.",
+        "He read the first chapter that night."
+      ],
+      "options": [
+        {
+          "id": "space",
+          "label": "About space travel"
+        },
+        {
+          "id": "cooking",
+          "label": "About cooking"
+        },
+        {
+          "id": "fashion",
+          "label": "About fashion"
+        }
+      ],
+      "answer": "space"
+    },
+    {
+      "id": "g1-reading-comp-tree-planting",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.2",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-comp-tree-planting",
+      "passage": [
+        "Volunteers planted neem trees along the road.",
+        "Each tree had a small name tag.",
+        "They promised to water them every week."
+      ],
+      "options": [
+        {
+          "id": "neem",
+          "label": "Neem trees"
+        },
+        {
+          "id": "palm",
+          "label": "Palm trees only"
+        },
+        {
+          "id": "pine",
+          "label": "Pine trees only"
+        }
+      ],
+      "answer": "neem"
+    },
+    {
+      "id": "g1-reading-word-planet",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-planet",
+      "word": "PLANET",
+      "tiles": [
+        "P",
+        "L",
+        "A",
+        "N",
+        "E",
+        "T",
+        "R",
+        "S"
+      ]
+    },
+    {
+      "id": "g1-reading-word-river",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-river",
+      "word": "RIVER",
+      "tiles": [
+        "R",
+        "I",
+        "V",
+        "E",
+        "R",
+        "L",
+        "M"
+      ]
+    },
+    {
+      "id": "g1-reading-word-storm",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-storm",
+      "word": "STORM",
+      "tiles": [
+        "S",
+        "T",
+        "O",
+        "R",
+        "M",
+        "P",
+        "L"
+      ]
+    },
+    {
+      "id": "g1-reading-word-brave",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-brave",
+      "word": "BRAVE",
+      "tiles": [
+        "B",
+        "R",
+        "A",
+        "V",
+        "E",
+        "C",
+        "K"
+      ]
+    },
+    {
+      "id": "g1-reading-word-light",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-light",
+      "word": "LIGHT",
+      "tiles": [
+        "L",
+        "I",
+        "G",
+        "H",
+        "T",
+        "N",
+        "B"
+      ]
+    },
+    {
+      "id": "g1-reading-word-world",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-world",
+      "word": "WORLD",
+      "tiles": [
+        "W",
+        "O",
+        "R",
+        "L",
+        "D",
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "g1-reading-word-smart",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-smart",
+      "word": "SMART",
+      "tiles": [
+        "S",
+        "M",
+        "A",
+        "R",
+        "T",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "g1-reading-word-grape",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-grape",
+      "word": "GRAPE",
+      "tiles": [
+        "G",
+        "R",
+        "A",
+        "P",
+        "E",
+        "L",
+        "T"
+      ]
+    },
+    {
+      "id": "g1-reading-word-chair",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-chair",
+      "word": "CHAIR",
+      "tiles": [
+        "C",
+        "H",
+        "A",
+        "I",
+        "R",
+        "B",
+        "T"
+      ]
+    },
+    {
+      "id": "g1-reading-word-cloud",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "reading-comprehension",
+      "outcomeCode": "FS.L1.3",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-word-cloud",
+      "word": "CLOUD",
+      "tiles": [
+        "C",
+        "L",
+        "O",
+        "U",
+        "D",
+        "R",
+        "P"
+      ]
+    },
+    {
+      "id": "g1-reading-sentence-library-quiet",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-library-quiet",
+      "outcomeCode": "FS.L1.1",
+      "sentence": "The library is a quiet place to read.",
+      "options": [
+        {
+          "id": "library-quiet",
+          "label": "Quiet library",
+          "image": "📚"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Circus",
+          "image": "🎪"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Stadium",
+          "image": "🏟️"
+        }
+      ],
+      "answer": "library-quiet"
+    },
+    {
+      "id": "g1-reading-sentence-doctor-steth",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-doctor-steth",
+      "outcomeCode": "FS.L1.1",
+      "sentence": "The doctor uses a stethoscope to listen.",
+      "options": [
+        {
+          "id": "doctor-steth",
+          "label": "Doctor listening",
+          "image": "🩺"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Hammer",
+          "image": "🔨"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Guitar",
+          "image": "🎸"
+        }
+      ],
+      "answer": "doctor-steth"
+    },
+    {
+      "id": "g1-reading-sentence-farmer-tractor",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-farmer-tractor",
+      "outcomeCode": "FS.L1.1",
+      "sentence": "The farmer drives a tractor in the field.",
+      "options": [
+        {
+          "id": "farmer-tractor",
+          "label": "Tractor in field",
+          "image": "🚜"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Airplane",
+          "image": "✈️"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Ship",
+          "image": "🚢"
+        }
+      ],
+      "answer": "farmer-tractor"
+    },
+    {
+      "id": "g1-reading-sentence-chef-kitchen",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-chef-kitchen",
+      "outcomeCode": "FS.L1.1",
+      "sentence": "The chef cooks soup in a big kitchen.",
+      "options": [
+        {
+          "id": "chef-kitchen",
+          "label": "Chef cooking",
+          "image": "🍲"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Swimming",
+          "image": "🏊"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Skiing",
+          "image": "🎿"
+        }
+      ],
+      "answer": "chef-kitchen"
+    },
+    {
+      "id": "g1-reading-sentence-pilot-plane",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-pilot-plane",
+      "outcomeCode": "FS.L1.1",
+      "sentence": "The pilot flies the plane above the clouds.",
+      "options": [
+        {
+          "id": "pilot-plane",
+          "label": "Plane in sky",
+          "image": "✈️"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Bicycle",
+          "image": "🚲"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Canoe",
+          "image": "🛶"
+        }
+      ],
+      "answer": "pilot-plane"
+    },
+    {
+      "id": "g1-reading-sentence-firefighter-truck",
+      "type": "SENTENCE_READ",
+      "subjectId": "reading",
+      "skill": "reading-sentences",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-sentence-firefighter-truck",
+      "outcomeCode": "FS.L1.1",
+      "sentence": "The firefighter rides a red fire truck.",
+      "options": [
+        {
+          "id": "firefighter-truck",
+          "label": "Fire truck",
+          "image": "🚒"
+        },
+        {
+          "id": "wrong-0",
+          "label": "Shopping cart",
+          "image": "🛒"
+        },
+        {
+          "id": "wrong-1",
+          "label": "Carousel",
+          "image": "🎠"
+        }
+      ],
+      "answer": "firefighter-truck"
+    },
+    {
+      "id": "g1-reading-comp-evs-five-senses",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "evs-reading",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-comp-evs-five-senses",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "We use our eyes to see colours.",
+        "We use our ears to hear sounds.",
+        "We use our nose to smell flowers."
+      ],
+      "question": "Which sense helps us smell?",
+      "options": [
+        {
+          "id": "nose",
+          "label": "Our nose"
+        },
+        {
+          "id": "eyes",
+          "label": "Our eyes"
+        },
+        {
+          "id": "hands",
+          "label": "Our hands"
+        }
+      ],
+      "answer": "nose"
+    },
+    {
+      "id": "g1-reading-comp-evs-save-water",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "evs-reading",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-comp-evs-save-water",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "Riya turns off the tap while brushing her teeth.",
+        "She uses a bucket to water the plants.",
+        "Her family fixes a leaking pipe in the garden."
+      ],
+      "question": "What does Riya do to save water?",
+      "options": [
+        {
+          "id": "tap",
+          "label": "Turn off the tap"
+        },
+        {
+          "id": "waste",
+          "label": "Leave taps open"
+        },
+        {
+          "id": "flood",
+          "label": "Flood the street"
+        }
+      ],
+      "answer": "tap"
+    },
+    {
+      "id": "g1-reading-comp-evs-clean-air",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "evs-reading",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-comp-evs-clean-air",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "Trees give us fresh air to breathe.",
+        "Students planted saplings around the school gate.",
+        "They promised not to burn dry leaves."
+      ],
+      "question": "Why did students plant trees?",
+      "options": [
+        {
+          "id": "air",
+          "label": "For fresh air"
+        },
+        {
+          "id": "toys",
+          "label": "To make toys"
+        },
+        {
+          "id": "noise",
+          "label": "To make noise"
+        }
+      ],
+      "answer": "air"
+    },
+    {
+      "id": "g1-reading-research-sight-i",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-i",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "i",
+          "label": "I"
+        },
+        {
+          "id": "wrong-0",
+          "label": "you"
+        },
+        {
+          "id": "wrong-1",
+          "label": "and"
+        }
+      ],
+      "answer": "i"
+    },
+    {
+      "id": "g1-reading-research-sight-you",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-you",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "you",
+          "label": "you"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "and"
+        }
+      ],
+      "answer": "you"
+    },
+    {
+      "id": "g1-reading-research-sight-is",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-is",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "is",
+          "label": "is"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "and"
+        }
+      ],
+      "answer": "is"
+    },
+    {
+      "id": "g1-reading-research-sight-a",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-a",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "a",
+          "label": "a"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "and"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "g1-reading-research-sight-the",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-the",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "the",
+          "label": "the"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "and"
+        }
+      ],
+      "answer": "the"
+    },
+    {
+      "id": "g1-reading-research-sight-and",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-and",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "and",
+          "label": "and"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "the"
+        }
+      ],
+      "answer": "and"
+    },
+    {
+      "id": "g1-reading-research-sight-my",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-my",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "my",
+          "label": "my"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "the"
+        }
+      ],
+      "answer": "my"
+    },
+    {
+      "id": "g1-reading-research-sight-we",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-we",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "we",
+          "label": "we"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "the"
+        }
+      ],
+      "answer": "we"
+    },
+    {
+      "id": "g1-reading-research-sight-he",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-he",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "he",
+          "label": "he"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "the"
+        }
+      ],
+      "answer": "he"
+    },
+    {
+      "id": "g1-reading-research-sight-she",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "sight-words",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-sight-she",
+      "outcomeCode": "FS.L1.1",
+      "options": [
+        {
+          "id": "she",
+          "label": "she"
+        },
+        {
+          "id": "wrong-0",
+          "label": "I"
+        },
+        {
+          "id": "wrong-1",
+          "label": "the"
+        }
+      ],
+      "answer": "she"
+    },
+    {
+      "id": "g1-reading-research-word-problem-apples",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "word-problems",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-word-problem-apples",
+      "outcomeCode": "FS.N1.2",
+      "passage": [
+        "Ria has 5 apples.",
+        "Her friend gives her 3 more apples.",
+        "How many apples does Ria have now?"
+      ],
+      "options": [
+        {
+          "id": "8",
+          "label": "8 apples"
+        },
+        {
+          "id": "6",
+          "label": "6 apples"
+        },
+        {
+          "id": "9",
+          "label": "9 apples"
+        }
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "g1-reading-research-word-problem-balloons",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "word-problems",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-word-problem-balloons",
+      "outcomeCode": "FS.N1.2",
+      "passage": [
+        "Sam had 10 balloons.",
+        "2 balloons flew away.",
+        "How many balloons are left?"
+      ],
+      "options": [
+        {
+          "id": "8",
+          "label": "8 balloons"
+        },
+        {
+          "id": "10",
+          "label": "10 balloons"
+        },
+        {
+          "id": "12",
+          "label": "12 balloons"
+        }
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "g1-reading-research-word-problem-candies",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "word-problems",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-word-problem-candies",
+      "outcomeCode": "FS.N1.2",
+      "passage": [
+        "Meera bought 7 candies.",
+        "She ate 2 candies.",
+        "How many candies are left?"
+      ],
+      "options": [
+        {
+          "id": "5",
+          "label": "5 candies"
+        },
+        {
+          "id": "7",
+          "label": "7 candies"
+        },
+        {
+          "id": "9",
+          "label": "9 candies"
+        }
+      ],
+      "answer": "5"
+    },
+    {
+      "id": "g1-reading-research-word-problem-birds",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "word-problems",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-word-problem-birds",
+      "outcomeCode": "FS.N1.2",
+      "passage": [
+        "There were 4 birds on a tree.",
+        "3 more birds came and sat on the tree.",
+        "How many birds are on the tree now?"
+      ],
+      "options": [
+        {
+          "id": "7",
+          "label": "7 birds"
+        },
+        {
+          "id": "6",
+          "label": "6 birds"
+        },
+        {
+          "id": "5",
+          "label": "5 birds"
+        }
+      ],
+      "answer": "7"
+    },
+    {
+      "id": "g1-reading-research-grammar-action-word",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reading",
+      "skill": "grammar-basics",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-grammar-action-word",
+      "outcomeCode": "FS.L1.3",
+      "items": [
+        {
+          "id": "run",
+          "label": "Run",
+          "image": "🏃"
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "id": "book",
+          "label": "Book",
+          "image": "📚"
+        },
+        {
+          "id": "tree",
+          "label": "Tree",
+          "image": "🌳"
+        }
+      ],
+      "answer": "run"
+    },
+    {
+      "id": "g1-reading-research-grammar-noun-not-verb",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reading",
+      "skill": "grammar-basics",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-grammar-noun-not-verb",
+      "outcomeCode": "FS.L1.3",
+      "items": [
+        {
+          "id": "jump",
+          "label": "Jump",
+          "image": "🦘"
+        },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "image": "⚽"
+        },
+        {
+          "id": "eat",
+          "label": "Eat",
+          "image": "🍽️"
+        },
+        {
+          "id": "swim",
+          "label": "Swim",
+          "image": "🏊"
+        }
+      ],
+      "answer": "ball"
+    },
+    {
+      "id": "g1-reading-research-synonym-hot-warm",
+      "type": "MATCHING",
+      "subjectId": "reading",
+      "skill": "synonyms",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-synonym-hot-warm",
+      "outcomeCode": "FS.L1.3",
+      "pairs": [
+        {
+          "id": "hot-warm",
+          "left": "Hot",
+          "right": "Warm"
+        }
+      ]
+    },
+    {
+      "id": "g1-reading-research-synonym-big-large",
+      "type": "MATCHING",
+      "subjectId": "reading",
+      "skill": "synonyms",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-synonym-big-large",
+      "outcomeCode": "FS.L1.3",
+      "pairs": [
+        {
+          "id": "big-large",
+          "left": "Big",
+          "right": "Large"
+        }
+      ]
+    },
+    {
+      "id": "g1-reading-research-synonym-happy-glad",
+      "type": "MATCHING",
+      "subjectId": "reading",
+      "skill": "synonyms",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reading-research-synonym-happy-glad",
+      "outcomeCode": "FS.L1.3",
+      "pairs": [
+        {
+          "id": "happy-glad",
+          "left": "Happy",
+          "right": "Glad"
+        }
+      ]
+    },
+    {
+      "id": "g1-reading-depth-inference-umbrella",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-inference",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-depth-inference-umbrella",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "Riya looked at the dark clouds.",
+        "She picked up her umbrella before leaving home.",
+        "Soon it started to rain."
+      ],
+      "options": [
+        {
+          "id": "rain",
+          "label": "Because it might rain"
+        },
+        {
+          "id": "hot",
+          "label": "Because it was hot"
+        },
+        {
+          "id": "party",
+          "label": "Because of a party"
+        }
+      ],
+      "answer": "rain"
+    },
+    {
+      "id": "g1-reading-depth-inference-coat",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-inference",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-depth-inference-coat",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "It was a cold winter morning.",
+        "Dev wore his warm coat and gloves.",
+        "His hands stayed warm on the walk to school."
+      ],
+      "options": [
+        {
+          "id": "cold",
+          "label": "Because it was cold"
+        },
+        {
+          "id": "swim",
+          "label": "Because he went swimming"
+        },
+        {
+          "id": "sleep",
+          "label": "Because he was sleepy"
+        }
+      ],
+      "answer": "cold"
+    },
+    {
+      "id": "g1-reading-depth-inference-water-bottle",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-inference",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-depth-inference-water-bottle",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "After running in the park, Karan was thirsty.",
+        "He drank water from his bottle.",
+        "He felt much better."
+      ],
+      "options": [
+        {
+          "id": "thirsty",
+          "label": "Because he was thirsty"
+        },
+        {
+          "id": "tired",
+          "label": "Because he wanted to sleep"
+        },
+        {
+          "id": "cold",
+          "label": "Because he was cold"
+        }
+      ],
+      "answer": "thirsty"
+    },
+    {
+      "id": "g1-reading-depth-inference-library",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reading",
+      "skill": "reading-inference",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-depth-inference-library",
+      "outcomeCode": "FS.L1.2",
+      "passage": [
+        "The library was very quiet.",
+        "Anya spoke in a soft voice to her friend.",
+        "They did not want to disturb others reading."
+      ],
+      "options": [
+        {
+          "id": "quiet",
+          "label": "Because the library is quiet"
+        },
+        {
+          "id": "play",
+          "label": "Because they wanted to play loudly"
+        },
+        {
+          "id": "eat",
+          "label": "Because they were eating"
+        }
+      ],
+      "answer": "quiet"
+    },
+    {
+      "id": "g1-reading-depth-sentence-bird-nest",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reading",
+      "skill": "sentence-construction",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-depth-sentence-bird-nest",
+      "outcomeCode": "FS.L1.3",
+      "items": [
+        {
+          "id": "the",
+          "label": "The",
+          "image": "📝"
+        },
+        {
+          "id": "bird",
+          "label": "bird",
+          "image": "🐦"
+        },
+        {
+          "id": "sits",
+          "label": "sits",
+          "image": "📝"
+        },
+        {
+          "id": "in",
+          "label": "in",
+          "image": "📝"
+        },
+        {
+          "id": "nest",
+          "label": "the nest",
+          "image": "🪺"
+        }
+      ]
+    },
+    {
+      "id": "g1-reading-depth-sentence-we-read",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reading",
+      "skill": "sentence-construction",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reading-depth-sentence-we-read",
+      "outcomeCode": "FS.L1.3",
+      "items": [
+        {
+          "id": "we",
+          "label": "We",
+          "image": "📝"
+        },
+        {
+          "id": "read",
+          "label": "read",
+          "image": "📖"
+        },
+        {
+          "id": "a",
+          "label": "a",
+          "image": "📝"
+        },
+        {
+          "id": "book",
+          "label": "book",
+          "image": "📚"
+        }
+      ]
+    }
+  ]
+}

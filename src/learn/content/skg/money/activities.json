@@ -1,0 +1,159 @@
+{
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-money-coins-3",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-3",
+      "targetAmount": 3
+    },
+    {
+      "id": "skg-money-coins-4",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-4",
+      "targetAmount": 4
+    },
+    {
+      "id": "skg-money-coins-5",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-5",
+      "targetAmount": 5
+    },
+    {
+      "id": "skg-money-coins-6",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-6",
+      "targetAmount": 6
+    },
+    {
+      "id": "skg-money-coins-7",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-7",
+      "targetAmount": 7
+    },
+    {
+      "id": "skg-money-coins-8",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-8",
+      "targetAmount": 8
+    },
+    {
+      "id": "skg-money-coins-9",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-9",
+      "targetAmount": 9
+    },
+    {
+      "id": "skg-money-coins-10",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-10",
+      "targetAmount": 10
+    },
+    {
+      "id": "skg-money-coins-11",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-11",
+      "targetAmount": 11
+    },
+    {
+      "id": "skg-money-coins-12",
+      "type": "COIN_COUNT",
+      "subjectId": "money",
+      "skill": "coin-count",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-coins-12",
+      "targetAmount": 12
+    },
+    {
+      "id": "skg-money-depth-shop-5",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "money",
+      "skill": "money-shopping",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-depth-shop-5",
+      "options": [
+        {
+          "id": "apple",
+          "label": "Apple ₹3",
+          "image": "🍎"
+        },
+        {
+          "id": "banana",
+          "label": "Banana ₹5",
+          "image": "🍌"
+        },
+        {
+          "id": "balloon",
+          "label": "Balloon ₹8",
+          "image": "🎈"
+        }
+      ],
+      "answer": "apple"
+    },
+    {
+      "id": "skg-money-depth-shop-10",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "money",
+      "skill": "money-shopping",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-money-depth-shop-10",
+      "options": [
+        {
+          "id": "book",
+          "label": "Book ₹7",
+          "image": "📚"
+        },
+        {
+          "id": "pen",
+          "label": "Pen ₹12",
+          "image": "🖊️"
+        },
+        {
+          "id": "eraser",
+          "label": "Eraser ₹4",
+          "image": "🧽"
+        }
+      ],
+      "answer": "book"
+    }
+  ]
+}

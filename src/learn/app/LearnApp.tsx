@@ -13,9 +13,15 @@ import { LearnAudioProvider } from '../context/LearnAudioContext';
 import { LearnI18nProvider } from '../context/LearnI18nContext';
 import { translateSubject, translateUi } from '../i18n/translate';
 import { registerLearnPwa } from '../pwa';
+import { preloadLevelActivities } from '../curriculum/activities';
 import { buildAdaptiveSession, type AdaptiveSessionPlan } from '../curriculum/session';
-import { subjects } from '../curriculum/subjects';
+import { normalizeLevel, type LevelId } from '../curriculum/levels';
+import { getSubjectsForLevel } from '../curriculum/subjects';
 import { estimateLearningMinutes } from '../parent/analytics';
+import {
+  activityCompletion,
+  type ActivityCompletion,
+} from '../progress/activity-completion';
 import { localDateKey } from '../storage/dates';
 import type { Badge } from '../rewards/badges';
 import { POINTS_PER_CORRECT } from '../rewards/constants';
@@ -94,7 +100,13 @@ export default function LearnApp() {
   const [parentHubState, setParentHubState] = useState<ParentHubState | null>(null);
   const [parentReturnScreen, setParentReturnScreen] = useState<LearnScreen>('welcome');
   const [bannerMessage, setBannerMessage] = useState<string | null>(null);
+  const [contentReady, setContentReady] = useState(false);
   const activityStartedAt = useRef(Date.now());
+  const learnerLevel = normalizeLevel(store.profile?.ageGroup);
+  const levelSubjects = useMemo(
+    () => getSubjectsForLevel(learnerLevel),
+    [learnerLevel],
+  );
 
   useEffect(() => {
     registerLearnPwa();
@@ -175,20 +187,50 @@ export default function LearnApp() {
     subjectId,
   ]);
 
-  const language = store.settings.language ?? 'en';
+  const language = 'en';
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
+  const needsLevelContent =
+    screen === 'home' || screen === 'parent' || (screen === 'activity' && session.length === 0);
+
+  useEffect(() => {
+    if (!needsLevelContent) {
+      setContentReady(true);
+      return undefined;
+    }
+
+    let cancelled = false;
+    setContentReady(false);
+    preloadLevelActivities(learnerLevel, language)
+      .then(() => {
+        if (!cancelled) setContentReady(true);
+      })
+      .catch((error) => {
+        console.error('Failed to load learn content', error);
+        if (!cancelled) setContentReady(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [needsLevelContent, learnerLevel, language]);
+
   const subject = useMemo(
-    () => subjects.find((item) => item.id === subjectId) ?? null,
-    [subjectId],
+    () => levelSubjects.find((item) => item.id === subjectId) ?? null,
+    [levelSubjects, subjectId],
   );
 
   const subjectLabel = subject ? translateSubject(language, subject.id) : '';
 
   const activity = session[sessionIndex] ?? null;
+
+  function handleLevelChange(level: LevelId) {
+    const name = store.profile?.name ?? 'Learner';
+    setStore(updateChildProfile(name, level, store.profile?.avatar));
+  }
 
   function handleSettingsChange(settings: Partial<LearnStore['settings']>) {
     if (settings.language && settings.language !== store.settings.language) {
@@ -225,7 +267,7 @@ export default function LearnApp() {
     return estimateLearningMinutes(todaysResults) >= limit;
   }
 
-  function beginSession(nextSubjectId: SubjectId) {
+  async function beginSession(nextSubjectId: SubjectId) {
     const current = readStore();
     if (!isSubjectEnabled(current, nextSubjectId)) {
       setBannerMessage(translateUi(language, 'home.subjectDisabled'));
@@ -233,6 +275,15 @@ export default function LearnApp() {
     }
     if (isDailyLimitReached(current)) {
       setBannerMessage(translateUi(language, 'home.dailyLimit'));
+      return;
+    }
+
+    const level = normalizeLevel(current.profile?.ageGroup);
+    try {
+      await preloadLevelActivities(level, language);
+    } catch (error) {
+      console.error('Failed to load learn content', error);
+      setBannerMessage(translateUi(language, 'home.noActivities'));
       return;
     }
 
@@ -257,7 +308,7 @@ export default function LearnApp() {
     setScreen('activity');
   }
 
-  function completeActivity(correct: boolean) {
+  function advanceSession(completion: ActivityCompletion, resetStreakOnWrong = true) {
     if (!subjectId || !activity) return;
 
     const responseTimeMs = Date.now() - activityStartedAt.current;
@@ -266,35 +317,48 @@ export default function LearnApp() {
         activityId: activity.id,
         subjectId,
         skill: activity.skill,
-        correct,
+        correct: completion.correct,
+        attempts: completion.attempts,
+        firstAttemptCorrect: completion.firstAttemptCorrect,
+        difficulty: activity.difficulty,
+        level: learnerLevel,
         responseTimeMs,
         completedAt: new Date().toISOString(),
       }),
     );
 
-    if (correct) {
+    if (completion.correct) {
       setSessionPoints((points) => points + POINTS_PER_CORRECT);
       setAnswerStreak((streak) => streak + 1);
-    } else {
+    } else if (resetStreakOnWrong) {
       setAnswerStreak(0);
     }
 
-    const nextCorrect = sessionCorrect + (correct ? 1 : 0);
+    const nextCorrect = sessionCorrect + (completion.correct ? 1 : 0);
     const nextIndex = sessionIndex + 1;
     if (nextIndex < session.length) {
       setSessionCorrect(nextCorrect);
       setSessionIndex(nextIndex);
       setActivityKey((key) => key + 1);
+      activityStartedAt.current = Date.now();
       return;
     }
 
     setSessionCorrect(nextCorrect);
-    const completion = recordSubjectSession(subjectId, nextCorrect, session.length);
-    setStore(completion.store);
-    setStarsEarned(completion.starsEarned);
-    setBadgeUnlocked(completion.badgeUnlocked);
+    const sessionCompletion = recordSubjectSession(subjectId, nextCorrect, session.length);
+    setStore(sessionCompletion.store);
+    setStarsEarned(sessionCompletion.starsEarned);
+    setBadgeUnlocked(sessionCompletion.badgeUnlocked);
     clearSessionDraft();
     setScreen('result');
+  }
+
+  function completeActivity(completion: ActivityCompletion) {
+    advanceSession(completion, true);
+  }
+
+  function skipActivity() {
+    advanceSession(activityCompletion(false, 1, false), false);
   }
 
   function goHome() {
@@ -330,6 +394,8 @@ export default function LearnApp() {
           <>
             <WelcomeScreen
               profiles={getProfileSummaries()}
+              learnerLevel={learnerLevel}
+              onLevelChange={handleLevelChange}
               onConfirmProfile={(profileId) => {
                 setStore(switchChildProfile(profileId));
               }}
@@ -357,11 +423,13 @@ export default function LearnApp() {
         return (
           <HomeScreen
             store={store}
-            subjects={subjects}
+            subjects={levelSubjects}
             learnerName={store.profile?.name ?? 'Learner'}
             learnerAvatar={store.profile?.avatar}
+            learnerLevel={learnerLevel}
             lastSubject={store.sessions?.lastSubject}
             onSelectSubject={beginSession}
+            onLevelChange={handleLevelChange}
             onOpenParentHub={() => openParentHub()}
           />
         );
@@ -375,6 +443,7 @@ export default function LearnApp() {
             sessionProgress={{ current: sessionIndex + 1, total: session.length }}
             answerStreak={answerStreak}
             onComplete={completeActivity}
+            onSkip={skipActivity}
             onBack={() => {
               resetSessionState();
               goHome();
@@ -394,6 +463,7 @@ export default function LearnApp() {
             sessionFocus={sessionPlan?.reason}
             badgeUnlocked={badgeUnlocked}
             earnedBadges={store.rewards?.badges ?? []}
+            learnerLevel={store.profile?.ageGroup ?? 'nursery'}
             onPlayAgain={() => beginSession(subject.id)}
             onHome={() => {
               resetSessionState();
@@ -496,7 +566,11 @@ export default function LearnApp() {
               goHome();
             }}
           >
-            {renderScreen()}
+            {needsLevelContent && !contentReady ? (
+              <div className="learn-loading learn-loading-text" aria-busy="true" />
+            ) : (
+              renderScreen()
+            )}
           </LearnErrorBoundary>
         </main>
       </LearnAudioProvider>

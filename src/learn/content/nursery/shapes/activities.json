@@ -50,6 +50,77 @@
       "difficulty": 1,
       "target": "oval",
       "instructionKey": "shapes-find-oval"
+    },
+    {
+      "id": "shapes-depth-match-same",
+      "type": "MATCHING",
+      "subjectId": "shapes",
+      "skill": "shape-matching",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "shapes-depth-match-same",
+      "pairs": [
+        {
+          "id": "circle",
+          "left": "⭕",
+          "right": "⭕"
+        },
+        {
+          "id": "square",
+          "left": "⬜",
+          "right": "⬜"
+        },
+        {
+          "id": "triangle",
+          "left": "🔺",
+          "right": "🔺"
+        }
+      ]
+    },
+    {
+      "id": "shapes-depth-sort-types",
+      "type": "SORT_CATEGORY",
+      "subjectId": "shapes",
+      "skill": "shape-sorting",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "shapes-depth-sort-types",
+      "categories": [
+        {
+          "id": "round",
+          "label": "Round"
+        },
+        {
+          "id": "pointy",
+          "label": "Pointy"
+        }
+      ],
+      "items": [
+        {
+          "id": "circle",
+          "label": "Circle",
+          "image": "⭕",
+          "categoryId": "round"
+        },
+        {
+          "id": "oval",
+          "label": "Oval",
+          "image": "🥚",
+          "categoryId": "round"
+        },
+        {
+          "id": "triangle",
+          "label": "Triangle",
+          "image": "🔺",
+          "categoryId": "pointy"
+        },
+        {
+          "id": "star",
+          "label": "Star",
+          "image": "⭐",
+          "categoryId": "pointy"
+        }
+      ]
     }
   ]
 }
