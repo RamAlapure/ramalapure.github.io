@@ -1,0 +1,23 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+import { WorksheetPrintPage } from '../../../learn/components/WorksheetPrintPage';
+import { getWorksheet, WORKSHEETS } from '../../../learn/worksheets/registry';
+
+export function getStaticPaths() {
+  return WORKSHEETS.map((worksheet) => ({ params: { id: worksheet.id } }));
+}
+
+const worksheet = getWorksheet(Astro.params.id);
+if (!worksheet) return Astro.redirect('/learn/', 302);
+
+const levelLabels = {
+  nursery: 'Nursery',
+  jkg: 'Junior KG',
+  skg: 'Senior KG',
+  grade1: 'Grade 1',
+} as const;
+---
+
+<LearnLayout title={worksheet.printTitle} description="A printable Learn Playground worksheet.">
+  <WorksheetPrintPage client:load worksheetId={worksheet.id} classLabel={levelLabels[worksheet.level]} />
+</LearnLayout>

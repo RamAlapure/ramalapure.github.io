@@ -53,7 +53,7 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/learn/',
         navigateFallbackAllowlist: [/^\/learn(\/|$)/],
-        navigateFallbackDenylist: [/^\/(writing|projects|about|404)/],
+        navigateFallbackDenylist: [/^\/(writing|projects|about|404)/, /^\/learn\/worksheets\//],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,json}'],
         runtimeCaching: [
           {
@@ -75,6 +75,7 @@ export default defineConfig({
         enabled: true,
         navigateFallback: '/learn/',
         navigateFallbackAllowlist: [/^\/learn(\/|$)/],
+        navigateFallbackDenylist: [/^\/learn\/worksheets\//],
       },
       experimental: {
         directoryAndTrailingSlashHandler: true,

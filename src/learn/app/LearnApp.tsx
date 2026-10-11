@@ -9,6 +9,7 @@ import { PwaInstallHint } from '../components/PwaInstallHint';
 import { ResultScreen } from '../components/ResultScreen';
 import { StorageErrorBanner } from '../components/StorageErrorBanner';
 import { WelcomeScreen } from '../components/WelcomeScreen';
+import { WorksheetsScreen } from '../components/WorksheetsScreen';
 import { LearnAudioProvider } from '../context/LearnAudioContext';
 import { LearnI18nProvider } from '../context/LearnI18nContext';
 import { translateSubject, translateUi } from '../i18n/translate';
@@ -61,6 +62,19 @@ type ParentHubState = {
   openAddLearner?: boolean;
 };
 
+type WorksheetReturnScreen = 'home' | 'welcome';
+
+const WORKSHEET_RETURN_KEY = 'learn-worksheet-return';
+
+function readWorksheetReturn(): WorksheetReturnScreen {
+  if (typeof sessionStorage === 'undefined') return 'home';
+  return sessionStorage.getItem(WORKSHEET_RETURN_KEY) === 'welcome' ? 'welcome' : 'home';
+}
+
+function rememberWorksheetReturn(origin: WorksheetReturnScreen) {
+  sessionStorage.setItem(WORKSHEET_RETURN_KEY, origin);
+}
+
 function parseParentDeepLink(): ParentHubState | null {
   const parent = new URLSearchParams(window.location.search).get('parent');
   if (!parent) return null;
@@ -100,6 +114,7 @@ export default function LearnApp() {
   const [parentHubState, setParentHubState] = useState<ParentHubState | null>(null);
   const [parentReturnScreen, setParentReturnScreen] = useState<LearnScreen>('welcome');
   const [bannerMessage, setBannerMessage] = useState<string | null>(null);
+  const [worksheetReturn, setWorksheetReturn] = useState<WorksheetReturnScreen>('home');
   const [contentReady, setContentReady] = useState(false);
   const activityStartedAt = useRef(Date.now());
   const learnerLevel = normalizeLevel(store.profile?.ageGroup);
@@ -112,6 +127,17 @@ export default function LearnApp() {
     registerLearnPwa();
     const loaded = readStore();
     setStore(loaded);
+    const openWorksheets = new URLSearchParams(window.location.search).get('worksheets') === '1';
+    if (openWorksheets) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('worksheets');
+      const nextSearch = url.searchParams.toString();
+      window.history.replaceState({}, '', `${url.pathname}${nextSearch ? `?${nextSearch}` : ''}${url.hash}`);
+      setWorksheetReturn(readWorksheetReturn());
+      setScreen('worksheets');
+      return;
+    }
+
     const deepLink = parseParentDeepLink();
     if (deepLink) {
       setParentHubState(deepLink);
@@ -361,6 +387,17 @@ export default function LearnApp() {
     advanceSession(activityCompletion(false, 1, false), false);
   }
 
+  function openWorksheets() {
+    const origin: WorksheetReturnScreen = screen === 'welcome' ? 'welcome' : 'home';
+    rememberWorksheetReturn(origin);
+    setWorksheetReturn(origin);
+    setScreen('worksheets');
+  }
+
+  function leaveWorksheets() {
+    setScreen(worksheetReturn);
+  }
+
   function goHome() {
     setStore(readStore());
     setScreen('home');
@@ -430,9 +467,23 @@ export default function LearnApp() {
             lastSubject={store.sessions?.lastSubject}
             onSelectSubject={beginSession}
             onLevelChange={handleLevelChange}
+            onOpenWorksheets={openWorksheets}
             onOpenParentHub={() => openParentHub()}
           />
         );
+      case 'worksheets': {
+        const learnerName = store.profile?.name;
+        const namedLearner =
+          learnerName && !profileNeedsName(learnerName) ? learnerName : undefined;
+        return (
+          <WorksheetsScreen
+            level={learnerLevel}
+            learnerName={namedLearner}
+            returnScreen={worksheetReturn}
+            onBack={leaveWorksheets}
+          />
+        );
+      }
       case 'activity':
         if (!activity || !subject) return null;
         return (

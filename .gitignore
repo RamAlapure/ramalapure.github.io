@@ -8,3 +8,5 @@ dev-dist/
 .env.*
 !.env.example
 learn-session-export.json
+/worksheets/
+.idea/

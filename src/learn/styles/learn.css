@@ -185,9 +185,11 @@ html:not([data-theme]) .learn-language-select {
 
 .learn-icon-btn,
 .learn-btn,
+.learn-back-btn,
 .learn-choice,
 .learn-audio-btn,
 .learn-card,
+.learn-worksheets-home,
 .learn-image-choice,
 .learn-shape-choice,
 .learn-match-item,
@@ -199,6 +201,8 @@ html:not([data-theme]) .learn-language-select {
 
 .learn-choice:focus-visible,
 .learn-btn:focus-visible,
+.learn-back-btn:focus-visible,
+.learn-worksheets-home:focus-visible,
 .learn-card:focus-visible,
 .learn-icon-btn:focus-visible,
 .learn-audio-btn:focus-visible,
@@ -2760,6 +2764,532 @@ html:not([data-theme]) .learn-language-select {
 
 .learn-skill-bar-fill.is-high {
   background: var(--learn-success, #217a4c);
+}
+
+.learn-worksheets-home {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--learn-border);
+  border-radius: var(--learn-radius);
+  background: var(--learn-surface);
+  box-shadow: var(--learn-shadow);
+  text-align: left;
+  color: var(--learn-text);
+}
+
+.learn-worksheets-home-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.learn-worksheets-home-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.learn-worksheets-home-copy small {
+  color: var(--learn-muted);
+  font-size: 0.9rem;
+}
+
+.learn-back-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0;
+  color: var(--learn-accent);
+  background: none;
+}
+
+.learn-worksheets-class {
+  margin: 0.75rem 0 1rem;
+  color: var(--learn-muted);
+  font-size: 0.95rem;
+}
+
+.learn-worksheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.learn-worksheet-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.85rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid var(--learn-border);
+  border-radius: var(--learn-radius);
+  background: var(--learn-surface);
+}
+
+.learn-worksheet-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.learn-worksheet-card p {
+  margin: 0;
+  color: var(--learn-muted);
+}
+
+.learn-worksheet-card small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--learn-accent);
+}
+
+.learn-worksheets-empty {
+  margin: 0;
+  color: var(--learn-muted);
+}
+
+.learn-worksheet-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.learn-worksheet-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.learn-worksheet-preview {
+  color: var(--learn-accent);
+  background: var(--learn-accent-soft);
+}
+
+.learn-worksheet-print {
+  color: var(--learn-on-accent);
+  background: var(--learn-accent);
+}
+
+.learn-worksheet-print-frame {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 800px;
+  height: 1100px;
+  border: 0;
+}
+
+.learn-worksheet-action:focus-visible {
+  outline: 3px solid var(--learn-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .learn-worksheet-actions .learn-worksheet-action {
+    flex: 1;
+  }
+
+  .worksheet-choice-row,
+  .worksheet-plant,
+  .worksheet-count-list > div {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .worksheet-choice-row span:not(.worksheet-write-line),
+  .worksheet-sound-row span:not(.worksheet-write-line) {
+    width: auto;
+    max-width: none;
+  }
+}
+
+.worksheet-print-shell {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: #1c1f24;
+  background: #fff;
+}
+
+.worksheet-print-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.worksheet-print-controls a,
+.worksheet-print-controls button {
+  font: inherit;
+  color: var(--learn-accent, #1a6a94);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.worksheet-print-controls a.learn-back-btn {
+  margin-bottom: 0;
+  text-decoration: none;
+}
+
+.worksheet-print-controls a:focus-visible,
+.worksheet-print-controls button:focus-visible {
+  outline: 3px solid var(--learn-accent, #1a6a94);
+  outline-offset: 2px;
+}
+
+.worksheet-document {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 250mm;
+  min-height: 250mm;
+  padding: 1.25rem;
+  border: 2px solid #1c1f24;
+  border-radius: 12px;
+}
+
+.worksheet-document-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.worksheet-kicker {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5c6570;
+}
+
+.worksheet-document-head h1 {
+  margin: 0.15rem 0 0;
+  font-size: 1.6rem;
+}
+
+.worksheet-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.worksheet-instruction {
+  margin: 0 0 1rem;
+}
+
+.worksheet-colour-swatch {
+  width: 3.5rem;
+  height: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #1c1f24;
+  background: #f5e14b;
+}
+
+.worksheet-art-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.worksheet-art-grid figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.worksheet-art-grid svg {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+  fill: none;
+  stroke: #1c1f24;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.worksheet-art-grid figcaption {
+  margin-top: 0.35rem;
+  text-transform: capitalize;
+}
+
+.worksheet-sound-grid,
+.worksheet-trace-list,
+.worksheet-facts,
+.worksheet-count-list,
+.worksheet-choice-list,
+.worksheet-copy-list,
+.worksheet-art-grid,
+.worksheet-plant {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  align-content: start;
+  gap: 0.55rem;
+}
+
+.worksheet-sound-row,
+.worksheet-trace-list > div,
+.worksheet-facts > div {
+  display: grid;
+  gap: 0.75rem;
+  align-items: center;
+  break-inside: avoid;
+}
+
+.worksheet-sound-row {
+  grid-template-columns: minmax(6rem, 1.2fr) 1fr 1fr;
+  justify-content: stretch;
+}
+
+.worksheet-trace-list > div {
+  grid-template-columns: 2rem max-content 1fr;
+}
+
+.worksheet-facts > div {
+  grid-template-columns: 2rem auto 1fr;
+}
+
+.worksheet-write-line,
+.worksheet-facts span {
+  min-height: 2.4rem;
+  border-bottom: 1px solid #1c1f24;
+}
+
+.worksheet-sound-row span:not(.worksheet-write-line) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 8rem;
+  min-height: 3.25rem;
+  border: 2px solid #1c1f24;
+  border-radius: 999px;
+  font-size: 1.35rem;
+}
+
+.worksheet-trace-word {
+  font-family: 'Comic Sans MS', 'Segoe Print', 'Segoe UI', cursive;
+  font-size: 1.8rem;
+  letter-spacing: 0.14em;
+  color: #9aa3ad;
+}
+
+.worksheet-trace-word.is-devanagari,
+.worksheet-copy-list .is-devanagari {
+  font-family: 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.worksheet-art-grid {
+  min-height: 0;
+  align-content: stretch;
+  grid-template-rows: 1fr 1fr;
+}
+
+.worksheet-copy-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.55rem;
+}
+
+.worksheet-count-list > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  align-items: stretch;
+  break-inside: avoid;
+}
+
+.worksheet-copy-list > div {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  gap: 0.35rem;
+  break-inside: avoid;
+}
+
+.worksheet-copy-list .worksheet-write-line {
+  flex: none;
+  min-height: 2.4rem;
+}
+
+.worksheet-sound-row .worksheet-write-line,
+.worksheet-choice-row .worksheet-write-line {
+  grid-column: 1 / -1;
+  min-height: 2.4rem;
+}
+
+.worksheet-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.worksheet-dots i {
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 2px solid #1c1f24;
+  border-radius: 999px;
+}
+
+.worksheet-choice-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1.2fr) 1fr 1fr;
+  gap: 0.85rem;
+  align-items: center;
+  break-inside: avoid;
+}
+
+.worksheet-choice-row span:not(.worksheet-write-line) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.85rem;
+  border: 2px solid #1c1f24;
+  border-radius: 999px;
+  font-size: 1.15rem;
+}
+
+.worksheet-copy-list p {
+  margin: 0;
+}
+
+.worksheet-plant {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 1fr;
+  gap: 2rem;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+
+.worksheet-plant {
+  align-content: stretch;
+}
+
+.worksheet-plant .worksheet-copy-list {
+  justify-content: flex-start;
+}
+
+.worksheet-plant .worksheet-copy-list > div {
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.worksheet-plant .worksheet-copy-list .worksheet-write-line {
+  flex: 1;
+}
+
+.worksheet-plant-art {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.worksheet-plant-art path,
+.worksheet-plant-art circle {
+  fill: none;
+  stroke: #1c1f24;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.worksheet-plant-art text {
+  fill: #1c1f24;
+  stroke: none;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  text-anchor: middle;
+}
+
+.worksheet-footer {
+  margin: 1.25rem 0 0;
+}
+
+@media (max-width: 520px) {
+  .worksheet-choice-row,
+  .worksheet-plant,
+  .worksheet-count-list > div {
+    grid-template-columns: 1fr;
+  }
+
+  .worksheet-choice-row span:not(.worksheet-write-line),
+  .worksheet-sound-row span:not(.worksheet-write-line) {
+    width: auto;
+    max-width: none;
+  }
+
+  .worksheet-plant .worksheet-copy-list > div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  .learn-body,
+  .worksheet-print-shell,
+  .worksheet-document {
+    background: #fff !important;
+    color: #1c1f24 !important;
+  }
+
+  .worksheet-print-controls {
+    display: none;
+  }
+
+  .worksheet-print-shell {
+    max-width: none;
+    padding: 0;
+  }
+
+  .worksheet-document {
+    border: none;
+    padding: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

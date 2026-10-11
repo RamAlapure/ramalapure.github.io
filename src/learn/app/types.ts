@@ -4,7 +4,7 @@ export type { SubjectId } from '../curriculum/subjects';
 export type { Subject } from '../curriculum/subjects';
 export type { TracePatternId };
 
-export type LearnScreen = 'welcome' | 'home' | 'activity' | 'result' | 'parent';
+export type LearnScreen = 'welcome' | 'home' | 'worksheets' | 'activity' | 'result' | 'parent';
 
 export type ActivityType =
   | 'MULTIPLE_CHOICE'
