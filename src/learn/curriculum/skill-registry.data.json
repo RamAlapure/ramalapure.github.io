@@ -200,6 +200,23 @@
     "domain": "Number Sense"
   },
   {
+    "id": "computational-thinking",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning",
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "Computational Thinking"
+  },
+  {
     "id": "count-objects",
     "levels": [
       "nursery"
@@ -238,6 +255,23 @@
     ],
     "strand": "number",
     "domain": "Number Sense"
+  },
+  {
+    "id": "creative-art",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning",
+      "games"
+    ],
+    "strand": "general",
+    "domain": "Creative Arts"
   },
   {
     "id": "cvc-segmentation",
@@ -844,6 +878,40 @@
     "domain": "Money"
   },
   {
+    "id": "movement-coordination",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning",
+      "games"
+    ],
+    "strand": "general",
+    "domain": "Physical Development"
+  },
+  {
+    "id": "music-rhythm",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning",
+      "games"
+    ],
+    "strand": "general",
+    "domain": "Music & Rhythm"
+  },
+  {
     "id": "number-between",
     "levels": [
       "nursery"
@@ -1124,12 +1192,16 @@
   {
     "id": "safety",
     "levels": [
+      "nursery",
+      "jkg",
+      "skg",
       "grade1"
     ],
-    "introducedAt": "grade1",
+    "introducedAt": "nursery",
     "subjectId": "reasoning",
     "allowedSubjectIds": [
-      "reasoning"
+      "reasoning",
+      "games"
     ],
     "strand": "reasoning",
     "domain": "EVS"

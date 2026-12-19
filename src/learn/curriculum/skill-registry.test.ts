@@ -36,6 +36,25 @@ describe('skill registry', () => {
     ]);
   });
 
+  it('registers age-spanning creative, movement, music, and computational skills', () => {
+    const levels = ['nursery', 'jkg', 'skg', 'grade1'];
+    for (const skill of [
+      'creative-art',
+      'music-rhythm',
+      'movement-coordination',
+      'computational-thinking',
+      'safety',
+    ]) {
+      expect(getSkillRegistryEntry(skill)?.levels).toEqual(levels);
+    }
+
+    expect(getSkillRegistryEntry('creative-art')?.domain).toBe('Creative Arts');
+    expect(getSkillRegistryEntry('music-rhythm')?.domain).toBe('Music & Rhythm');
+    expect(getSkillRegistryEntry('movement-coordination')?.domain).toBe('Physical Development');
+    expect(getSkillRegistryEntry('computational-thinking')?.domain).toBe('Computational Thinking');
+    expect(getSkillPrerequisites('nursery', 'safety')).toEqual([]);
+  });
+
   it('uses level-specific prerequisites for clock and money skills', () => {
     expect(getSkillPrerequisites('skg', 'clock-read')).toEqual(['number-sequence-20']);
     expect(getSkillPrerequisites('grade1', 'clock-read')).toEqual(['number-sequence-100']);

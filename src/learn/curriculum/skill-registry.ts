@@ -23,13 +23,20 @@ const entries = registryData as Omit<SkillRegistryEntry, 'prerequisites'>[];
 
 /** Level-specific overrides; otherwise GLOBAL_SKILL_PREREQUISITES applies. */
 const LEVEL_SKILL_PREREQUISITES: Partial<Record<LevelId, Record<string, string[]>>> = {
+  nursery: {
+    safety: [],
+  },
+  jkg: {
+    safety: [],
+  },
+  skg: {
+    safety: [],
+    'clock-read': ['number-sequence-20'],
+    'coin-count': ['addition-within-10'],
+  },
   grade1: {
     'clock-read': ['number-sequence-100'],
     'coin-count': ['addition-within-100'],
-  },
-  skg: {
-    'clock-read': ['number-sequence-20'],
-    'coin-count': ['addition-within-10'],
   },
 };
 

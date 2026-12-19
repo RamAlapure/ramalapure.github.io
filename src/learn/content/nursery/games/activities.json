@@ -1210,6 +1210,306 @@
         }
       ],
       "answer": "heavy"
+    },
+    {
+      "id": "nursery-safety-stay-close",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "safety",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-safety-stay-close",
+      "options": [
+        {
+          "id": "hold-hands",
+          "label": "Stay with my grown-up",
+          "image": "🧒🤝🧑"
+        },
+        {
+          "id": "run-away",
+          "label": "Run far away",
+          "image": "🧒💨"
+        },
+        {
+          "id": "hide",
+          "label": "Hide behind a shelf",
+          "image": "🧒📦"
+        }
+      ],
+      "answer": "hold-hands"
+    },
+    {
+      "id": "nursery-safety-hot-cup",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "games",
+      "skill": "safety",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-safety-hot-cup",
+      "options": [
+        {
+          "id": "tell-grown-up",
+          "label": "Tell my grown-up"
+        },
+        {
+          "id": "touch-cup",
+          "label": "Touch the cup"
+        },
+        {
+          "id": "play-nearby",
+          "label": "Play beside it"
+        }
+      ],
+      "answer": "tell-grown-up"
+    },
+    {
+      "id": "nursery-sel-not-invited",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "sel-social",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-sel-not-invited",
+      "options": [
+        {
+          "id": "invite",
+          "label": "Invite them to play",
+          "image": "🧒🤝🧒"
+        },
+        {
+          "id": "ignore",
+          "label": "Turn away",
+          "image": "🧒↩️🧒"
+        },
+        {
+          "id": "grab",
+          "label": "Grab the toy",
+          "image": "🧸🧒💢"
+        }
+      ],
+      "answer": "invite"
+    },
+    {
+      "id": "nursery-sel-ask-for-turn",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "games",
+      "skill": "sel-social",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-sel-ask-for-turn",
+      "options": [
+        {
+          "id": "ask",
+          "label": "May I have a turn when you are done?"
+        },
+        {
+          "id": "grab",
+          "label": "Give it to me now!"
+        },
+        {
+          "id": "shout",
+          "label": "Shout at my friend"
+        }
+      ],
+      "answer": "ask"
+    },
+    {
+      "id": "nursery-art-color-pattern",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "creative-art",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-art-color-pattern",
+      "options": [
+        {
+          "id": "ab",
+          "label": "Red, blue, red, blue",
+          "image": "🔴🔵🔴🔵"
+        },
+        {
+          "id": "aab",
+          "label": "Red, red, blue, blue",
+          "image": "🔴🔴🔵🔵"
+        },
+        {
+          "id": "aaa",
+          "label": "Red, red, red, blue",
+          "image": "🔴🔴🔴🔵"
+        }
+      ],
+      "answer": "ab"
+    },
+    {
+      "id": "nursery-art-shape-picture",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "creative-art",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-art-shape-picture",
+      "options": [
+        {
+          "id": "house",
+          "label": "A house made from shapes",
+          "image": "🔺🟦"
+        },
+        {
+          "id": "ball",
+          "label": "A ball",
+          "image": "⚽"
+        },
+        {
+          "id": "flower",
+          "label": "A flower",
+          "image": "🌼"
+        }
+      ],
+      "answer": "house"
+    },
+    {
+      "id": "nursery-music-clap-tap",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "games",
+      "skill": "music-rhythm",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-music-clap-tap",
+      "items": [
+        "👏",
+        "🦶",
+        "👏",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "step",
+          "label": "🦶"
+        },
+        {
+          "id": "clap",
+          "label": "👏"
+        },
+        {
+          "id": "wave",
+          "label": "👋"
+        }
+      ],
+      "answer": "step"
+    },
+    {
+      "id": "nursery-music-repeat-beat",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "games",
+      "skill": "music-rhythm",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-music-repeat-beat",
+      "items": [
+        "🥁",
+        "🥁",
+        "👏",
+        "🥁",
+        "🥁",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "clap",
+          "label": "👏"
+        },
+        {
+          "id": "drum",
+          "label": "🥁"
+        },
+        {
+          "id": "bell",
+          "label": "🔔"
+        }
+      ],
+      "answer": "clap"
+    },
+    {
+      "id": "nursery-movement-sequence",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "games",
+      "skill": "movement-coordination",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-movement-sequence",
+      "items": [
+        {
+          "id": "wave",
+          "label": "Wave hello",
+          "image": "👋"
+        },
+        {
+          "id": "clap",
+          "label": "Clap hands",
+          "image": "👏"
+        },
+        {
+          "id": "rest",
+          "label": "Rest your hands",
+          "image": "👐"
+        }
+      ]
+    },
+    {
+      "id": "nursery-thinking-toy-steps",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "games",
+      "skill": "computational-thinking",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-thinking-toy-steps",
+      "items": [
+        {
+          "id": "pick-up",
+          "label": "Pick up the toy",
+          "image": "🧸"
+        },
+        {
+          "id": "walk",
+          "label": "Carry it to the box",
+          "image": "🚶"
+        },
+        {
+          "id": "put-away",
+          "label": "Put it in the box",
+          "image": "📦"
+        }
+      ]
+    },
+    {
+      "id": "nursery-thinking-block-pattern",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "games",
+      "skill": "computational-thinking",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "nursery-thinking-block-pattern",
+      "items": [
+        "🟥",
+        "🟦",
+        "🟥",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "blue",
+          "label": "🟦"
+        },
+        {
+          "id": "red",
+          "label": "🟥"
+        },
+        {
+          "id": "green",
+          "label": "🟩"
+        }
+      ],
+      "answer": "blue"
     }
   ]
 }

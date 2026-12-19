@@ -2785,6 +2785,447 @@ function curriculumDepthGaps() {
   mergePack('grade1', 'money', grade1Money);
 }
 
+// ─── Non-academic foundations: safety, SEL, arts, movement, and thinking ───
+
+function nonAcademicGaps() {
+  const grouped = new Map();
+
+  function add(level, skill, key, type, instruction, content, difficulty = 1) {
+    const subjectId = level === 'nursery' || level === 'jkg' ? 'games' : 'reasoning';
+    const id = `${level}-${key}`;
+    const activity = {
+      id,
+      type,
+      subjectId,
+      skill,
+      ageGroup: level,
+      difficulty,
+      instructionKey: id,
+      ...(level === 'grade1'
+        ? { outcomeCode: skill.startsWith('sel-') ? 'FS.R1.1' : 'FS.R1.2' }
+        : {}),
+      ...content,
+    };
+    const packKey = `${level}:${subjectId}`;
+    const activities = grouped.get(packKey) ?? [];
+    activities.push(activity);
+    grouped.set(packKey, activities);
+    track(id, instruction);
+  }
+
+  const story = (passage, options, answer) => ({ passage, options, answer });
+
+  add('nursery', 'safety', 'safety-stay-close', 'IMAGE_CHOICE',
+    'In a busy place, stay close to your grown-up. Which picture shows a safe choice?',
+    {
+      options: [
+        { id: 'hold-hands', label: 'Stay with my grown-up', image: '🧒🤝🧑' },
+        { id: 'run-away', label: 'Run far away', image: '🧒💨' },
+        { id: 'hide', label: 'Hide behind a shelf', image: '🧒📦' },
+      ],
+      answer: 'hold-hands',
+    });
+  add('nursery', 'safety', 'safety-hot-cup', 'MULTIPLE_CHOICE',
+    'A hot cup is on the table. What should you do?',
+    {
+      options: [
+        { id: 'tell-grown-up', label: 'Tell my grown-up' },
+        { id: 'touch-cup', label: 'Touch the cup' },
+        { id: 'play-nearby', label: 'Play beside it' },
+      ],
+      answer: 'tell-grown-up',
+    });
+  add('jkg', 'safety', 'safety-cross-with-grown-up', 'IMAGE_CHOICE',
+    'Before crossing a road, wait and cross with a trusted grown-up.',
+    {
+      options: [
+        { id: 'wait', label: 'Wait with a grown-up', image: '🚦🧒🧑' },
+        { id: 'run', label: 'Run between cars', image: '🚗🧒🚙' },
+        { id: 'play', label: 'Play by the road', image: '⚽🛣️' },
+      ],
+      answer: 'wait',
+    });
+  add('jkg', 'safety', 'safety-lost', 'READ_COMPREHEND',
+    'Read the story. What should Mira do?',
+    story(
+      ['Mira cannot see her family in the busy shop.', 'She stays near the shop helper and asks for help.'],
+      [
+        { id: 'ask-helper', label: 'Stay in the shop and ask a helper for help' },
+        { id: 'leave', label: 'Walk outside alone' },
+        { id: 'hide', label: 'Hide from everyone' },
+      ],
+      'ask-helper',
+    ), 2);
+  add('skg', 'safety', 'safety-medicine', 'MULTIPLE_CHOICE',
+    'You find medicine on a table. What is the safe choice?',
+    {
+      options: [
+        { id: 'tell-adult', label: 'Do not touch it; tell a grown-up' },
+        { id: 'try-it', label: 'Taste it to find out what it is' },
+        { id: 'share-it', label: 'Give it to a friend' },
+      ],
+      answer: 'tell-adult',
+    });
+  add('skg', 'safety', 'safety-road-crossing', 'SEQUENCE_ORDER',
+    'Put these safe road-crossing steps in order with a grown-up.',
+    {
+      items: [
+        { id: 'stop', label: 'Stop at the crossing', image: '🛑' },
+        { id: 'look', label: 'Look and listen with an adult', image: '👀👂' },
+        { id: 'cross', label: 'Cross together when it is safe', image: '🚶🧑' },
+      ],
+    }, 2);
+  add('grade1', 'safety', 'safety-fire-alarm', 'READ_COMPREHEND',
+    'Read the story. What should the class do?',
+    story(
+      ['The fire alarm rings at school.', 'The teacher asks everyone to walk calmly to the meeting place.'],
+      [
+        { id: 'walk', label: 'Walk with the teacher to the meeting place' },
+        { id: 'hide', label: 'Hide in a cupboard' },
+        { id: 'run-back', label: 'Run back to get a toy' },
+      ],
+      'walk',
+    ), 2);
+  add('grade1', 'safety', 'safety-online-kindness', 'MULTIPLE_CHOICE',
+    'A message online makes you feel worried. What is a safe next step?',
+    {
+      options: [
+        { id: 'tell-adult', label: 'Show a trusted grown-up' },
+        { id: 'reply', label: 'Reply with private details' },
+        { id: 'share', label: 'Send it to everyone' },
+      ],
+      answer: 'tell-adult',
+    }, 2);
+
+  add('nursery', 'sel-social', 'sel-not-invited', 'IMAGE_CHOICE',
+    'A friend is waiting to play. Which picture shows a kind choice?',
+    {
+      options: [
+        { id: 'invite', label: 'Invite them to play', image: '🧒🤝🧒' },
+        { id: 'ignore', label: 'Turn away', image: '🧒↩️🧒' },
+        { id: 'grab', label: 'Grab the toy', image: '🧸🧒💢' },
+      ],
+      answer: 'invite',
+    });
+  add('nursery', 'sel-social', 'sel-ask-for-turn', 'MULTIPLE_CHOICE',
+    'You would like a toy your friend is using. What can you say?',
+    {
+      options: [
+        { id: 'ask', label: 'May I have a turn when you are done?' },
+        { id: 'grab', label: 'Give it to me now!' },
+        { id: 'shout', label: 'Shout at my friend' },
+      ],
+      answer: 'ask',
+    });
+  add('jkg', 'sel-friendship', 'sel-friendship-new-game', 'READ_COMPREHEND',
+    'Read the story. What could Asha do?',
+    story(
+      ['A new child is watching the game.', 'Asha has room for one more player.'],
+      [
+        { id: 'invite', label: 'Invite the new child to join' },
+        { id: 'exclude', label: 'Tell them they cannot play' },
+        { id: 'hide-toy', label: 'Hide the game' },
+      ],
+      'invite',
+    ));
+  add('jkg', 'sel-friendship', 'sel-friendship-disagreement', 'READ_COMPREHEND',
+    'Read the story. What is a helpful next step?',
+    story(
+      ['Ravi and Noor both want to choose the story.', 'They disagree about which one to read.'],
+      [
+        { id: 'take-turns', label: 'Take turns choosing' },
+        { id: 'tear-book', label: 'Tear the book' },
+        { id: 'shout', label: 'Shout until one gives up' },
+      ],
+      'take-turns',
+    ), 2);
+  add('skg', 'sel-patience', 'sel-patience-puzzle', 'READ_COMPREHEND',
+    'Read the story. What can Dev try?',
+    story(
+      ['Dev is working on a puzzle and one piece will not fit.', 'He feels frustrated.'],
+      [
+        { id: 'pause', label: 'Take a breath, pause, and try another piece' },
+        { id: 'throw', label: 'Throw the puzzle' },
+        { id: 'blame', label: 'Blame a friend' },
+      ],
+      'pause',
+    ));
+  add('skg', 'sel-patience', 'sel-patience-wait', 'READ_COMPREHEND',
+    'Read the story. What can Isha do while she waits?',
+    story(
+      ['Isha is waiting for her turn on the swing.', 'Another child is still using it.'],
+      [
+        { id: 'wait', label: 'Wait nearby and choose another game for now' },
+        { id: 'push', label: 'Push in front' },
+        { id: 'leave-angry', label: 'Yell at the other child' },
+      ],
+      'wait',
+    ));
+  add('grade1', 'sel-problem-solving', 'sel-problem-solving-mistake', 'READ_COMPREHEND',
+    'Read the story. What can the friends do next?',
+    story(
+      ['Two friends make a mistake while building a model.', 'They both feel disappointed.'],
+      [
+        { id: 'talk-plan', label: 'Talk kindly and make a new plan together' },
+        { id: 'blame', label: 'Blame each other' },
+        { id: 'quit', label: 'Break the model' },
+      ],
+      'talk-plan',
+    ), 2);
+  add('grade1', 'sel-problem-solving', 'sel-problem-solving-listening', 'READ_COMPREHEND',
+    'Read the story. What is a respectful response?',
+    story(
+      ['Maya shares an idea during group work.', 'Arun has a different idea.'],
+      [
+        { id: 'listen', label: 'Listen, explain his idea calmly, and compare both' },
+        { id: 'interrupt', label: 'Interrupt Maya' },
+        { id: 'mock', label: 'Make fun of the idea' },
+      ],
+      'listen',
+    ), 2);
+
+  add('nursery', 'creative-art', 'art-color-pattern', 'IMAGE_CHOICE',
+    'Which picture repeats red, blue, red, blue?',
+    {
+      options: [
+        { id: 'ab', label: 'Red, blue, red, blue', image: '🔴🔵🔴🔵' },
+        { id: 'aab', label: 'Red, red, blue, blue', image: '🔴🔴🔵🔵' },
+        { id: 'aaa', label: 'Red, red, red, blue', image: '🔴🔴🔴🔵' },
+      ],
+      answer: 'ab',
+    });
+  add('nursery', 'creative-art', 'art-shape-picture', 'IMAGE_CHOICE',
+    'Which picture uses shapes to make a house?',
+    {
+      options: [
+        { id: 'house', label: 'A house made from shapes', image: '🔺🟦' },
+        { id: 'ball', label: 'A ball', image: '⚽' },
+        { id: 'flower', label: 'A flower', image: '🌼' },
+      ],
+      answer: 'house',
+    });
+  add('jkg', 'creative-art', 'art-border-pattern', 'PATTERN_COMPLETE',
+    'Complete the shape border.',
+    {
+      items: ['🔺', '⭕', '🔺', '?'],
+      options: [{ id: 'circle', label: '⭕' }, { id: 'triangle', label: '🔺' }, { id: 'square', label: '🟥' }],
+      answer: 'circle',
+    });
+  add('jkg', 'creative-art', 'art-color-sequence', 'PATTERN_COMPLETE',
+    'Choose the color that completes the design.',
+    {
+      items: ['🟡', '🟢', '🟡', '?'],
+      options: [{ id: 'green', label: '🟢' }, { id: 'yellow', label: '🟡' }, { id: 'red', label: '🔴' }],
+      answer: 'green',
+    });
+  add('skg', 'creative-art', 'art-mosaic-match', 'MATCHING',
+    'Match each simple design to the same design.',
+    {
+      pairs: [
+        { id: 'dots', left: '🔴🔵🔴', right: '🔴🔵🔴' },
+        { id: 'shapes', left: '🔺🟦🔺', right: '🔺🟦🔺' },
+        { id: 'leaves', left: '🍃🌼🍃', right: '🍃🌼🍃' },
+      ],
+    });
+  add('skg', 'creative-art', 'art-repeat-design', 'PATTERN_COMPLETE',
+    'Complete the repeating design.',
+    {
+      items: ['🔵', '🔵', '🟡', '🔵', '🔵', '?'],
+      options: [{ id: 'yellow', label: '🟡' }, { id: 'blue', label: '🔵' }, { id: 'red', label: '🔴' }],
+      answer: 'yellow',
+    }, 2);
+  add('grade1', 'creative-art', 'art-design-sequence', 'PATTERN_COMPLETE',
+    'Complete the repeated shape-and-color design.',
+    {
+      items: ['🔴🔺', '🔵🟦', '🔴🔺', '?'],
+      options: [{ id: 'blue-square', label: '🔵🟦' }, { id: 'red-triangle', label: '🔴🔺' }, { id: 'green-circle', label: '🟢⭕' }],
+      answer: 'blue-square',
+    }, 2);
+  add('grade1', 'creative-art', 'art-picture-match', 'MATCHING',
+    'Match each picture idea to its shapes.',
+    {
+      pairs: [
+        { id: 'house', left: 'House', right: 'Triangle and square' },
+        { id: 'wheel', left: 'Wheel', right: 'Circle' },
+        { id: 'kite', left: 'Kite', right: 'Diamond' },
+      ],
+    }, 2);
+
+  add('nursery', 'music-rhythm', 'music-clap-tap', 'PATTERN_COMPLETE',
+    'Look at the beat pattern. What comes next?',
+    {
+      items: ['👏', '🦶', '👏', '?'],
+      options: [{ id: 'step', label: '🦶' }, { id: 'clap', label: '👏' }, { id: 'wave', label: '👋' }],
+      answer: 'step',
+    });
+  add('nursery', 'music-rhythm', 'music-repeat-beat', 'PATTERN_COMPLETE',
+    'Which beat comes next?',
+    {
+      items: ['🥁', '🥁', '👏', '🥁', '🥁', '?'],
+      options: [{ id: 'clap', label: '👏' }, { id: 'drum', label: '🥁' }, { id: 'bell', label: '🔔' }],
+      answer: 'clap',
+    });
+  add('jkg', 'music-rhythm', 'music-two-beat', 'PATTERN_COMPLETE',
+    'Complete the repeating clap-and-tap rhythm.',
+    {
+      items: ['👏', '🫳', '👏', '?'],
+      options: [{ id: 'tap', label: '🫳' }, { id: 'clap', label: '👏' }, { id: 'bell', label: '🔔' }],
+      answer: 'tap',
+    });
+  add('jkg', 'music-rhythm', 'music-three-beat', 'SEQUENCE_ORDER',
+    'Put the sounds in the same order as the rhythm: clap, bell, drum.',
+    {
+      items: [
+        { id: 'clap', label: 'Clap', image: '👏' },
+        { id: 'bell', label: 'Bell', image: '🔔' },
+        { id: 'drum', label: 'Drum', image: '🥁' },
+      ],
+    }, 2);
+  add('skg', 'music-rhythm', 'music-aab', 'PATTERN_COMPLETE',
+    'Complete the beat pattern: two claps, then a drum.',
+    {
+      items: ['👏', '👏', '🥁', '👏', '👏', '?'],
+      options: [{ id: 'drum', label: '🥁' }, { id: 'clap', label: '👏' }, { id: 'bell', label: '🔔' }],
+      answer: 'drum',
+    }, 2);
+  add('skg', 'music-rhythm', 'music-rhythm-order', 'SEQUENCE_ORDER',
+    'Put these beats in the same order as the pattern: clap, bell, drum.',
+    {
+      items: [
+        { id: 'clap', label: 'First', image: '👏' },
+        { id: 'bell', label: 'Next', image: '🔔' },
+        { id: 'drum', label: 'Last', image: '🥁' },
+      ],
+    }, 2);
+  add('grade1', 'music-rhythm', 'music-abc-pattern', 'PATTERN_COMPLETE',
+    'Complete the repeating clap, tap, bell rhythm.',
+    {
+      items: ['👏', '🫳', '🔔', '👏', '🫳', '?'],
+      options: [{ id: 'bell', label: '🔔' }, { id: 'clap', label: '👏' }, { id: 'tap', label: '🫳' }],
+      answer: 'bell',
+    }, 2);
+  add('grade1', 'music-rhythm', 'music-beat-count', 'MULTIPLE_CHOICE',
+    'A rhythm has two claps and one drum beat. How many beats are there?',
+    {
+      options: [{ id: '2', label: '2 beats' }, { id: '3', label: '3 beats' }, { id: '4', label: '4 beats' }],
+      answer: '3',
+    }, 2);
+
+  add('nursery', 'movement-coordination', 'movement-sequence', 'SEQUENCE_ORDER',
+    'With a grown-up, try these gentle moves in order. You can do them seated.',
+    {
+      items: [
+        { id: 'wave', label: 'Wave hello', image: '👋' },
+        { id: 'clap', label: 'Clap hands', image: '👏' },
+        { id: 'rest', label: 'Rest your hands', image: '👐' },
+      ],
+    });
+  add('jkg', 'movement-coordination', 'movement-space-sequence', 'SEQUENCE_ORDER',
+    'With a grown-up and clear space, try this gentle move order. Seated moves are OK.',
+    {
+      items: [
+        { id: 'reach', label: 'Reach up gently', image: '🙆' },
+        { id: 'clap', label: 'Clap two times', image: '👏' },
+        { id: 'rest', label: 'Stand or sit and rest', image: '🧘' },
+      ],
+    });
+  add('skg', 'movement-coordination', 'movement-side-steps', 'SEQUENCE_ORDER',
+    'With a grown-up and space around you, try these gentle steps. You may do them seated.',
+    {
+      items: [
+        { id: 'step-left', label: 'Step or reach to the left', image: '⬅️' },
+        { id: 'step-right', label: 'Step or reach to the right', image: '➡️' },
+        { id: 'rest', label: 'Pause and rest', image: '🧘' },
+      ],
+    }, 2);
+  add('grade1', 'movement-coordination', 'movement-stretch-break', 'SEQUENCE_ORDER',
+    'With a grown-up, try a gentle stretch break in order. Choose seated moves if you prefer.',
+    {
+      items: [
+        { id: 'shoulders', label: 'Roll shoulders gently', image: '🙆' },
+        { id: 'reach', label: 'Reach up if comfortable', image: '🙌' },
+        { id: 'rest', label: 'Relax and rest', image: '🧘' },
+      ],
+    }, 2);
+
+  add('nursery', 'computational-thinking', 'thinking-toy-steps', 'SEQUENCE_ORDER',
+    'Put the steps for tidying a toy in order.',
+    {
+      items: [
+        { id: 'pick-up', label: 'Pick up the toy', image: '🧸' },
+        { id: 'walk', label: 'Carry it to the box', image: '🚶' },
+        { id: 'put-away', label: 'Put it in the box', image: '📦' },
+      ],
+    });
+  add('nursery', 'computational-thinking', 'thinking-block-pattern', 'PATTERN_COMPLETE',
+    'Find what comes next in the block pattern.',
+    {
+      items: ['🟥', '🟦', '🟥', '?'],
+      options: [{ id: 'blue', label: '🟦' }, { id: 'red', label: '🟥' }, { id: 'green', label: '🟩' }],
+      answer: 'blue',
+    });
+  add('jkg', 'computational-thinking', 'thinking-garden-route', 'SEQUENCE_ORDER',
+    'Put the steps in order to help the bee reach the flower.',
+    {
+      items: [
+        { id: 'start', label: 'Start at the hive', image: '🐝' },
+        { id: 'fly', label: 'Fly along the path', image: '➡️' },
+        { id: 'arrive', label: 'Reach the flower', image: '🌼' },
+      ],
+    });
+  add('jkg', 'computational-thinking', 'thinking-debug-pattern', 'PATTERN_COMPLETE',
+    'A shape pattern repeats circle, square. Fix the missing step.',
+    {
+      items: ['⭕', '🟥', '⭕', '?'],
+      options: [{ id: 'square', label: '🟥' }, { id: 'circle', label: '⭕' }, { id: 'triangle', label: '🔺' }],
+      answer: 'square',
+    }, 2);
+  add('skg', 'computational-thinking', 'thinking-plant-steps', 'SEQUENCE_ORDER',
+    'Put the steps for planting a seed in order.',
+    {
+      items: [
+        { id: 'soil', label: 'Put soil in a pot', image: '🪴' },
+        { id: 'seed', label: 'Place a seed in the soil', image: '🌱' },
+        { id: 'water', label: 'Water it gently', image: '💧' },
+      ],
+    }, 2);
+  add('skg', 'computational-thinking', 'thinking-debug-routine', 'MULTIPLE_CHOICE',
+    'A routine is: put on shoes, tie laces, then put on socks. Which step is out of order?',
+    {
+      options: [
+        { id: 'shoes', label: 'Put on shoes before socks' },
+        { id: 'tie', label: 'Tie laces after putting on shoes' },
+        { id: 'socks-first', label: 'Put on socks before shoes' },
+      ],
+      answer: 'shoes',
+    }, 3);
+  add('grade1', 'computational-thinking', 'thinking-recipe-order', 'SEQUENCE_ORDER',
+    'Put the steps for making a fruit snack in order.',
+    {
+      items: [
+        { id: 'wash', label: 'Wash the fruit', image: '🚿🍎' },
+        { id: 'ask', label: 'Ask a grown-up to cut it safely', image: '🧑🔪🍎' },
+        { id: 'serve', label: 'Put the pieces on a plate', image: '🍽️' },
+      ],
+    }, 2);
+  add('grade1', 'computational-thinking', 'thinking-debug-instructions', 'ODD_ONE_OUT',
+    'Three instructions help water a plant. Which one does not fit?',
+    {
+      items: [
+        { id: 'soil', label: 'Put soil in the pot', image: '🪴' },
+        { id: 'seed', label: 'Place a seed in the soil', image: '🌱' },
+        { id: 'water', label: 'Water the seed gently', image: '💧' },
+        { id: 'freeze', label: 'Put the pot in a freezer', image: '🧊' },
+      ],
+      answer: 'freeze',
+    }, 3);
+
+  for (const [packKey, activities] of grouped) {
+    const [level, subjectId] = packKey.split(':');
+    mergePack(level, subjectId, activities);
+  }
+}
+
 // ─── Run ───
 
 nurseryGaps();
@@ -2794,6 +3235,7 @@ grade1Gaps();
 topicGaps();
 researchReportGaps();
 curriculumDepthGaps();
+nonAcademicGaps();
 
 const enLocale = JSON.parse(readFileSync(enLocalePath, 'utf8'));
 enLocale.activities = { ...enLocale.activities, ...instructions };

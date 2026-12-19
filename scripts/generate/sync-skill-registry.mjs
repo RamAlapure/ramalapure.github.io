@@ -57,6 +57,7 @@ function inferStrand(skill, subjectId) {
     skill.includes('sequence') ||
     skill.includes('odd-one') ||
     skill.includes('reasoning') ||
+    skill.includes('computational') ||
     skill.includes('evs') ||
     skill.includes('safety') ||
     skill.includes('environment') ||
@@ -82,6 +83,10 @@ function inferStrand(skill, subjectId) {
 }
 
 function inferDomain(skill, strand) {
+  if (skill.includes('creative-art')) return 'Creative Arts';
+  if (skill.includes('music-rhythm')) return 'Music & Rhythm';
+  if (skill.includes('movement')) return 'Physical Development';
+  if (skill.includes('computational')) return 'Computational Thinking';
   if (skill.startsWith('hindi-')) return 'Hindi';
   if (skill.startsWith('marathi-')) return 'Marathi';
   if (strand === 'writing') return 'Writing';

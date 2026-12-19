@@ -1741,6 +1741,321 @@
           "image": "🪣"
         }
       ]
+    },
+    {
+      "id": "grade1-safety-fire-alarm",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "safety",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-safety-fire-alarm",
+      "outcomeCode": "FS.R1.2",
+      "passage": [
+        "The fire alarm rings at school.",
+        "The teacher asks everyone to walk calmly to the meeting place."
+      ],
+      "options": [
+        {
+          "id": "walk",
+          "label": "Walk with the teacher to the meeting place"
+        },
+        {
+          "id": "hide",
+          "label": "Hide in a cupboard"
+        },
+        {
+          "id": "run-back",
+          "label": "Run back to get a toy"
+        }
+      ],
+      "answer": "walk"
+    },
+    {
+      "id": "grade1-safety-online-kindness",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "safety",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-safety-online-kindness",
+      "outcomeCode": "FS.R1.2",
+      "options": [
+        {
+          "id": "tell-adult",
+          "label": "Show a trusted grown-up"
+        },
+        {
+          "id": "reply",
+          "label": "Reply with private details"
+        },
+        {
+          "id": "share",
+          "label": "Send it to everyone"
+        }
+      ],
+      "answer": "tell-adult"
+    },
+    {
+      "id": "grade1-sel-problem-solving-mistake",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "sel-problem-solving",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-sel-problem-solving-mistake",
+      "outcomeCode": "FS.R1.1",
+      "passage": [
+        "Two friends make a mistake while building a model.",
+        "They both feel disappointed."
+      ],
+      "options": [
+        {
+          "id": "talk-plan",
+          "label": "Talk kindly and make a new plan together"
+        },
+        {
+          "id": "blame",
+          "label": "Blame each other"
+        },
+        {
+          "id": "quit",
+          "label": "Break the model"
+        }
+      ],
+      "answer": "talk-plan"
+    },
+    {
+      "id": "grade1-sel-problem-solving-listening",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "sel-problem-solving",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-sel-problem-solving-listening",
+      "outcomeCode": "FS.R1.1",
+      "passage": [
+        "Maya shares an idea during group work.",
+        "Arun has a different idea."
+      ],
+      "options": [
+        {
+          "id": "listen",
+          "label": "Listen, explain his idea calmly, and compare both"
+        },
+        {
+          "id": "interrupt",
+          "label": "Interrupt Maya"
+        },
+        {
+          "id": "mock",
+          "label": "Make fun of the idea"
+        }
+      ],
+      "answer": "listen"
+    },
+    {
+      "id": "grade1-art-design-sequence",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "reasoning",
+      "skill": "creative-art",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-art-design-sequence",
+      "outcomeCode": "FS.R1.2",
+      "items": [
+        "🔴🔺",
+        "🔵🟦",
+        "🔴🔺",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "blue-square",
+          "label": "🔵🟦"
+        },
+        {
+          "id": "red-triangle",
+          "label": "🔴🔺"
+        },
+        {
+          "id": "green-circle",
+          "label": "🟢⭕"
+        }
+      ],
+      "answer": "blue-square"
+    },
+    {
+      "id": "grade1-art-picture-match",
+      "type": "MATCHING",
+      "subjectId": "reasoning",
+      "skill": "creative-art",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-art-picture-match",
+      "outcomeCode": "FS.R1.2",
+      "pairs": [
+        {
+          "id": "house",
+          "left": "House",
+          "right": "Triangle and square"
+        },
+        {
+          "id": "wheel",
+          "left": "Wheel",
+          "right": "Circle"
+        },
+        {
+          "id": "kite",
+          "left": "Kite",
+          "right": "Diamond"
+        }
+      ]
+    },
+    {
+      "id": "grade1-music-abc-pattern",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "reasoning",
+      "skill": "music-rhythm",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-music-abc-pattern",
+      "outcomeCode": "FS.R1.2",
+      "items": [
+        "👏",
+        "🫳",
+        "🔔",
+        "👏",
+        "🫳",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "bell",
+          "label": "🔔"
+        },
+        {
+          "id": "clap",
+          "label": "👏"
+        },
+        {
+          "id": "tap",
+          "label": "🫳"
+        }
+      ],
+      "answer": "bell"
+    },
+    {
+      "id": "grade1-music-beat-count",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "music-rhythm",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-music-beat-count",
+      "outcomeCode": "FS.R1.2",
+      "options": [
+        {
+          "id": "2",
+          "label": "2 beats"
+        },
+        {
+          "id": "3",
+          "label": "3 beats"
+        },
+        {
+          "id": "4",
+          "label": "4 beats"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "grade1-movement-stretch-break",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "movement-coordination",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-movement-stretch-break",
+      "outcomeCode": "FS.R1.2",
+      "items": [
+        {
+          "id": "shoulders",
+          "label": "Roll shoulders gently",
+          "image": "🙆"
+        },
+        {
+          "id": "reach",
+          "label": "Reach up if comfortable",
+          "image": "🙌"
+        },
+        {
+          "id": "rest",
+          "label": "Relax and rest",
+          "image": "🧘"
+        }
+      ]
+    },
+    {
+      "id": "grade1-thinking-recipe-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "computational-thinking",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-thinking-recipe-order",
+      "outcomeCode": "FS.R1.2",
+      "items": [
+        {
+          "id": "wash",
+          "label": "Wash the fruit",
+          "image": "🚿🍎"
+        },
+        {
+          "id": "ask",
+          "label": "Ask a grown-up to cut it safely",
+          "image": "🧑🔪🍎"
+        },
+        {
+          "id": "serve",
+          "label": "Put the pieces on a plate",
+          "image": "🍽️"
+        }
+      ]
+    },
+    {
+      "id": "grade1-thinking-debug-instructions",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "computational-thinking",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-thinking-debug-instructions",
+      "outcomeCode": "FS.R1.2",
+      "items": [
+        {
+          "id": "soil",
+          "label": "Put soil in the pot",
+          "image": "🪴"
+        },
+        {
+          "id": "seed",
+          "label": "Place a seed in the soil",
+          "image": "🌱"
+        },
+        {
+          "id": "water",
+          "label": "Water the seed gently",
+          "image": "💧"
+        },
+        {
+          "id": "freeze",
+          "label": "Put the pot in a freezer",
+          "image": "🧊"
+        }
+      ],
+      "answer": "freeze"
     }
   ]
 }

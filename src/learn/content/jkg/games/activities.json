@@ -781,6 +781,315 @@
           "right": "🧒🌳"
         }
       ]
+    },
+    {
+      "id": "jkg-safety-cross-with-grown-up",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "games",
+      "skill": "safety",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-safety-cross-with-grown-up",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Wait with a grown-up",
+          "image": "🚦🧒🧑"
+        },
+        {
+          "id": "run",
+          "label": "Run between cars",
+          "image": "🚗🧒🚙"
+        },
+        {
+          "id": "play",
+          "label": "Play by the road",
+          "image": "⚽🛣️"
+        }
+      ],
+      "answer": "wait"
+    },
+    {
+      "id": "jkg-safety-lost",
+      "type": "READ_COMPREHEND",
+      "subjectId": "games",
+      "skill": "safety",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-safety-lost",
+      "passage": [
+        "Mira cannot see her family in the busy shop.",
+        "She stays near the shop helper and asks for help."
+      ],
+      "options": [
+        {
+          "id": "ask-helper",
+          "label": "Stay in the shop and ask a helper for help"
+        },
+        {
+          "id": "leave",
+          "label": "Walk outside alone"
+        },
+        {
+          "id": "hide",
+          "label": "Hide from everyone"
+        }
+      ],
+      "answer": "ask-helper"
+    },
+    {
+      "id": "jkg-sel-friendship-new-game",
+      "type": "READ_COMPREHEND",
+      "subjectId": "games",
+      "skill": "sel-friendship",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-sel-friendship-new-game",
+      "passage": [
+        "A new child is watching the game.",
+        "Asha has room for one more player."
+      ],
+      "options": [
+        {
+          "id": "invite",
+          "label": "Invite the new child to join"
+        },
+        {
+          "id": "exclude",
+          "label": "Tell them they cannot play"
+        },
+        {
+          "id": "hide-toy",
+          "label": "Hide the game"
+        }
+      ],
+      "answer": "invite"
+    },
+    {
+      "id": "jkg-sel-friendship-disagreement",
+      "type": "READ_COMPREHEND",
+      "subjectId": "games",
+      "skill": "sel-friendship",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-sel-friendship-disagreement",
+      "passage": [
+        "Ravi and Noor both want to choose the story.",
+        "They disagree about which one to read."
+      ],
+      "options": [
+        {
+          "id": "take-turns",
+          "label": "Take turns choosing"
+        },
+        {
+          "id": "tear-book",
+          "label": "Tear the book"
+        },
+        {
+          "id": "shout",
+          "label": "Shout until one gives up"
+        }
+      ],
+      "answer": "take-turns"
+    },
+    {
+      "id": "jkg-art-border-pattern",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "games",
+      "skill": "creative-art",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-art-border-pattern",
+      "items": [
+        "🔺",
+        "⭕",
+        "🔺",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "circle",
+          "label": "⭕"
+        },
+        {
+          "id": "triangle",
+          "label": "🔺"
+        },
+        {
+          "id": "square",
+          "label": "🟥"
+        }
+      ],
+      "answer": "circle"
+    },
+    {
+      "id": "jkg-art-color-sequence",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "games",
+      "skill": "creative-art",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-art-color-sequence",
+      "items": [
+        "🟡",
+        "🟢",
+        "🟡",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "green",
+          "label": "🟢"
+        },
+        {
+          "id": "yellow",
+          "label": "🟡"
+        },
+        {
+          "id": "red",
+          "label": "🔴"
+        }
+      ],
+      "answer": "green"
+    },
+    {
+      "id": "jkg-music-two-beat",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "games",
+      "skill": "music-rhythm",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-music-two-beat",
+      "items": [
+        "👏",
+        "🫳",
+        "👏",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "tap",
+          "label": "🫳"
+        },
+        {
+          "id": "clap",
+          "label": "👏"
+        },
+        {
+          "id": "bell",
+          "label": "🔔"
+        }
+      ],
+      "answer": "tap"
+    },
+    {
+      "id": "jkg-music-three-beat",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "games",
+      "skill": "music-rhythm",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-music-three-beat",
+      "items": [
+        {
+          "id": "clap",
+          "label": "Clap",
+          "image": "👏"
+        },
+        {
+          "id": "bell",
+          "label": "Bell",
+          "image": "🔔"
+        },
+        {
+          "id": "drum",
+          "label": "Drum",
+          "image": "🥁"
+        }
+      ]
+    },
+    {
+      "id": "jkg-movement-space-sequence",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "games",
+      "skill": "movement-coordination",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-movement-space-sequence",
+      "items": [
+        {
+          "id": "reach",
+          "label": "Reach up gently",
+          "image": "🙆"
+        },
+        {
+          "id": "clap",
+          "label": "Clap two times",
+          "image": "👏"
+        },
+        {
+          "id": "rest",
+          "label": "Stand or sit and rest",
+          "image": "🧘"
+        }
+      ]
+    },
+    {
+      "id": "jkg-thinking-garden-route",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "games",
+      "skill": "computational-thinking",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "jkg-thinking-garden-route",
+      "items": [
+        {
+          "id": "start",
+          "label": "Start at the hive",
+          "image": "🐝"
+        },
+        {
+          "id": "fly",
+          "label": "Fly along the path",
+          "image": "➡️"
+        },
+        {
+          "id": "arrive",
+          "label": "Reach the flower",
+          "image": "🌼"
+        }
+      ]
+    },
+    {
+      "id": "jkg-thinking-debug-pattern",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "games",
+      "skill": "computational-thinking",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-thinking-debug-pattern",
+      "items": [
+        "⭕",
+        "🟥",
+        "⭕",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "square",
+          "label": "🟥"
+        },
+        {
+          "id": "circle",
+          "label": "⭕"
+        },
+        {
+          "id": "triangle",
+          "label": "🔺"
+        }
+      ],
+      "answer": "square"
     }
   ]
 }

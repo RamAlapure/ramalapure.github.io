@@ -1348,6 +1348,304 @@
         }
       ],
       "answer": "6"
+    },
+    {
+      "id": "skg-safety-medicine",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "safety",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-safety-medicine",
+      "options": [
+        {
+          "id": "tell-adult",
+          "label": "Do not touch it; tell a grown-up"
+        },
+        {
+          "id": "try-it",
+          "label": "Taste it to find out what it is"
+        },
+        {
+          "id": "share-it",
+          "label": "Give it to a friend"
+        }
+      ],
+      "answer": "tell-adult"
+    },
+    {
+      "id": "skg-safety-road-crossing",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "safety",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-safety-road-crossing",
+      "items": [
+        {
+          "id": "stop",
+          "label": "Stop at the crossing",
+          "image": "🛑"
+        },
+        {
+          "id": "look",
+          "label": "Look and listen with an adult",
+          "image": "👀👂"
+        },
+        {
+          "id": "cross",
+          "label": "Cross together when it is safe",
+          "image": "🚶🧑"
+        }
+      ]
+    },
+    {
+      "id": "skg-sel-patience-puzzle",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "sel-patience",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-sel-patience-puzzle",
+      "passage": [
+        "Dev is working on a puzzle and one piece will not fit.",
+        "He feels frustrated."
+      ],
+      "options": [
+        {
+          "id": "pause",
+          "label": "Take a breath, pause, and try another piece"
+        },
+        {
+          "id": "throw",
+          "label": "Throw the puzzle"
+        },
+        {
+          "id": "blame",
+          "label": "Blame a friend"
+        }
+      ],
+      "answer": "pause"
+    },
+    {
+      "id": "skg-sel-patience-wait",
+      "type": "READ_COMPREHEND",
+      "subjectId": "reasoning",
+      "skill": "sel-patience",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-sel-patience-wait",
+      "passage": [
+        "Isha is waiting for her turn on the swing.",
+        "Another child is still using it."
+      ],
+      "options": [
+        {
+          "id": "wait",
+          "label": "Wait nearby and choose another game for now"
+        },
+        {
+          "id": "push",
+          "label": "Push in front"
+        },
+        {
+          "id": "leave-angry",
+          "label": "Yell at the other child"
+        }
+      ],
+      "answer": "wait"
+    },
+    {
+      "id": "skg-art-mosaic-match",
+      "type": "MATCHING",
+      "subjectId": "reasoning",
+      "skill": "creative-art",
+      "ageGroup": "skg",
+      "difficulty": 1,
+      "instructionKey": "skg-art-mosaic-match",
+      "pairs": [
+        {
+          "id": "dots",
+          "left": "🔴🔵🔴",
+          "right": "🔴🔵🔴"
+        },
+        {
+          "id": "shapes",
+          "left": "🔺🟦🔺",
+          "right": "🔺🟦🔺"
+        },
+        {
+          "id": "leaves",
+          "left": "🍃🌼🍃",
+          "right": "🍃🌼🍃"
+        }
+      ]
+    },
+    {
+      "id": "skg-art-repeat-design",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "reasoning",
+      "skill": "creative-art",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-art-repeat-design",
+      "items": [
+        "🔵",
+        "🔵",
+        "🟡",
+        "🔵",
+        "🔵",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "yellow",
+          "label": "🟡"
+        },
+        {
+          "id": "blue",
+          "label": "🔵"
+        },
+        {
+          "id": "red",
+          "label": "🔴"
+        }
+      ],
+      "answer": "yellow"
+    },
+    {
+      "id": "skg-music-aab",
+      "type": "PATTERN_COMPLETE",
+      "subjectId": "reasoning",
+      "skill": "music-rhythm",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-music-aab",
+      "items": [
+        "👏",
+        "👏",
+        "🥁",
+        "👏",
+        "👏",
+        "?"
+      ],
+      "options": [
+        {
+          "id": "drum",
+          "label": "🥁"
+        },
+        {
+          "id": "clap",
+          "label": "👏"
+        },
+        {
+          "id": "bell",
+          "label": "🔔"
+        }
+      ],
+      "answer": "drum"
+    },
+    {
+      "id": "skg-music-rhythm-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "music-rhythm",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-music-rhythm-order",
+      "items": [
+        {
+          "id": "clap",
+          "label": "First",
+          "image": "👏"
+        },
+        {
+          "id": "bell",
+          "label": "Next",
+          "image": "🔔"
+        },
+        {
+          "id": "drum",
+          "label": "Last",
+          "image": "🥁"
+        }
+      ]
+    },
+    {
+      "id": "skg-movement-side-steps",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "movement-coordination",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-movement-side-steps",
+      "items": [
+        {
+          "id": "step-left",
+          "label": "Step or reach to the left",
+          "image": "⬅️"
+        },
+        {
+          "id": "step-right",
+          "label": "Step or reach to the right",
+          "image": "➡️"
+        },
+        {
+          "id": "rest",
+          "label": "Pause and rest",
+          "image": "🧘"
+        }
+      ]
+    },
+    {
+      "id": "skg-thinking-plant-steps",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "computational-thinking",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-thinking-plant-steps",
+      "items": [
+        {
+          "id": "soil",
+          "label": "Put soil in a pot",
+          "image": "🪴"
+        },
+        {
+          "id": "seed",
+          "label": "Place a seed in the soil",
+          "image": "🌱"
+        },
+        {
+          "id": "water",
+          "label": "Water it gently",
+          "image": "💧"
+        }
+      ]
+    },
+    {
+      "id": "skg-thinking-debug-routine",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "computational-thinking",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-thinking-debug-routine",
+      "options": [
+        {
+          "id": "shoes",
+          "label": "Put on shoes before socks"
+        },
+        {
+          "id": "tie",
+          "label": "Tie laces after putting on shoes"
+        },
+        {
+          "id": "socks-first",
+          "label": "Put on socks before shoes"
+        }
+      ],
+      "answer": "shoes"
     }
   ]
 }
