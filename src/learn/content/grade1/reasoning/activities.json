@@ -1324,6 +1324,423 @@
         }
       ],
       "answer": "try-again"
+    },
+    {
+      "id": "g1-reasoning-shape-properties-triangle-corners",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "shape-properties",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-shape-properties-triangle-corners",
+      "outcomeCode": "FS.R1.1",
+      "options": [
+        {
+          "id": "triangle",
+          "label": "Triangle",
+          "image": "🔺"
+        },
+        {
+          "id": "square",
+          "label": "Square",
+          "image": "🟥"
+        },
+        {
+          "id": "circle",
+          "label": "Circle",
+          "image": "⭕"
+        }
+      ],
+      "answer": "triangle"
+    },
+    {
+      "id": "g1-reasoning-shape-properties-shape-sides",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "shape-properties",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-shape-properties-shape-sides",
+      "outcomeCode": "FS.R1.1",
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        }
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "g1-reasoning-shape-properties-curved-straight",
+      "type": "SORT_CATEGORY",
+      "subjectId": "reasoning",
+      "skill": "shape-properties",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-shape-properties-curved-straight",
+      "outcomeCode": "FS.R1.1",
+      "items": [
+        {
+          "id": "circle",
+          "label": "Circle",
+          "image": "⭕",
+          "categoryId": "curved"
+        },
+        {
+          "id": "oval",
+          "label": "Oval",
+          "image": "🥚",
+          "categoryId": "curved"
+        },
+        {
+          "id": "triangle",
+          "label": "Triangle",
+          "image": "🔺",
+          "categoryId": "straight"
+        },
+        {
+          "id": "square",
+          "label": "Square",
+          "image": "🟥",
+          "categoryId": "straight"
+        }
+      ],
+      "categories": [
+        {
+          "id": "curved",
+          "label": "Curved edge"
+        },
+        {
+          "id": "straight",
+          "label": "Straight sides"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-shape-properties-shape-object-match",
+      "type": "MATCHING",
+      "subjectId": "reasoning",
+      "skill": "shape-properties",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-shape-properties-shape-object-match",
+      "outcomeCode": "FS.R1.1",
+      "pairs": [
+        {
+          "id": "wheel",
+          "left": "Wheel",
+          "right": "Circle"
+        },
+        {
+          "id": "door",
+          "left": "Door",
+          "right": "Rectangle"
+        },
+        {
+          "id": "tile",
+          "left": "Floor tile",
+          "right": "Square"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-shape-properties-quadrilateral",
+      "type": "ODD_ONE_OUT",
+      "subjectId": "reasoning",
+      "skill": "shape-properties",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-shape-properties-quadrilateral",
+      "outcomeCode": "FS.R1.1",
+      "items": [
+        {
+          "id": "square",
+          "label": "Square",
+          "image": "🟥"
+        },
+        {
+          "id": "rectangle",
+          "label": "Rectangle",
+          "image": "🟧"
+        },
+        {
+          "id": "triangle",
+          "label": "Triangle",
+          "image": "🔺"
+        },
+        {
+          "id": "diamond",
+          "label": "Diamond",
+          "image": "🔷"
+        }
+      ],
+      "answer": "triangle"
+    },
+    {
+      "id": "g1-reasoning-shape-properties-shape-sides-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "shape-properties",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-shape-properties-shape-sides-order",
+      "outcomeCode": "FS.R1.1",
+      "items": [
+        {
+          "id": "circle",
+          "label": "No straight sides",
+          "image": "⭕"
+        },
+        {
+          "id": "triangle",
+          "label": "3 straight sides",
+          "image": "🔺"
+        },
+        {
+          "id": "square",
+          "label": "4 straight sides",
+          "image": "🟥"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-measurement-length-compare-centimetres",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-length",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-measurement-length-compare-centimetres",
+      "outcomeCode": "FS.N1.4",
+      "options": [
+        {
+          "id": "ribbon",
+          "label": "Ribbon"
+        },
+        {
+          "id": "string",
+          "label": "String"
+        },
+        {
+          "id": "same",
+          "label": "They are the same length"
+        }
+      ],
+      "answer": "ribbon"
+    },
+    {
+      "id": "g1-reasoning-measurement-length-length-difference",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-length",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-measurement-length-length-difference",
+      "outcomeCode": "FS.N1.4",
+      "options": [
+        {
+          "id": "4",
+          "label": "4 cm"
+        },
+        {
+          "id": "6",
+          "label": "6 cm"
+        },
+        {
+          "id": "14",
+          "label": "14 cm"
+        }
+      ],
+      "answer": "6"
+    },
+    {
+      "id": "g1-reasoning-measurement-length-order-lengths",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "measurement-length",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-measurement-length-order-lengths",
+      "outcomeCode": "FS.N1.4",
+      "items": [
+        {
+          "id": "eraser",
+          "label": "4 cm",
+          "image": "🧽"
+        },
+        {
+          "id": "pencil",
+          "label": "10 cm",
+          "image": "✏️"
+        },
+        {
+          "id": "ribbon",
+          "label": "12 cm",
+          "image": "🎀"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-measurement-weight-compare-cubes",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-weight",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-measurement-weight-compare-cubes",
+      "outcomeCode": "FS.N1.4",
+      "options": [
+        {
+          "id": "lunchbox",
+          "label": "Lunchbox"
+        },
+        {
+          "id": "book",
+          "label": "Book"
+        },
+        {
+          "id": "same",
+          "label": "They weigh the same"
+        }
+      ],
+      "answer": "lunchbox"
+    },
+    {
+      "id": "g1-reasoning-measurement-weight-weight-difference",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-weight",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-measurement-weight-weight-difference",
+      "outcomeCode": "FS.N1.4",
+      "options": [
+        {
+          "id": "3",
+          "label": "3 cubes"
+        },
+        {
+          "id": "6",
+          "label": "6 cubes"
+        },
+        {
+          "id": "12",
+          "label": "12 cubes"
+        }
+      ],
+      "answer": "6"
+    },
+    {
+      "id": "g1-reasoning-measurement-weight-order-weights",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "measurement-weight",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-measurement-weight-order-weights",
+      "outcomeCode": "FS.N1.4",
+      "items": [
+        {
+          "id": "apple",
+          "label": "2 cubes",
+          "image": "🍎"
+        },
+        {
+          "id": "book",
+          "label": "5 cubes",
+          "image": "📚"
+        },
+        {
+          "id": "bag",
+          "label": "8 cubes",
+          "image": "🎒"
+        }
+      ]
+    },
+    {
+      "id": "g1-reasoning-measurement-capacity-compare-cups",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-capacity",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-measurement-capacity-compare-cups",
+      "outcomeCode": "FS.N1.4",
+      "options": [
+        {
+          "id": "jug",
+          "label": "Jug"
+        },
+        {
+          "id": "bottle",
+          "label": "Bottle"
+        },
+        {
+          "id": "same",
+          "label": "They hold the same"
+        }
+      ],
+      "answer": "bottle"
+    },
+    {
+      "id": "g1-reasoning-measurement-capacity-capacity-difference",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-capacity",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "g1-reasoning-measurement-capacity-capacity-difference",
+      "outcomeCode": "FS.N1.4",
+      "options": [
+        {
+          "id": "3",
+          "label": "3 cups"
+        },
+        {
+          "id": "7",
+          "label": "7 cups"
+        },
+        {
+          "id": "17",
+          "label": "17 cups"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "g1-reasoning-measurement-capacity-order-capacities",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "measurement-capacity",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "g1-reasoning-measurement-capacity-order-capacities",
+      "outcomeCode": "FS.N1.4",
+      "items": [
+        {
+          "id": "cup",
+          "label": "3 cups",
+          "image": "🥤"
+        },
+        {
+          "id": "pot",
+          "label": "7 cups",
+          "image": "🍲"
+        },
+        {
+          "id": "bucket",
+          "label": "10 cups",
+          "image": "🪣"
+        }
+      ]
     }
   ]
 }

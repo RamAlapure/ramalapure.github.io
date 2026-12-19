@@ -24,6 +24,18 @@ describe('skill registry', () => {
     expect(getSkillPrerequisites('skg', 'vowel-sounds')).toContain('cvc-segmentation');
   });
 
+  it('extends measurement into Grade 1 and adds shape properties after spatial foundations', () => {
+    for (const skill of ['measurement-length', 'measurement-weight', 'measurement-capacity']) {
+      expect(getSkillRegistryEntry(skill)?.levels).toEqual(expect.arrayContaining(['skg', 'grade1']));
+    }
+
+    expect(getSkillRegistryEntry('shape-properties')?.levels).toEqual(['grade1']);
+    expect(getSkillPrerequisites('grade1', 'shape-properties')).toEqual([
+      'shape-patterns',
+      'spatial-language',
+    ]);
+  });
+
   it('uses level-specific prerequisites for clock and money skills', () => {
     expect(getSkillPrerequisites('skg', 'clock-read')).toEqual(['number-sequence-20']);
     expect(getSkillPrerequisites('grade1', 'clock-read')).toEqual(['number-sequence-100']);

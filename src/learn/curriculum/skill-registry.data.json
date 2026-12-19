@@ -713,7 +713,8 @@
   {
     "id": "measurement-capacity",
     "levels": [
-      "skg"
+      "skg",
+      "grade1"
     ],
     "introducedAt": "skg",
     "subjectId": "reasoning",
@@ -739,7 +740,8 @@
   {
     "id": "measurement-length",
     "levels": [
-      "skg"
+      "skg",
+      "grade1"
     ],
     "introducedAt": "skg",
     "subjectId": "reasoning",
@@ -752,7 +754,8 @@
   {
     "id": "measurement-weight",
     "levels": [
-      "skg"
+      "skg",
+      "grade1"
     ],
     "introducedAt": "skg",
     "subjectId": "reasoning",
@@ -1257,6 +1260,19 @@
     "subjectId": "patterns",
     "allowedSubjectIds": [
       "patterns"
+    ],
+    "strand": "reasoning",
+    "domain": "Shapes & Space"
+  },
+  {
+    "id": "shape-properties",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning"
     ],
     "strand": "reasoning",
     "domain": "Shapes & Space"

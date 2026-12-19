@@ -1045,6 +1045,309 @@
         }
       ],
       "answer": "wait"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-length-longer-pencil",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-length",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-length-longer-pencil",
+      "options": [
+        {
+          "id": "ruler",
+          "label": "Ruler",
+          "image": "📏"
+        },
+        {
+          "id": "crayon",
+          "label": "Crayon",
+          "image": "🖍️"
+        },
+        {
+          "id": "eraser",
+          "label": "Eraser",
+          "image": "🧽"
+        }
+      ],
+      "answer": "ruler"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-length-length-blocks",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-length",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-length-length-blocks",
+      "options": [
+        {
+          "id": "book",
+          "label": "Book"
+        },
+        {
+          "id": "pencil",
+          "label": "Pencil"
+        },
+        {
+          "id": "same",
+          "label": "They are the same"
+        }
+      ],
+      "answer": "book"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-length-length-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "measurement-length",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-depth-measurement-length-length-order",
+      "items": [
+        {
+          "id": "short",
+          "label": "2 blocks long",
+          "image": "🖍️"
+        },
+        {
+          "id": "medium",
+          "label": "4 blocks long",
+          "image": "✏️"
+        },
+        {
+          "id": "long",
+          "label": "6 blocks long",
+          "image": "📏"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-length-measure-book",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-length",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-length-measure-book",
+      "options": [
+        {
+          "id": "4",
+          "label": "4 blocks"
+        },
+        {
+          "id": "5",
+          "label": "5 blocks"
+        },
+        {
+          "id": "6",
+          "label": "6 blocks"
+        }
+      ],
+      "answer": "5"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-weight-heavier-rock",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-weight",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-weight-heavier-rock",
+      "options": [
+        {
+          "id": "rock",
+          "label": "Rock",
+          "image": "🪨"
+        },
+        {
+          "id": "feather",
+          "label": "Feather",
+          "image": "🪶"
+        },
+        {
+          "id": "leaf",
+          "label": "Leaf",
+          "image": "🍃"
+        }
+      ],
+      "answer": "rock"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-weight-weight-cubes",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-weight",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-weight-weight-cubes",
+      "options": [
+        {
+          "id": "toy",
+          "label": "Toy"
+        },
+        {
+          "id": "book",
+          "label": "Book"
+        },
+        {
+          "id": "same",
+          "label": "They weigh the same"
+        }
+      ],
+      "answer": "book"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-weight-weight-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "measurement-weight",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-depth-measurement-weight-weight-order",
+      "items": [
+        {
+          "id": "feather",
+          "label": "1 cube",
+          "image": "🪶"
+        },
+        {
+          "id": "apple",
+          "label": "3 cubes",
+          "image": "🍎"
+        },
+        {
+          "id": "book",
+          "label": "5 cubes",
+          "image": "📚"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-weight-lighter-choice",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-weight",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-weight-lighter-choice",
+      "options": [
+        {
+          "id": "ball",
+          "label": "Ball"
+        },
+        {
+          "id": "bag",
+          "label": "Bag"
+        },
+        {
+          "id": "same",
+          "label": "They weigh the same"
+        }
+      ],
+      "answer": "ball"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-capacity-holds-most",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-capacity",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-capacity-holds-most",
+      "options": [
+        {
+          "id": "bucket",
+          "label": "Bucket",
+          "image": "🪣"
+        },
+        {
+          "id": "cup",
+          "label": "Cup",
+          "image": "🥤"
+        },
+        {
+          "id": "spoon",
+          "label": "Spoon",
+          "image": "🥄"
+        }
+      ],
+      "answer": "bucket"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-capacity-capacity-cups",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-capacity",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-capacity-capacity-cups",
+      "options": [
+        {
+          "id": "jug",
+          "label": "Jug"
+        },
+        {
+          "id": "bottle",
+          "label": "Bottle"
+        },
+        {
+          "id": "same",
+          "label": "They hold the same"
+        }
+      ],
+      "answer": "jug"
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-capacity-capacity-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reasoning",
+      "skill": "measurement-capacity",
+      "ageGroup": "skg",
+      "difficulty": 3,
+      "instructionKey": "skg-reasoning-depth-measurement-capacity-capacity-order",
+      "items": [
+        {
+          "id": "spoon",
+          "label": "1 cup",
+          "image": "🥄"
+        },
+        {
+          "id": "cup",
+          "label": "4 cups",
+          "image": "🥤"
+        },
+        {
+          "id": "jug",
+          "label": "8 cups",
+          "image": "🫖"
+        }
+      ]
+    },
+    {
+      "id": "skg-reasoning-depth-measurement-capacity-fill-container",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reasoning",
+      "skill": "measurement-capacity",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-reasoning-depth-measurement-capacity-fill-container",
+      "options": [
+        {
+          "id": "4",
+          "label": "4 cups"
+        },
+        {
+          "id": "6",
+          "label": "6 cups"
+        },
+        {
+          "id": "8",
+          "label": "8 cups"
+        }
+      ],
+      "answer": "6"
     }
   ]
 }

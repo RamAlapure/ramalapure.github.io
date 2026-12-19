@@ -23,6 +23,10 @@ Push to **`main`** — GitHub Actions builds Astro and publishes to [alapureram.
 
 Repo settings: Pages source = **GitHub Actions** (workflow: `.github/workflows/deploy.yml`).
 
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the system and runtime architecture diagram.
+
 ## Content
 
 - Writing: `src/content/writing/` (generated from `content-source/linkedin-post.md`)

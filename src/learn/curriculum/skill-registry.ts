@@ -1,4 +1,4 @@
-import type { LevelId } from './levels';
+import type {LevelId} from './levels';
 import registryData from './skill-registry.data.json';
 
 export type SkillStrand = 'number' | 'literacy' | 'writing' | 'reasoning' | 'general';
@@ -75,6 +75,7 @@ const GLOBAL_SKILL_PREREQUISITES: Record<string, string[]> = {
   // JKG — patterns & reasoning
   'pattern-complete': ['matching-pairs'],
   'shape-patterns': ['pattern-complete'],
+  'shape-properties': ['shape-patterns', 'spatial-language'],
   'odd-one-out': ['pattern-complete'],
   'sort-category': ['odd-one-out'],
   'opposites': ['matching-pairs'],
@@ -164,13 +165,12 @@ function buildRegistry(): Map<string, SkillRegistryEntry> {
   for (const entry of entries) {
     const levels = entry.levels as LevelId[];
     const introducedAt = entry.introducedAt as LevelId;
-    const primaryLevel = introducedAt;
     registryById.set(entry.id, {
       ...entry,
       levels,
       introducedAt,
       strand: entry.strand as SkillStrand,
-      prerequisites: resolvePrerequisites(primaryLevel, entry.id),
+      prerequisites: resolvePrerequisites(introducedAt, entry.id),
     });
   }
 

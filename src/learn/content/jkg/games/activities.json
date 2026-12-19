@@ -606,6 +606,181 @@
         }
       ],
       "answer": "please"
+    },
+    {
+      "id": "jkg-games-depth-position-inside-box",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-position-inside-box",
+      "options": [
+        {
+          "id": "inside",
+          "label": "inside"
+        },
+        {
+          "id": "wrong-0",
+          "label": "outside"
+        },
+        {
+          "id": "wrong-1",
+          "label": "beside"
+        }
+      ],
+      "answer": "inside"
+    },
+    {
+      "id": "jkg-games-depth-position-outside-box",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-position-outside-box",
+      "options": [
+        {
+          "id": "outside",
+          "label": "outside"
+        },
+        {
+          "id": "wrong-0",
+          "label": "inside"
+        },
+        {
+          "id": "wrong-1",
+          "label": "under"
+        }
+      ],
+      "answer": "outside"
+    },
+    {
+      "id": "jkg-games-depth-position-under-table",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-position-under-table",
+      "options": [
+        {
+          "id": "under",
+          "label": "under"
+        },
+        {
+          "id": "wrong-0",
+          "label": "on"
+        },
+        {
+          "id": "wrong-1",
+          "label": "beside"
+        }
+      ],
+      "answer": "under"
+    },
+    {
+      "id": "jkg-games-depth-position-between-blocks",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-position-between-blocks",
+      "options": [
+        {
+          "id": "between",
+          "label": "between"
+        },
+        {
+          "id": "wrong-0",
+          "label": "beside"
+        },
+        {
+          "id": "wrong-1",
+          "label": "behind"
+        }
+      ],
+      "answer": "between"
+    },
+    {
+      "id": "jkg-games-depth-position-beside-tree",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-position-beside-tree",
+      "options": [
+        {
+          "id": "beside",
+          "label": "beside"
+        },
+        {
+          "id": "wrong-0",
+          "label": "behind"
+        },
+        {
+          "id": "wrong-1",
+          "label": "between"
+        }
+      ],
+      "answer": "beside"
+    },
+    {
+      "id": "jkg-games-depth-position-on-table",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-games-depth-position-on-table",
+      "options": [
+        {
+          "id": "on",
+          "label": "on"
+        },
+        {
+          "id": "wrong-0",
+          "label": "under"
+        },
+        {
+          "id": "wrong-1",
+          "label": "inside"
+        }
+      ],
+      "answer": "on"
+    },
+    {
+      "id": "jkg-games-depth-position-match",
+      "type": "MATCHING",
+      "subjectId": "games",
+      "skill": "spatial-language",
+      "ageGroup": "jkg",
+      "difficulty": 3,
+      "instructionKey": "jkg-games-depth-position-match",
+      "pairs": [
+        {
+          "id": "inside",
+          "left": "Inside",
+          "right": "🐱📦"
+        },
+        {
+          "id": "under",
+          "left": "Under",
+          "right": "📚🪑"
+        },
+        {
+          "id": "between",
+          "left": "Between",
+          "right": "🧱🧸🧱"
+        },
+        {
+          "id": "beside",
+          "left": "Beside",
+          "right": "🧒🌳"
+        }
+      ]
     }
   ]
 }

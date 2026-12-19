@@ -1628,7 +1628,6 @@ function researchReportGaps() {
 
   // Class 1 P0: ten-frame / make-10 puzzles (research report Number Puzzle)
   for (let left = 1; left <= 9; left += 1) {
-    const answer = 10 - left;
     const id = `g1-math-research-ten-frame-${left}`;
     track(id, 'How many more to make 10?');
     grade1Math.push({
@@ -1931,6 +1930,51 @@ function curriculumDepthGaps() {
     });
   }
 
+  const jkgSpatialPositions = [
+    { id: 'inside-box', question: 'Where is the ball?', correct: 'inside', wrong: ['outside', 'beside'], image: '⚽📦' },
+    { id: 'outside-box', question: 'Where is the cat?', correct: 'outside', wrong: ['inside', 'under'], image: '🐱📦' },
+    { id: 'under-table', question: 'Where are the shoes?', correct: 'under', wrong: ['on', 'beside'], image: '👟🪑' },
+    { id: 'between-blocks', question: 'Where is the teddy?', correct: 'between', wrong: ['beside', 'behind'], image: '🧱🧸🧱' },
+    { id: 'beside-tree', question: 'Where is the child?', correct: 'beside', wrong: ['behind', 'between'], image: '🧒🌳' },
+    { id: 'on-table', question: 'Where is the book?', correct: 'on', wrong: ['under', 'inside'], image: '📚🪑' },
+  ];
+  for (const item of jkgSpatialPositions) {
+    const id = `jkg-games-depth-position-${item.id}`;
+    track(id, item.question);
+    jkgGames.push({
+      id,
+      type: 'MULTIPLE_CHOICE',
+      subjectId: 'games',
+      skill: 'spatial-language',
+      ageGroup: 'jkg',
+      difficulty: 2,
+      instructionKey: id,
+      options: [
+        { id: item.correct, label: item.correct },
+        ...item.wrong.map((label, index) => ({ id: `wrong-${index}`, label })),
+      ],
+      answer: item.correct,
+    });
+  }
+
+  const jkgSpatialMatchId = 'jkg-games-depth-position-match';
+  track(jkgSpatialMatchId, 'Match each position word to the picture.');
+  jkgGames.push({
+    id: jkgSpatialMatchId,
+    type: 'MATCHING',
+    subjectId: 'games',
+    skill: 'spatial-language',
+    ageGroup: 'jkg',
+    difficulty: 3,
+    instructionKey: jkgSpatialMatchId,
+    pairs: [
+      { id: 'inside', left: 'Inside', right: '🐱📦' },
+      { id: 'under', left: 'Under', right: '📚🪑' },
+      { id: 'between', left: 'Between', right: '🧱🧸🧱' },
+      { id: 'beside', left: 'Beside', right: '🧒🌳' },
+    ],
+  });
+
   const cvcGaps = [
     { word: 'CAT', missing: 'A', tiles: ['C', 'A', 'T', 'B', 'R'] },
     { word: 'DOG', missing: 'O', tiles: ['D', 'O', 'G', 'P', 'L'] },
@@ -2098,6 +2142,140 @@ function curriculumDepthGaps() {
     ],
   });
 
+  const skgMeasurementActivities = [
+    {
+      skill: 'measurement-length',
+      id: 'longer-pencil',
+      type: 'IMAGE_CHOICE',
+      instruction: 'Which object is longer?',
+      answer: 'ruler',
+      options: [
+        { id: 'ruler', label: 'Ruler', image: '📏' },
+        { id: 'crayon', label: 'Crayon', image: '🖍️' },
+        { id: 'eraser', label: 'Eraser', image: '🧽' },
+      ],
+    },
+    {
+      skill: 'measurement-length',
+      id: 'length-blocks',
+      type: 'MULTIPLE_CHOICE',
+      instruction: 'A book is 6 blocks long. A pencil is 4 blocks long. Which is longer?',
+      answer: 'book',
+      options: [{ id: 'book', label: 'Book' }, { id: 'pencil', label: 'Pencil' }, { id: 'same', label: 'They are the same' }],
+    },
+    {
+      skill: 'measurement-length',
+      id: 'length-order',
+      type: 'SEQUENCE_ORDER',
+      instruction: 'Put the objects in order from shortest to longest.',
+      items: [
+        { id: 'short', label: '2 blocks long', image: '🖍️' },
+        { id: 'medium', label: '4 blocks long', image: '✏️' },
+        { id: 'long', label: '6 blocks long', image: '📏' },
+      ],
+    },
+    {
+      skill: 'measurement-length',
+      id: 'measure-book',
+      type: 'MULTIPLE_CHOICE',
+      instruction: 'A book is as long as 5 same-size blocks. How long is the book?',
+      answer: '5',
+      options: [{ id: '4', label: '4 blocks' }, { id: '5', label: '5 blocks' }, { id: '6', label: '6 blocks' }],
+    },
+    {
+      skill: 'measurement-weight',
+      id: 'heavier-rock',
+      type: 'IMAGE_CHOICE',
+      instruction: 'Which object is heavier?',
+      answer: 'rock',
+      options: [
+        { id: 'rock', label: 'Rock', image: '🪨' },
+        { id: 'feather', label: 'Feather', image: '🪶' },
+        { id: 'leaf', label: 'Leaf', image: '🍃' },
+      ],
+    },
+    {
+      skill: 'measurement-weight',
+      id: 'weight-cubes',
+      type: 'MULTIPLE_CHOICE',
+      instruction: 'A toy weighs 3 cubes. A book weighs 5 cubes. Which is heavier?',
+      answer: 'book',
+      options: [{ id: 'toy', label: 'Toy' }, { id: 'book', label: 'Book' }, { id: 'same', label: 'They weigh the same' }],
+    },
+    {
+      skill: 'measurement-weight',
+      id: 'weight-order',
+      type: 'SEQUENCE_ORDER',
+      instruction: 'Put the objects in order from lightest to heaviest.',
+      items: [
+        { id: 'feather', label: '1 cube', image: '🪶' },
+        { id: 'apple', label: '3 cubes', image: '🍎' },
+        { id: 'book', label: '5 cubes', image: '📚' },
+      ],
+    },
+    {
+      skill: 'measurement-weight',
+      id: 'lighter-choice',
+      type: 'MULTIPLE_CHOICE',
+      instruction: 'A ball weighs 2 cubes. A bag weighs 6 cubes. Which is lighter?',
+      answer: 'ball',
+      options: [{ id: 'ball', label: 'Ball' }, { id: 'bag', label: 'Bag' }, { id: 'same', label: 'They weigh the same' }],
+    },
+    {
+      skill: 'measurement-capacity',
+      id: 'holds-most',
+      type: 'IMAGE_CHOICE',
+      instruction: 'Which container holds the most?',
+      answer: 'bucket',
+      options: [
+        { id: 'bucket', label: 'Bucket', image: '🪣' },
+        { id: 'cup', label: 'Cup', image: '🥤' },
+        { id: 'spoon', label: 'Spoon', image: '🥄' },
+      ],
+    },
+    {
+      skill: 'measurement-capacity',
+      id: 'capacity-cups',
+      type: 'MULTIPLE_CHOICE',
+      instruction: 'A jug holds 8 cups. A bottle holds 5 cups. Which holds more?',
+      answer: 'jug',
+      options: [{ id: 'jug', label: 'Jug' }, { id: 'bottle', label: 'Bottle' }, { id: 'same', label: 'They hold the same' }],
+    },
+    {
+      skill: 'measurement-capacity',
+      id: 'capacity-order',
+      type: 'SEQUENCE_ORDER',
+      instruction: 'Put the containers in order from holding the least to holding the most.',
+      items: [
+        { id: 'spoon', label: '1 cup', image: '🥄' },
+        { id: 'cup', label: '4 cups', image: '🥤' },
+        { id: 'jug', label: '8 cups', image: '🫖' },
+      ],
+    },
+    {
+      skill: 'measurement-capacity',
+      id: 'fill-container',
+      type: 'MULTIPLE_CHOICE',
+      instruction: 'A jar holds 6 cups of water. How many cups fill the jar?',
+      answer: '6',
+      options: [{ id: '4', label: '4 cups' }, { id: '6', label: '6 cups' }, { id: '8', label: '8 cups' }],
+    },
+  ];
+  for (const item of skgMeasurementActivities) {
+    const id = `skg-reasoning-depth-${item.skill}-${item.id}`;
+    track(id, item.instruction);
+    skgReasoning.push({
+      id,
+      type: item.type,
+      subjectId: 'reasoning',
+      skill: item.skill,
+      ageGroup: 'skg',
+      difficulty: item.type === 'SEQUENCE_ORDER' ? 3 : 2,
+      instructionKey: id,
+      ...(item.options ? { options: item.options, answer: item.answer } : { items: item.items }),
+    });
+  }
+
   const shopItems = [
     { budget: 5, items: [{ id: 'apple', label: 'Apple ₹3', price: 3, image: '🍎' }, { id: 'banana', label: 'Banana ₹5', price: 5, image: '🍌' }, { id: 'balloon', label: 'Balloon ₹8', price: 8, image: '🎈' }], answer: 'apple' },
     { budget: 5, items: [{ id: 'banana', label: 'Banana ₹5', price: 5, image: '🍌' }, { id: 'toy', label: 'Toy ₹10', price: 10, image: '🧸' }, { id: 'candy', label: 'Candy ₹2', price: 2, image: '🍬' }], answer: 'banana' },
@@ -2164,6 +2342,182 @@ function curriculumDepthGaps() {
   });
 
   // ── Grade 1: inference, safety, environment, compare, money change ──
+  const grade1ShapeActivities = [
+    {
+      id: 'triangle-corners',
+      type: 'IMAGE_CHOICE',
+      instruction: 'Which shape has 3 corners?',
+      answer: 'triangle',
+      options: [
+        { id: 'triangle', label: 'Triangle', image: '🔺' },
+        { id: 'square', label: 'Square', image: '🟥' },
+        { id: 'circle', label: 'Circle', image: '⭕' },
+      ],
+    },
+    {
+      id: 'shape-sides',
+      type: 'MULTIPLE_CHOICE',
+      instruction: 'How many straight sides does a rectangle have?',
+      answer: '4',
+      options: [{ id: '3', label: '3' }, { id: '4', label: '4' }, { id: '5', label: '5' }],
+    },
+    {
+      id: 'curved-straight',
+      type: 'SORT_CATEGORY',
+      instruction: 'Sort the shapes by their edges.',
+      categories: [{ id: 'curved', label: 'Curved edge' }, { id: 'straight', label: 'Straight sides' }],
+      items: [
+        { id: 'circle', label: 'Circle', image: '⭕', categoryId: 'curved' },
+        { id: 'oval', label: 'Oval', image: '🥚', categoryId: 'curved' },
+        { id: 'triangle', label: 'Triangle', image: '🔺', categoryId: 'straight' },
+        { id: 'square', label: 'Square', image: '🟥', categoryId: 'straight' },
+      ],
+    },
+    {
+      id: 'shape-object-match',
+      type: 'MATCHING',
+      instruction: 'Match each object to the shape it looks like.',
+      pairs: [
+        { id: 'wheel', left: 'Wheel', right: 'Circle' },
+        { id: 'door', left: 'Door', right: 'Rectangle' },
+        { id: 'tile', left: 'Floor tile', right: 'Square' },
+      ],
+    },
+    {
+      id: 'quadrilateral',
+      type: 'ODD_ONE_OUT',
+      instruction: 'Which shape does not have 4 sides?',
+      answer: 'triangle',
+      items: [
+        { id: 'square', label: 'Square', image: '🟥' },
+        { id: 'rectangle', label: 'Rectangle', image: '🟧' },
+        { id: 'triangle', label: 'Triangle', image: '🔺' },
+        { id: 'diamond', label: 'Diamond', image: '🔷' },
+      ],
+    },
+    {
+      id: 'shape-sides-order',
+      type: 'SEQUENCE_ORDER',
+      instruction: 'Put the shapes in order from fewest straight sides to most.',
+      items: [
+        { id: 'circle', label: 'No straight sides', image: '⭕' },
+        { id: 'triangle', label: '3 straight sides', image: '🔺' },
+        { id: 'square', label: '4 straight sides', image: '🟥' },
+      ],
+    },
+  ];
+  for (const item of grade1ShapeActivities) {
+    const id = `g1-reasoning-shape-properties-${item.id}`;
+    track(id, item.instruction);
+    grade1Reasoning.push({
+      id,
+      type: item.type,
+      subjectId: 'reasoning',
+      skill: 'shape-properties',
+      ageGroup: 'grade1',
+      difficulty: item.type === 'SEQUENCE_ORDER' || item.type === 'SORT_CATEGORY' ? 3 : 2,
+      instructionKey: id,
+      outcomeCode: 'FS.R1.1',
+      ...(item.options ? { options: item.options, answer: item.answer } : {}),
+      ...(item.items ? { items: item.items, ...(item.answer ? { answer: item.answer } : {}) } : {}),
+      ...(item.categories ? { categories: item.categories } : {}),
+      ...(item.pairs ? { pairs: item.pairs } : {}),
+    });
+  }
+
+  const grade1MeasurementActivities = [
+    {
+      skill: 'measurement-length',
+      id: 'compare-centimetres',
+      instruction: 'A ribbon is 12 cm long. A string is 9 cm long. Which is longer?',
+      answer: 'ribbon',
+      options: [{ id: 'ribbon', label: 'Ribbon' }, { id: 'string', label: 'String' }, { id: 'same', label: 'They are the same length' }],
+    },
+    {
+      skill: 'measurement-length',
+      id: 'length-difference',
+      instruction: 'A pencil is 10 cm long. An eraser is 4 cm long. How much longer is the pencil?',
+      answer: '6',
+      options: [{ id: '4', label: '4 cm' }, { id: '6', label: '6 cm' }, { id: '14', label: '14 cm' }],
+    },
+    {
+      skill: 'measurement-length',
+      id: 'order-lengths',
+      type: 'SEQUENCE_ORDER',
+      instruction: 'Put the objects in order from shortest to longest.',
+      items: [
+        { id: 'eraser', label: '4 cm', image: '🧽' },
+        { id: 'pencil', label: '10 cm', image: '✏️' },
+        { id: 'ribbon', label: '12 cm', image: '🎀' },
+      ],
+    },
+    {
+      skill: 'measurement-weight',
+      id: 'compare-cubes',
+      instruction: 'A lunchbox weighs 7 cubes. A book weighs 5 cubes. Which is heavier?',
+      answer: 'lunchbox',
+      options: [{ id: 'lunchbox', label: 'Lunchbox' }, { id: 'book', label: 'Book' }, { id: 'same', label: 'They weigh the same' }],
+    },
+    {
+      skill: 'measurement-weight',
+      id: 'weight-difference',
+      instruction: 'A bag weighs 9 cubes. A ball weighs 3 cubes. How many cubes heavier is the bag?',
+      answer: '6',
+      options: [{ id: '3', label: '3 cubes' }, { id: '6', label: '6 cubes' }, { id: '12', label: '12 cubes' }],
+    },
+    {
+      skill: 'measurement-weight',
+      id: 'order-weights',
+      type: 'SEQUENCE_ORDER',
+      instruction: 'Put the objects in order from lightest to heaviest.',
+      items: [
+        { id: 'apple', label: '2 cubes', image: '🍎' },
+        { id: 'book', label: '5 cubes', image: '📚' },
+        { id: 'bag', label: '8 cubes', image: '🎒' },
+      ],
+    },
+    {
+      skill: 'measurement-capacity',
+      id: 'compare-cups',
+      instruction: 'A jug holds 9 cups. A bottle holds 6 cups. Which holds less?',
+      answer: 'bottle',
+      options: [{ id: 'jug', label: 'Jug' }, { id: 'bottle', label: 'Bottle' }, { id: 'same', label: 'They hold the same' }],
+    },
+    {
+      skill: 'measurement-capacity',
+      id: 'capacity-difference',
+      instruction: 'A bucket holds 10 cups. A pot holds 7 cups. How many more cups does the bucket hold?',
+      answer: '3',
+      options: [{ id: '3', label: '3 cups' }, { id: '7', label: '7 cups' }, { id: '17', label: '17 cups' }],
+    },
+    {
+      skill: 'measurement-capacity',
+      id: 'order-capacities',
+      type: 'SEQUENCE_ORDER',
+      instruction: 'Put the containers in order from holding the least to holding the most.',
+      items: [
+        { id: 'cup', label: '3 cups', image: '🥤' },
+        { id: 'pot', label: '7 cups', image: '🍲' },
+        { id: 'bucket', label: '10 cups', image: '🪣' },
+      ],
+    },
+  ];
+  for (const item of grade1MeasurementActivities) {
+    const id = `g1-reasoning-${item.skill}-${item.id}`;
+    track(id, item.instruction);
+    grade1Reasoning.push({
+      id,
+      type: item.type ?? 'MULTIPLE_CHOICE',
+      subjectId: 'reasoning',
+      skill: item.skill,
+      ageGroup: 'grade1',
+      difficulty: item.type === 'SEQUENCE_ORDER' ? 3 : 2,
+      instructionKey: id,
+      outcomeCode: 'FS.N1.4',
+      ...(item.options ? { options: item.options, answer: item.answer } : { items: item.items }),
+    });
+  }
+
   const inferenceStories = [
     {
       id: 'umbrella',
