@@ -3226,6 +3226,175 @@ function nonAcademicGaps() {
   }
 }
 
+// ─── Interaction variety: ten-frames, memory, spatial puzzles, and drawing ───
+
+function interactionVarietyGaps() {
+  const grouped = new Map();
+
+  function add(level, subjectId, skill, idSuffix, type, instruction, content, outcomeCode) {
+    const id = `${level}-${idSuffix}`;
+    const activity = {
+      id,
+      type,
+      subjectId,
+      skill,
+      ageGroup: level,
+      difficulty: 2,
+      instructionKey: id,
+      ...(level === 'grade1' ? { outcomeCode } : {}),
+      ...content,
+    };
+    const key = `${level}:${subjectId}`;
+    const activities = grouped.get(key) ?? [];
+    activities.push(activity);
+    grouped.set(key, activities);
+    track(id, instruction);
+  }
+
+  const activitySubject = (level) => level === 'nursery' || level === 'jkg' ? 'games' : 'reasoning';
+  const memoryPairs = {
+    nursery: [
+      { id: 'circle', left: '⭕', right: 'Circle' },
+      { id: 'triangle', left: '🔺', right: 'Triangle' },
+      { id: 'square', left: '🟥', right: 'Square' },
+    ],
+    jkg: [
+      { id: 'one', left: '1', right: '⚫' },
+      { id: 'two', left: '2', right: '⚫⚫' },
+      { id: 'three', left: '3', right: '⚫⚫⚫' },
+      { id: 'four', left: '4', right: '⚫⚫⚫⚫' },
+    ],
+    skg: [
+      { id: 'five', left: '5', right: '⚫⚫⚫⚫⚫' },
+      { id: 'six', left: '6', right: '⚫⚫⚫⚫⚫⚫' },
+      { id: 'seven', left: '7', right: '⚫⚫⚫⚫⚫⚫⚫' },
+      { id: 'eight', left: '8', right: '⚫⚫⚫⚫⚫⚫⚫⚫' },
+    ],
+    grade1: [
+      { id: 'ten', left: '10', right: '1 ten' },
+      { id: 'twelve', left: '12', right: '10 + 2' },
+      { id: 'fifteen', left: '15', right: '10 + 5' },
+      { id: 'twenty', left: '20', right: '2 tens' },
+    ],
+  };
+  const puzzleData = {
+    nursery: {
+      tiles: ['🔴', '🔵', '🔵', '?'],
+      columns: 2,
+      missingIndex: 3,
+      options: [
+        { id: 'red', label: 'Red circle', image: '🔴' },
+        { id: 'blue', label: 'Blue circle', image: '🔵' },
+        { id: 'yellow', label: 'Yellow circle', image: '🟡' },
+      ],
+      answer: 'red',
+    },
+    jkg: {
+      tiles: ['⭕', '🟥', '🔺', '🟥', '?', '🟥'],
+      columns: 3,
+      missingIndex: 4,
+      options: [
+        { id: 'circle', label: 'Circle', image: '⭕' },
+        { id: 'square', label: 'Square', image: '🟥' },
+        { id: 'triangle', label: 'Triangle', image: '🔺' },
+      ],
+      answer: 'circle',
+    },
+    skg: {
+      tiles: ['🔴', '🔵', '🔴', '🔵', '🔴', '🔵', '🔴', '?', '🔴'],
+      columns: 3,
+      missingIndex: 7,
+      options: [
+        { id: 'blue', label: 'Blue circle', image: '🔵' },
+        { id: 'red', label: 'Red circle', image: '🔴' },
+        { id: 'yellow', label: 'Yellow circle', image: '🟡' },
+      ],
+      answer: 'blue',
+    },
+    grade1: {
+      tiles: ['🔺', '🟦', '⭕', '🟦', '?', '🟦', '⭕', '🟦', '🔺'],
+      columns: 3,
+      missingIndex: 4,
+      options: [
+        { id: 'square', label: 'Square', image: '🟥' },
+        { id: 'circle', label: 'Circle', image: '⭕' },
+        { id: 'triangle', label: 'Triangle', image: '🔺' },
+      ],
+      answer: 'square',
+    },
+  };
+
+  for (const level of ['nursery', 'jkg', 'skg', 'grade1']) {
+    const gradeOutcome = level === 'grade1' ? 'FS.R1.1' : undefined;
+    const outcome = level === 'grade1' ? 'FS.N1.1' : undefined;
+    add(
+      level,
+      'numbers',
+      'ten-frame',
+      'interaction-ten-frame',
+      'TEN_FRAME',
+      'How many counters are in the ten-frame?',
+      {
+        count: level === 'nursery' ? 4 : level === 'jkg' ? 6 : level === 'skg' ? 8 : 10,
+        itemEmoji: '🔵',
+        choices: level === 'nursery' ? [3, 4, 5] : level === 'jkg' ? [5, 6, 7] : level === 'skg' ? [7, 8, 9] : [8, 9, 10],
+      },
+      outcome,
+    );
+
+    add(
+      level,
+      activitySubject(level),
+      'memory-pairs',
+      'interaction-memory-match',
+      'MEMORY_MATCH',
+      'Turn over two cards at a time and find all the matching pairs.',
+      { pairs: memoryPairs[level] },
+      gradeOutcome,
+    );
+
+    const puzzle = puzzleData[level];
+    add(
+      level,
+      activitySubject(level),
+      'spatial-puzzles',
+      'interaction-spatial-puzzle',
+      'SPATIAL_PUZZLE',
+      'Look at the grid. Which piece belongs in the empty space?',
+      {
+        tiles: puzzle.tiles,
+        columns: puzzle.columns,
+        missingIndex: puzzle.missingIndex,
+        options: puzzle.options,
+        answer: puzzle.answer,
+      },
+      gradeOutcome,
+    );
+
+    add(
+      level,
+      activitySubject(level),
+      'creative-art',
+      'interaction-open-drawing',
+      'DRAWING',
+      level === 'nursery'
+        ? 'Draw anything you like using these colors.'
+        : level === 'jkg'
+          ? 'Draw a picture using at least two shapes.'
+          : level === 'skg'
+            ? 'Draw a picture with a repeating pattern.'
+            : 'Create a picture using shapes, colors, and your own ideas.',
+      { palette: ['#e63946', '#457b9d', '#2a9d8f', '#f4a261', '#7b2cbf', '#222222'] },
+      gradeOutcome,
+    );
+  }
+
+  for (const [key, activities] of grouped) {
+    const [level, subjectId] = key.split(':');
+    mergePack(level, subjectId, activities);
+  }
+}
+
 // ─── Run ───
 
 nurseryGaps();
@@ -3236,6 +3405,7 @@ topicGaps();
 researchReportGaps();
 curriculumDepthGaps();
 nonAcademicGaps();
+interactionVarietyGaps();
 
 const enLocale = JSON.parse(readFileSync(enLocalePath, 'utf8'));
 enLocale.activities = { ...enLocale.activities, ...instructions };

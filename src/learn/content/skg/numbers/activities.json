@@ -916,6 +916,22 @@
         }
       ],
       "answer": "83"
+    },
+    {
+      "id": "skg-interaction-ten-frame",
+      "type": "TEN_FRAME",
+      "subjectId": "numbers",
+      "skill": "ten-frame",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-interaction-ten-frame",
+      "count": 8,
+      "itemEmoji": "🔵",
+      "choices": [
+        7,
+        8,
+        9
+      ]
     }
   ]
 }

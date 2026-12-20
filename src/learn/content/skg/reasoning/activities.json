@@ -1646,6 +1646,94 @@
         }
       ],
       "answer": "shoes"
+    },
+    {
+      "id": "skg-interaction-memory-match",
+      "type": "MEMORY_MATCH",
+      "subjectId": "reasoning",
+      "skill": "memory-pairs",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-interaction-memory-match",
+      "pairs": [
+        {
+          "id": "five",
+          "left": "5",
+          "right": "⚫⚫⚫⚫⚫"
+        },
+        {
+          "id": "six",
+          "left": "6",
+          "right": "⚫⚫⚫⚫⚫⚫"
+        },
+        {
+          "id": "seven",
+          "left": "7",
+          "right": "⚫⚫⚫⚫⚫⚫⚫"
+        },
+        {
+          "id": "eight",
+          "left": "8",
+          "right": "⚫⚫⚫⚫⚫⚫⚫⚫"
+        }
+      ]
+    },
+    {
+      "id": "skg-interaction-spatial-puzzle",
+      "type": "SPATIAL_PUZZLE",
+      "subjectId": "reasoning",
+      "skill": "spatial-puzzles",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-interaction-spatial-puzzle",
+      "tiles": [
+        "🔴",
+        "🔵",
+        "🔴",
+        "🔵",
+        "🔴",
+        "🔵",
+        "🔴",
+        "?",
+        "🔴"
+      ],
+      "columns": 3,
+      "missingIndex": 7,
+      "options": [
+        {
+          "id": "blue",
+          "label": "Blue circle",
+          "image": "🔵"
+        },
+        {
+          "id": "red",
+          "label": "Red circle",
+          "image": "🔴"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow circle",
+          "image": "🟡"
+        }
+      ],
+      "answer": "blue"
+    },
+    {
+      "id": "skg-interaction-open-drawing",
+      "type": "DRAWING",
+      "subjectId": "reasoning",
+      "skill": "creative-art",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-interaction-open-drawing",
+      "palette": [
+        "#e63946",
+        "#457b9d",
+        "#2a9d8f",
+        "#f4a261",
+        "#7b2cbf",
+        "#222222"
+      ]
     }
   ]
 }

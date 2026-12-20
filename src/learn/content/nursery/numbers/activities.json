@@ -1055,6 +1055,22 @@
         }
       ],
       "answer": "5"
+    },
+    {
+      "id": "nursery-interaction-ten-frame",
+      "type": "TEN_FRAME",
+      "subjectId": "numbers",
+      "skill": "ten-frame",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "nursery-interaction-ten-frame",
+      "count": 4,
+      "itemEmoji": "🔵",
+      "choices": [
+        3,
+        4,
+        5
+      ]
     }
   ]
 }

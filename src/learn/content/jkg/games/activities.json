@@ -1090,6 +1090,91 @@
         }
       ],
       "answer": "square"
+    },
+    {
+      "id": "jkg-interaction-memory-match",
+      "type": "MEMORY_MATCH",
+      "subjectId": "games",
+      "skill": "memory-pairs",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-interaction-memory-match",
+      "pairs": [
+        {
+          "id": "one",
+          "left": "1",
+          "right": "⚫"
+        },
+        {
+          "id": "two",
+          "left": "2",
+          "right": "⚫⚫"
+        },
+        {
+          "id": "three",
+          "left": "3",
+          "right": "⚫⚫⚫"
+        },
+        {
+          "id": "four",
+          "left": "4",
+          "right": "⚫⚫⚫⚫"
+        }
+      ]
+    },
+    {
+      "id": "jkg-interaction-spatial-puzzle",
+      "type": "SPATIAL_PUZZLE",
+      "subjectId": "games",
+      "skill": "spatial-puzzles",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-interaction-spatial-puzzle",
+      "tiles": [
+        "⭕",
+        "🟥",
+        "🔺",
+        "🟥",
+        "?",
+        "🟥"
+      ],
+      "columns": 3,
+      "missingIndex": 4,
+      "options": [
+        {
+          "id": "circle",
+          "label": "Circle",
+          "image": "⭕"
+        },
+        {
+          "id": "square",
+          "label": "Square",
+          "image": "🟥"
+        },
+        {
+          "id": "triangle",
+          "label": "Triangle",
+          "image": "🔺"
+        }
+      ],
+      "answer": "circle"
+    },
+    {
+      "id": "jkg-interaction-open-drawing",
+      "type": "DRAWING",
+      "subjectId": "games",
+      "skill": "creative-art",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-interaction-open-drawing",
+      "palette": [
+        "#e63946",
+        "#457b9d",
+        "#2a9d8f",
+        "#f4a261",
+        "#7b2cbf",
+        "#222222"
+      ]
     }
   ]
 }

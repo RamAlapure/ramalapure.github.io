@@ -1,37 +1,30 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityScreen } from '../components/ActivityScreen';
-import { HomeScreen } from '../components/HomeScreen';
-import { LearnErrorBoundary } from '../components/LearnErrorBoundary';
-import { OfflineIndicator } from '../components/OfflineIndicator';
-import { ParentPinGate } from '../components/ParentPinGate';
-import { ParentScreen } from '../components/ParentScreen';
-import { PwaInstallHint } from '../components/PwaInstallHint';
-import { ResultScreen } from '../components/ResultScreen';
-import { StorageErrorBanner } from '../components/StorageErrorBanner';
-import { WelcomeScreen } from '../components/WelcomeScreen';
-import { WorksheetsScreen } from '../components/WorksheetsScreen';
-import { LearnAudioProvider } from '../context/LearnAudioContext';
-import { LearnI18nProvider } from '../context/LearnI18nContext';
-import { translateSubject, translateUi } from '../i18n/translate';
-import { registerLearnPwa } from '../pwa';
-import { preloadLevelActivities } from '../curriculum/activities';
-import { buildAdaptiveSession, type AdaptiveSessionPlan } from '../curriculum/session';
-import { normalizeLevel, type LevelId } from '../curriculum/levels';
-import { getSubjectsForLevel } from '../curriculum/subjects';
-import { estimateLearningMinutes } from '../parent/analytics';
-import {
-  activityCompletion,
-  type ActivityCompletion,
-} from '../progress/activity-completion';
-import { localDateKey } from '../storage/dates';
-import type { Badge } from '../rewards/badges';
-import { POINTS_PER_CORRECT } from '../rewards/constants';
-import { getLearnPreferences, getSessionLength, isSubjectEnabled } from '../storage/preferences';
-import {
-  clearSessionDraft,
-  readSessionDraft,
-  writeSessionDraft,
-} from '../storage/session-draft';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {ActivityScreen} from '../components/ActivityScreen';
+import {HomeScreen} from '../components/HomeScreen';
+import {LearnErrorBoundary} from '../components/LearnErrorBoundary';
+import {OfflineIndicator} from '../components/OfflineIndicator';
+import {ParentPinGate} from '../components/ParentPinGate';
+import {ParentScreen} from '../components/ParentScreen';
+import {PwaInstallHint} from '../components/PwaInstallHint';
+import {ResultScreen} from '../components/ResultScreen';
+import {StorageErrorBanner} from '../components/StorageErrorBanner';
+import {WelcomeScreen} from '../components/WelcomeScreen';
+import {WorksheetsScreen} from '../components/WorksheetsScreen';
+import {LearnAudioProvider} from '../context/LearnAudioContext';
+import {LearnI18nProvider} from '../context/LearnI18nContext';
+import {translateSubject, translateUi} from '../i18n/translate';
+import {registerLearnPwa} from '../pwa';
+import {preloadLevelActivities} from '../curriculum/activities';
+import {type AdaptiveSessionPlan, buildAdaptiveSession} from '../curriculum/session';
+import {type LevelId, normalizeLevel} from '../curriculum/levels';
+import {getSubjectsForLevel} from '../curriculum/subjects';
+import {estimateLearningMinutes} from '../parent/analytics';
+import {activityCompletion, type ActivityCompletion,} from '../progress/activity-completion';
+import {localDateKey} from '../storage/dates';
+import type {Badge} from '../rewards/badges';
+import {POINTS_PER_CORRECT} from '../rewards/constants';
+import {getLearnPreferences, getSessionLength, isSubjectEnabled} from '../storage/preferences';
+import {clearSessionDraft, readSessionDraft, writeSessionDraft,} from '../storage/session-draft';
 import {
   addChildProfile,
   deleteChildProfile,
@@ -52,8 +45,8 @@ import {
   updateProfileLanguage,
   updateSettings,
 } from '../storage/store';
-import type { LearnStore } from '../storage/types';
-import type { Activity, LearnScreen, SubjectId } from './types';
+import type {LearnStore} from '../storage/types';
+import type {Activity, LearnScreen, SubjectId} from './types';
 
 type ParentHubState = {
   tab: 'insights' | 'manage';
@@ -103,6 +96,7 @@ export default function LearnApp() {
   const [session, setSession] = useState<Activity[]>([]);
   const [sessionIndex, setSessionIndex] = useState(0);
   const [sessionCorrect, setSessionCorrect] = useState(0);
+  const [sessionAssessed, setSessionAssessed] = useState(0);
   const [sessionPoints, setSessionPoints] = useState(0);
   const [starsEarned, setStarsEarned] = useState(0);
   const [badgeUnlocked, setBadgeUnlocked] = useState<Badge | null>(null);
@@ -157,6 +151,7 @@ export default function LearnApp() {
       setSession(draft.session);
       setSessionIndex(draft.sessionIndex);
       setSessionCorrect(draft.sessionCorrect);
+      setSessionAssessed(draft.sessionAssessed ?? draft.sessionCorrect);
       setSessionPoints(draft.sessionPoints);
       setAnswerStreak(draft.answerStreak);
       setActivityKey(draft.activityKey);
@@ -195,6 +190,7 @@ export default function LearnApp() {
       session,
       sessionIndex,
       sessionCorrect,
+      sessionAssessed,
       sessionPoints,
       answerStreak,
       sessionPlan,
@@ -205,6 +201,7 @@ export default function LearnApp() {
     answerStreak,
     screen,
     session,
+    sessionAssessed,
     sessionCorrect,
     sessionIndex,
     sessionPlan,
@@ -275,6 +272,7 @@ export default function LearnApp() {
     setSession([]);
     setSessionIndex(0);
     setSessionCorrect(0);
+    setSessionAssessed(0);
     setSessionPoints(0);
     setStarsEarned(0);
     setBadgeUnlocked(null);
@@ -326,6 +324,7 @@ export default function LearnApp() {
     setSession(plan.activities);
     setSessionIndex(0);
     setSessionCorrect(0);
+    setSessionAssessed(0);
     setSessionPoints(0);
     setStarsEarned(0);
     setBadgeUnlocked(null);
@@ -338,32 +337,37 @@ export default function LearnApp() {
     if (!subjectId || !activity) return;
 
     const responseTimeMs = Date.now() - activityStartedAt.current;
-    setStore(
-      recordActivityAttempt({
-        activityId: activity.id,
-        subjectId,
-        skill: activity.skill,
-        correct: completion.correct,
-        attempts: completion.attempts,
-        firstAttemptCorrect: completion.firstAttemptCorrect,
-        difficulty: activity.difficulty,
-        level: learnerLevel,
-        responseTimeMs,
-        completedAt: new Date().toISOString(),
-      }),
-    );
+    const assessed = completion.assessed;
+    if (assessed) {
+      setStore(
+        recordActivityAttempt({
+          activityId: activity.id,
+          subjectId,
+          skill: activity.skill,
+          correct: completion.correct,
+          attempts: completion.attempts,
+          firstAttemptCorrect: completion.firstAttemptCorrect,
+          difficulty: activity.difficulty,
+          level: learnerLevel,
+          responseTimeMs,
+          completedAt: new Date().toISOString(),
+        }),
+      );
+    }
 
-    if (completion.correct) {
+    if (assessed && completion.correct) {
       setSessionPoints((points) => points + POINTS_PER_CORRECT);
       setAnswerStreak((streak) => streak + 1);
-    } else if (resetStreakOnWrong) {
+    } else if (assessed && resetStreakOnWrong) {
       setAnswerStreak(0);
     }
 
-    const nextCorrect = sessionCorrect + (completion.correct ? 1 : 0);
+    const nextCorrect = sessionCorrect + (assessed && completion.correct ? 1 : 0);
+    const nextAssessed = sessionAssessed + (assessed ? 1 : 0);
     const nextIndex = sessionIndex + 1;
     if (nextIndex < session.length) {
       setSessionCorrect(nextCorrect);
+      setSessionAssessed(nextAssessed);
       setSessionIndex(nextIndex);
       setActivityKey((key) => key + 1);
       activityStartedAt.current = Date.now();
@@ -371,7 +375,8 @@ export default function LearnApp() {
     }
 
     setSessionCorrect(nextCorrect);
-    const sessionCompletion = recordSubjectSession(subjectId, nextCorrect, session.length);
+    setSessionAssessed(nextAssessed);
+    const sessionCompletion = recordSubjectSession(subjectId, nextCorrect, nextAssessed);
     setStore(sessionCompletion.store);
     setStarsEarned(sessionCompletion.starsEarned);
     setBadgeUnlocked(sessionCompletion.badgeUnlocked);
@@ -401,12 +406,6 @@ export default function LearnApp() {
   function goHome() {
     setStore(readStore());
     setScreen('home');
-  }
-
-  function goToProfilePicker() {
-    resetSessionState();
-    setStore(readStore());
-    setScreen('welcome');
   }
 
   function openParentHub(state?: ParentHubState, returnTo?: LearnScreen) {
@@ -508,7 +507,7 @@ export default function LearnApp() {
             subjectLabel={subjectLabel}
             subjectEmoji={subject.emoji}
             correctCount={sessionCorrect}
-            totalCount={session.length}
+            totalCount={sessionAssessed}
             starsEarned={starsEarned}
             sessionPoints={sessionPoints}
             sessionFocus={sessionPlan?.reason}
@@ -595,8 +594,7 @@ export default function LearnApp() {
           />
         );
       default: {
-        const unexpected: never = screen;
-        throw new Error(`Unhandled learn screen: ${unexpected}`);
+        throw new Error(`Unhandled learn screen: ${screen}`);
       }
     }
   }

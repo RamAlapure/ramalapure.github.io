@@ -9,6 +9,7 @@ export interface SessionDraft {
   session: Activity[];
   sessionIndex: number;
   sessionCorrect: number;
+  sessionAssessed: number;
   sessionPoints: number;
   answerStreak: number;
   sessionPlan: AdaptiveSessionPlan | null;

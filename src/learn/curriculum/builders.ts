@@ -5,10 +5,12 @@ import type {
   CoinCountContent,
   ColorSelectionContent,
   CountingContent,
+  DrawingContent,
   ImageChoiceContent,
   LetterSoundContent,
   MatchingContent,
   MathMode,
+  MemoryMatchContent,
   MultipleChoiceContent,
   NumberLineContent,
   OddOneOutContent,
@@ -21,12 +23,14 @@ import type {
   ShapeKind,
   ShapeSelectionContent,
   SortCategoryContent,
+  SpatialPuzzleContent,
+  TenFrameContent,
   TracingContent,
   WordBuildContent,
   WordSortContent,
 } from '../app/types';
-import type { LevelId } from './levels';
-import { canonicalSubjectId } from './subjects';
+import type {LevelId} from './levels';
+import {canonicalSubjectId} from './subjects';
 
 type Choice = { id: string; label: string; correct: boolean };
 
@@ -207,8 +211,9 @@ export function tracing(
 
 function numericChoices(correct: number, spread = 2): number[] {
   const options = new Set<number>([correct]);
+  const maxOffset = Number.isFinite(spread) ? Math.max(2, Math.floor(Math.abs(spread))) : 2;
   let offset = 1;
-  while (options.size < 3) {
+  while (options.size < 3 && offset <= maxOffset) {
     options.add(Math.max(0, correct + offset));
     if (options.size < 3) {
       options.add(Math.max(0, correct - offset));
@@ -375,10 +380,8 @@ function placeValueAnswer(tens: number, ones: number, mode: PlaceValueMode): num
       return ones;
     case 'total':
       return tens * 10 + ones;
-    default: {
-      const unexpected: never = mode;
-      return unexpected;
-    }
+    default:
+      throw new Error('Unsupported place-value mode.');
   }
 }
 
@@ -468,8 +471,70 @@ export function sequenceOrder(
   difficulty = 1,
   level: LevelId = 'nursery',
 ): Activity {
-  const content: SequenceOrderContent = { items: shuffle(items) };
+  const content: SequenceOrderContent = { items, choices: shuffle(items) };
   return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'SEQUENCE_ORDER', content };
+}
+
+export function tenFrame(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  count: number,
+  itemEmoji: string,
+  choices: number[],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: TenFrameContent = { count, itemEmoji, choices: shuffle(choices) };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'TEN_FRAME', content };
+}
+
+export function memoryMatch(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  pairs: MemoryMatchContent['pairs'],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: MemoryMatchContent = { pairs };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'MEMORY_MATCH', content };
+}
+
+export function spatialPuzzle(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  tiles: string[],
+  columns: number,
+  missingIndex: number,
+  choices: Array<{ id: string; label: string; image: string; correct: boolean }>,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: SpatialPuzzleContent = {
+    tiles,
+    columns,
+    missingIndex,
+    choices: shuffle(choices),
+  };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'SPATIAL_PUZZLE', content };
+}
+
+export function drawing(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  palette: string[],
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: DrawingContent = { palette };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'DRAWING', content };
 }
 
 export function patternComplete(

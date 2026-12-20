@@ -734,6 +734,23 @@
       "tens": 9,
       "ones": 3,
       "mode": "total"
+    },
+    {
+      "id": "grade1-interaction-ten-frame",
+      "type": "TEN_FRAME",
+      "subjectId": "numbers",
+      "skill": "ten-frame",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-interaction-ten-frame",
+      "outcomeCode": "FS.N1.1",
+      "count": 10,
+      "itemEmoji": "🔵",
+      "choices": [
+        8,
+        9,
+        10
+      ]
     }
   ]
 }

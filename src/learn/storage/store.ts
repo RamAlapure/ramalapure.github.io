@@ -180,7 +180,7 @@ export function recordSubjectSession(
   const starsEarned = starsForSession(correctCount, totalCount);
   const level = normalizeLevel(active.profile.ageGroup);
   const hadBadge = hasBadge(active.rewards.badges, level, subjectId);
-  const badgeUnlocked = hadBadge ? null : getBadge(level, subjectId);
+  const badgeUnlocked = totalCount > 0 && !hadBadge ? getBadge(level, subjectId) : null;
   const streakUpdate = updateDailyStreak(active.rewards);
   const levelSessions = active.sessions.bySubject[level] ?? {};
 

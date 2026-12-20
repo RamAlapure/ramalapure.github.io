@@ -1142,6 +1142,22 @@
         }
       ],
       "answer": "18"
+    },
+    {
+      "id": "jkg-interaction-ten-frame",
+      "type": "TEN_FRAME",
+      "subjectId": "numbers",
+      "skill": "ten-frame",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-interaction-ten-frame",
+      "count": 6,
+      "itemEmoji": "🔵",
+      "choices": [
+        5,
+        6,
+        7
+      ]
     }
   ]
 }

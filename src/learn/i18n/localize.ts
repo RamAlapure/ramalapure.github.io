@@ -1,4 +1,4 @@
-import type { ActivityAuthoring } from '../content/types';
+import type {ActivityAuthoring} from '../content/types';
 import {
   digitLabel,
   letterFromActivityKey,
@@ -8,9 +8,9 @@ import {
   tracePatternIdForNumber,
   usesIndicScript,
 } from './letters';
-import type { TracePatternId } from '../tracing/types';
-import { translateActivity } from './translate';
-import type { LearnLanguage } from './types';
+import type {TracePatternId} from '../tracing/types';
+import {translateActivity} from './translate';
+import type {LearnLanguage} from './types';
 import {
   colorName,
   indicAlphabetPictureSet,
@@ -104,7 +104,7 @@ function localizeMultipleChoice(
 }
 
 function localizeImageChoice(
-  definition: ActivityAuthoring & { type: 'IMAGE_CHOICE' },
+  definition: Extract<ActivityAuthoring, { type: 'IMAGE_CHOICE' | 'BEGINNING_SOUND' }>,
   language: LearnLanguage,
   instruction: string,
 ): ActivityAuthoring {
@@ -263,17 +263,15 @@ function localizeDefinition(
     case 'ODD_ONE_OUT':
     case 'SORT_CATEGORY':
     case 'SEQUENCE_ORDER':
+    case 'TEN_FRAME':
+    case 'MEMORY_MATCH':
+    case 'SPATIAL_PUZZLE':
+    case 'DRAWING':
       return { ...definition, instruction };
     case 'BEGINNING_SOUND':
-      return localizeImageChoice(
-        definition as ActivityAuthoring & { type: 'IMAGE_CHOICE' },
-        language,
-        instruction,
-      );
-    default: {
-      const unexpected: never = definition;
-      return unexpected;
-    }
+      return localizeImageChoice(definition, language, instruction);
+    default:
+      throw new Error('Unsupported activity type for localization.');
   }
 }
 

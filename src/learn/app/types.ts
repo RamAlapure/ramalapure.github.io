@@ -28,7 +28,11 @@ export type ActivityType =
   | 'COIN_COUNT'
   | 'ODD_ONE_OUT'
   | 'SORT_CATEGORY'
-  | 'SEQUENCE_ORDER';
+  | 'SEQUENCE_ORDER'
+  | 'TEN_FRAME'
+  | 'MEMORY_MATCH'
+  | 'SPATIAL_PUZZLE'
+  | 'DRAWING';
 
 export type ShapeKind = 'circle' | 'square' | 'triangle' | 'rectangle' | 'oval';
 
@@ -149,6 +153,28 @@ export interface SortCategoryContent {
 
 export interface SequenceOrderContent {
   items: Array<{ id: string; label: string; image: string }>;
+  choices?: Array<{ id: string; label: string; image: string }>;
+}
+
+export interface TenFrameContent {
+  count: number;
+  itemEmoji: string;
+  choices: number[];
+}
+
+export interface MemoryMatchContent {
+  pairs: Array<{ id: string; left: string; right: string }>;
+}
+
+export interface SpatialPuzzleContent {
+  tiles: string[];
+  columns: number;
+  missingIndex: number;
+  choices: Array<{ id: string; label: string; image: string; correct: boolean }>;
+}
+
+export interface DrawingContent {
+  palette: string[];
 }
 
 export interface PatternCompleteContent {
@@ -183,7 +209,11 @@ export type Activity =
   | (ActivityBase & { type: 'COIN_COUNT'; content: CoinCountContent })
   | (ActivityBase & { type: 'ODD_ONE_OUT'; content: OddOneOutContent })
   | (ActivityBase & { type: 'SORT_CATEGORY'; content: SortCategoryContent })
-  | (ActivityBase & { type: 'SEQUENCE_ORDER'; content: SequenceOrderContent });
+  | (ActivityBase & { type: 'SEQUENCE_ORDER'; content: SequenceOrderContent })
+  | (ActivityBase & { type: 'TEN_FRAME'; content: TenFrameContent })
+  | (ActivityBase & { type: 'MEMORY_MATCH'; content: MemoryMatchContent })
+  | (ActivityBase & { type: 'SPATIAL_PUZZLE'; content: SpatialPuzzleContent })
+  | (ActivityBase & { type: 'DRAWING'; content: DrawingContent });
 
 export interface SessionResult {
   subjectId: import('../curriculum/subjects').SubjectId;

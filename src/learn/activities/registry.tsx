@@ -99,6 +99,22 @@ const rendererLoaders: Record<ActivityType, () => Promise<{ default: RendererCom
     import('./renderers/SequenceOrderRenderer').then((module) => ({
       default: module.SequenceOrderRenderer,
     })),
+  TEN_FRAME: () =>
+    import('./renderers/TenFrameRenderer').then((module) => ({
+      default: module.TenFrameRenderer,
+    })),
+  MEMORY_MATCH: () =>
+    import('./renderers/MemoryMatchRenderer').then((module) => ({
+      default: module.MemoryMatchRenderer,
+    })),
+  SPATIAL_PUZZLE: () =>
+    import('./renderers/SpatialPuzzleRenderer').then((module) => ({
+      default: module.SpatialPuzzleRenderer,
+    })),
+  DRAWING: () =>
+    import('./renderers/DrawingRenderer').then((module) => ({
+      default: module.DrawingRenderer,
+    })),
 };
 
 export const activityRenderers: Record<ActivityType, RendererComponent> = {
@@ -124,6 +140,10 @@ export const activityRenderers: Record<ActivityType, RendererComponent> = {
   ODD_ONE_OUT: lazy(rendererLoaders.ODD_ONE_OUT),
   SORT_CATEGORY: lazy(rendererLoaders.SORT_CATEGORY),
   SEQUENCE_ORDER: lazy(rendererLoaders.SEQUENCE_ORDER),
+  TEN_FRAME: lazy(rendererLoaders.TEN_FRAME),
+  MEMORY_MATCH: lazy(rendererLoaders.MEMORY_MATCH),
+  SPATIAL_PUZZLE: lazy(rendererLoaders.SPATIAL_PUZZLE),
+  DRAWING: lazy(rendererLoaders.DRAWING),
 };
 
 export function getActivityRenderer(type: ActivityType): RendererComponent {

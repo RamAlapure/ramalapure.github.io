@@ -5,6 +5,8 @@ export interface ActivityCompletion {
   attempts: number;
   /** True when the first try was correct. */
   firstAttemptCorrect: boolean;
+  /** False for creative activities that should not affect mastery or scores. */
+  assessed: boolean;
 }
 
 export function activityCompletion(
@@ -17,6 +19,16 @@ export function activityCompletion(
     correct,
     attempts: safeAttempts,
     firstAttemptCorrect: firstAttemptCorrect && correct,
+    assessed: true,
+  };
+}
+
+export function unassessedCompletion(): ActivityCompletion {
+  return {
+    correct: true,
+    attempts: 1,
+    firstAttemptCorrect: false,
+    assessed: false,
   };
 }
 

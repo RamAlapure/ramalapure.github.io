@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compileActivity } from './compile';
-import type { CountingAuthoring } from './types';
+import type { ActivityAuthoring, CountingAuthoring } from './types';
 
 describe('compileActivity', () => {
   it('compiles counting activities with level metadata', () => {
@@ -39,6 +39,84 @@ describe('compileActivity', () => {
     expect(activity.type).toBe('ADDITION');
     expect(activity.content.choices).toContain(5);
     expect(activity.content.mode).toBe('addition');
+  });
+
+  it('compiles the new interaction varieties', () => {
+    const definitions: ActivityAuthoring[] = [
+      {
+        id: 'test-sequence',
+        type: 'SEQUENCE_ORDER',
+        subjectId: 'games',
+        skill: 'sequence',
+        instructionKey: 'test-sequence',
+        instruction: 'Put these in order.',
+        items: [
+          { id: 'first', label: 'First', image: '1' },
+          { id: 'second', label: 'Second', image: '2' },
+        ],
+      },
+      {
+        id: 'test-ten-frame',
+        type: 'TEN_FRAME',
+        subjectId: 'numbers',
+        skill: 'ten-frame',
+        instructionKey: 'test-ten-frame',
+        instruction: 'How many counters?',
+        itemEmoji: '🔵',
+        count: 4,
+        choices: [3, 4, 5],
+      },
+      {
+        id: 'test-memory',
+        type: 'MEMORY_MATCH',
+        subjectId: 'games',
+        skill: 'memory-pairs',
+        instructionKey: 'test-memory',
+        instruction: 'Find the pairs.',
+        pairs: [{ id: 'one', left: '1', right: '⚫' }],
+      },
+      {
+        id: 'test-spatial',
+        type: 'SPATIAL_PUZZLE',
+        subjectId: 'games',
+        skill: 'spatial-puzzles',
+        instructionKey: 'test-spatial',
+        instruction: 'Complete the grid.',
+        tiles: ['🔴', '?'],
+        columns: 2,
+        missingIndex: 1,
+        options: [
+          { id: 'red', label: 'Red', image: '🔴' },
+          { id: 'blue', label: 'Blue', image: '🔵' },
+        ],
+        answer: 'red',
+      },
+      {
+        id: 'test-drawing',
+        type: 'DRAWING',
+        subjectId: 'art',
+        skill: 'creative-art',
+        instructionKey: 'test-drawing',
+        instruction: 'Draw a picture.',
+        palette: ['#000000', '#ffffff'],
+      },
+    ];
+
+    const activities = definitions.map((definition) => compileActivity(definition));
+    expect(activities.map((activity) => activity.type)).toEqual([
+      'SEQUENCE_ORDER',
+      'TEN_FRAME',
+      'MEMORY_MATCH',
+      'SPATIAL_PUZZLE',
+      'DRAWING',
+    ]);
+
+    const sequence = activities[0];
+    expect(sequence.type === 'SEQUENCE_ORDER' && sequence.content.choices.map(({ id }) => id).sort())
+      .toEqual(['first', 'second']);
+    const puzzle = activities[3];
+    expect(puzzle.type === 'SPATIAL_PUZZLE' && puzzle.content.choices.find(({ correct }) => correct)?.id)
+      .toBe('red');
   });
 
   it('preserves outcomeCode on grade1 activities', () => {

@@ -157,6 +157,32 @@ export interface SequenceOrderAuthoring extends ActivityAuthoringBase {
   items: Array<{ id: string; label: string; image: string }>;
 }
 
+export interface TenFrameAuthoring extends ActivityAuthoringBase {
+  type: 'TEN_FRAME';
+  count: number;
+  itemEmoji: string;
+  choices: number[];
+}
+
+export interface MemoryMatchAuthoring extends ActivityAuthoringBase {
+  type: 'MEMORY_MATCH';
+  pairs: Array<{ id: string; left: string; right: string }>;
+}
+
+export interface SpatialPuzzleAuthoring extends ActivityAuthoringBase {
+  type: 'SPATIAL_PUZZLE';
+  tiles: string[];
+  columns: number;
+  missingIndex: number;
+  options: Array<{ id: string; label: string; image: string }>;
+  answer: string;
+}
+
+export interface DrawingAuthoring extends ActivityAuthoringBase {
+  type: 'DRAWING';
+  palette: string[];
+}
+
 export interface PatternCompleteAuthoring extends ActivityAuthoringBase {
   type: 'PATTERN_COMPLETE';
   items: string[];
@@ -192,7 +218,11 @@ export type ActivityAuthoring =
   | CoinCountAuthoring
   | OddOneOutAuthoring
   | SortCategoryAuthoring
-  | SequenceOrderAuthoring;
+  | SequenceOrderAuthoring
+  | TenFrameAuthoring
+  | MemoryMatchAuthoring
+  | SpatialPuzzleAuthoring
+  | DrawingAuthoring;
 
 export interface SubjectActivityPack {
   ageGroup: string;

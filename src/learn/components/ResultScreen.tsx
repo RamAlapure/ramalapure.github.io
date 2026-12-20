@@ -38,7 +38,7 @@ export function ResultScreen({
 }: ResultScreenProps) {
   const { speakCompletion } = useLearnAudio();
   const { tUi, tUiDigits, tBadge } = useLearnI18n();
-  const perfectRound = correctCount === totalCount;
+  const perfectRound = totalCount > 0 && correctCount === totalCount;
   const level = normalizeLevel(learnerLevel);
   const levelBadges = getBadgesForLevel(level);
   const nextBadge = levelBadges.find(
@@ -47,7 +47,7 @@ export function ResultScreen({
   const starsToNext = Math.max(0, 3 - starsEarned);
 
   useEffect(() => {
-    speakCompletion(subjectLabel, correctCount, totalCount);
+    if (totalCount > 0) speakCompletion(subjectLabel, correctCount, totalCount);
   }, [correctCount, speakCompletion, subjectLabel, totalCount]);
 
   return (
@@ -68,12 +68,23 @@ export function ResultScreen({
             ))}
         </div>
 
-        <p className="learn-instruction">
-          {tUiDigits('result.score', { correct: correctCount, total: totalCount })}
-        </p>
-        <p className="learn-subtitle">
-          {perfectRound ? tUi('result.perfect') : tUi('result.greatEffort')}
-        </p>
+        {totalCount > 0 ? (
+          <>
+            <p className="learn-instruction">
+              {tUiDigits('result.score', { correct: correctCount, total: totalCount })}
+            </p>
+            {sessionPoints > 0 ? (
+              <p className="learn-subtitle">
+                {tUiDigits('result.pointsRound', { points: sessionPoints })}
+              </p>
+            ) : null}
+            <p className="learn-subtitle">
+              {perfectRound ? tUi('result.perfect') : tUi('result.greatEffort')}
+            </p>
+          </>
+        ) : (
+          <p className="learn-subtitle">{tUi('result.unscored')}</p>
+        )}
 
         {nextBadge && !badgeUnlocked ? (
           <div className="learn-next-reward-card">

@@ -47,6 +47,10 @@ const ACTIVITY_TYPES: ActivityType[] = [
   'ODD_ONE_OUT',
   'SORT_CATEGORY',
   'SEQUENCE_ORDER',
+  'TEN_FRAME',
+  'MEMORY_MATCH',
+  'SPATIAL_PUZZLE',
+  'DRAWING',
 ];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -133,6 +137,75 @@ function validateAuthoring(
       path: `${path}.patternId`,
       message: `Unknown trace pattern: ${definition.patternId}`,
     });
+  }
+
+  if (definition.type === 'TEN_FRAME') {
+    if (!Number.isInteger(definition.count) || Number(definition.count) < 0 || Number(definition.count) > 10) {
+      issues.push({ path: `${path}.count`, message: 'TEN_FRAME count must be an integer from 0 to 10.' });
+    }
+    if (!Array.isArray(definition.choices) || !definition.choices.every(
+      (choice) => Number.isInteger(choice) && Number(choice) >= 0 && Number(choice) <= 10,
+    )) {
+      issues.push({ path: `${path}.choices`, message: 'TEN_FRAME choices must be integers from 0 to 10.' });
+    } else if (!definition.choices.includes(definition.count)) {
+      issues.push({ path: `${path}.choices`, message: 'TEN_FRAME choices must include the count.' });
+    }
+    pushIfMissing(issues, `${path}.itemEmoji`, definition.itemEmoji, 'itemEmoji');
+  }
+
+  if (definition.type === 'MEMORY_MATCH') {
+    if (!Array.isArray(definition.pairs) || definition.pairs.length < 2) {
+      issues.push({ path: `${path}.pairs`, message: 'MEMORY_MATCH requires at least two pairs.' });
+    } else {
+      definition.pairs.forEach((pair, index) => {
+        if (!isRecord(pair) || !pair.id || !pair.left || !pair.right) {
+          issues.push({
+            path: `${path}.pairs[${index}]`,
+            message: 'Each memory pair requires an id, left face, and right face.',
+          });
+        }
+      });
+    }
+  }
+
+  if (definition.type === 'SPATIAL_PUZZLE') {
+    if (!Array.isArray(definition.tiles) || definition.tiles.length < 4) {
+      issues.push({ path: `${path}.tiles`, message: 'SPATIAL_PUZZLE requires at least four tiles.' });
+    }
+    if (
+      !Number.isInteger(definition.columns) ||
+      Number(definition.columns) < 2 ||
+      !Array.isArray(definition.tiles) ||
+      definition.tiles.length % Number(definition.columns) !== 0
+    ) {
+      issues.push({ path: `${path}.columns`, message: 'SPATIAL_PUZZLE columns must divide the tile count.' });
+    }
+    if (
+      !Number.isInteger(definition.missingIndex) ||
+      Number(definition.missingIndex) < 0 ||
+      !Array.isArray(definition.tiles) ||
+      Number(definition.missingIndex) >= definition.tiles.length ||
+      definition.tiles[Number(definition.missingIndex)] !== '?'
+    ) {
+      issues.push({
+        path: `${path}.missingIndex`,
+        message: 'SPATIAL_PUZZLE missingIndex must point to the ? tile.',
+      });
+    }
+    if (
+      !Array.isArray(definition.options) ||
+      !definition.options.some((option) => isRecord(option) && option.id === definition.answer)
+    ) {
+      issues.push({ path: `${path}.options`, message: 'SPATIAL_PUZZLE answer must be one of its options.' });
+    }
+  }
+
+  if (
+    definition.type === 'DRAWING' &&
+    (!Array.isArray(definition.palette) || definition.palette.length === 0 ||
+      !definition.palette.every((color) => typeof color === 'string' && color.trim().length > 0))
+  ) {
+    issues.push({ path: `${path}.palette`, message: 'DRAWING requires a non-empty color palette.' });
   }
 
   if (level === 'grade1') {

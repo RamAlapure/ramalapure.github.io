@@ -1510,6 +1510,84 @@
         }
       ],
       "answer": "blue"
+    },
+    {
+      "id": "nursery-interaction-memory-match",
+      "type": "MEMORY_MATCH",
+      "subjectId": "games",
+      "skill": "memory-pairs",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "nursery-interaction-memory-match",
+      "pairs": [
+        {
+          "id": "circle",
+          "left": "⭕",
+          "right": "Circle"
+        },
+        {
+          "id": "triangle",
+          "left": "🔺",
+          "right": "Triangle"
+        },
+        {
+          "id": "square",
+          "left": "🟥",
+          "right": "Square"
+        }
+      ]
+    },
+    {
+      "id": "nursery-interaction-spatial-puzzle",
+      "type": "SPATIAL_PUZZLE",
+      "subjectId": "games",
+      "skill": "spatial-puzzles",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "nursery-interaction-spatial-puzzle",
+      "tiles": [
+        "🔴",
+        "🔵",
+        "🔵",
+        "?"
+      ],
+      "columns": 2,
+      "missingIndex": 3,
+      "options": [
+        {
+          "id": "red",
+          "label": "Red circle",
+          "image": "🔴"
+        },
+        {
+          "id": "blue",
+          "label": "Blue circle",
+          "image": "🔵"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow circle",
+          "image": "🟡"
+        }
+      ],
+      "answer": "red"
+    },
+    {
+      "id": "nursery-interaction-open-drawing",
+      "type": "DRAWING",
+      "subjectId": "games",
+      "skill": "creative-art",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "nursery-interaction-open-drawing",
+      "palette": [
+        "#e63946",
+        "#457b9d",
+        "#2a9d8f",
+        "#f4a261",
+        "#7b2cbf",
+        "#222222"
+      ]
     }
   ]
 }

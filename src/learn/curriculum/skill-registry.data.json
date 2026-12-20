@@ -802,12 +802,16 @@
   {
     "id": "memory-pairs",
     "levels": [
-      "nursery"
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
     ],
     "introducedAt": "nursery",
     "subjectId": "games",
     "allowedSubjectIds": [
-      "games"
+      "games",
+      "reasoning"
     ],
     "strand": "reasoning",
     "domain": "General"
@@ -1443,6 +1447,23 @@
     "domain": "Shapes & Space"
   },
   {
+    "id": "spatial-puzzles",
+    "levels": [
+      "nursery",
+      "jkg",
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "reasoning",
+    "allowedSubjectIds": [
+      "reasoning",
+      "games"
+    ],
+    "strand": "reasoning",
+    "domain": "Shapes & Space"
+  },
+  {
     "id": "story-comprehension",
     "levels": [
       "jkg"
@@ -1510,12 +1531,16 @@
   {
     "id": "ten-frame",
     "levels": [
+      "nursery",
+      "jkg",
+      "skg",
       "grade1"
     ],
-    "introducedAt": "grade1",
+    "introducedAt": "nursery",
     "subjectId": "math",
     "allowedSubjectIds": [
-      "math"
+      "math",
+      "numbers"
     ],
     "strand": "number",
     "domain": "Number Sense"

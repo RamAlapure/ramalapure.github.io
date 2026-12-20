@@ -7,8 +7,10 @@ import {
   coinCount,
   colorSelection,
   counting,
+  drawing,
   imageChoice,
   letterSound,
+  memoryMatch,
   matching,
   multipleChoice,
   numberLine,
@@ -19,7 +21,9 @@ import {
   sentenceRead,
   sequenceOrder,
   shapeSelection,
+  spatialPuzzle,
   sortCategory,
+  tenFrame,
   tracing,
   wordBuild,
   wordSort,
@@ -366,6 +370,63 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
         label: option.label,
         correct: option.id === def.answer,
       })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  TEN_FRAME(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'TEN_FRAME' }>;
+    return tenFrame(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.count,
+      def.itemEmoji,
+      def.choices,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  MEMORY_MATCH(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'MEMORY_MATCH' }>;
+    return memoryMatch(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.pairs,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  SPATIAL_PUZZLE(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'SPATIAL_PUZZLE' }>;
+    assertAnswerInOptions(def.answer, def.options, def.id);
+    return spatialPuzzle(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.tiles,
+      def.columns,
+      def.missingIndex,
+      def.options.map((option) => ({
+        ...option,
+        correct: option.id === def.answer,
+      })),
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  DRAWING(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'DRAWING' }>;
+    return drawing(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.palette,
       def.difficulty ?? 1,
       level,
     );

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Activity } from '../../app/types';
 import type { OnActivityComplete } from '../../progress/activity-completion';
 import { ActivityFeedback } from '../ActivityFeedback';
@@ -9,20 +9,42 @@ interface SequenceOrderRendererProps {
   onComplete: OnActivityComplete;
 }
 
+function shuffleChoices<T>(items: T[]): T[] {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
 export function SequenceOrderRenderer({ activity, onComplete }: SequenceOrderRendererProps) {
   const correctOrder = activity.content.items;
+  const choices = useMemo(
+    () => activity.content.choices ?? shuffleChoices(correctOrder),
+    [activity.content.choices, correctOrder],
+  );
   const [pickedIds, setPickedIds] = useState<string[]>([]);
   const answered = pickedIds.length === correctOrder.length;
   const correct = answered && pickedIds.every((id, index) => id === correctOrder[index].id);
 
-  function handlePick(itemId: string) {
-    if (answered || pickedIds.includes(itemId)) return;
-    const next = [...pickedIds, itemId];
+  function commitOrder(next: string[]) {
     setPickedIds(next);
     if (next.length === correctOrder.length) {
-      const isCorrect = next.every((id, index) => id === correctOrder[index].id);
-      completeWithFeedback(isCorrect, onComplete);
+      completeWithFeedback(next.every((id, index) => id === correctOrder[index].id), onComplete);
     }
+  }
+
+  function handlePick(itemId: string) {
+    if (answered || pickedIds.includes(itemId)) return;
+    commitOrder([...pickedIds, itemId]);
+  }
+
+  function handleDrop(targetIndex: number, itemId: string) {
+    if (answered) return;
+    const next = pickedIds.filter((id) => id !== itemId);
+    next.splice(Math.min(targetIndex, next.length), 0, itemId);
+    commitOrder(next);
   }
 
   return (
@@ -34,7 +56,15 @@ export function SequenceOrderRenderer({ activity, onComplete }: SequenceOrderRen
             ? activity.content.items.find((item) => item.id === pickedId)
             : null;
           return (
-            <span key={index} className="learn-sequence-slot">
+            <span
+              key={index}
+              className="learn-sequence-slot"
+              onDragOver={(event) => event.preventDefault()}
+              onDrop={(event) => {
+                event.preventDefault();
+                handleDrop(index, event.dataTransfer.getData('text/plain'));
+              }}
+            >
               {picked ? (
                 <>
                   <span className="learn-sequence-slot-num">{index + 1}</span>
@@ -48,7 +78,7 @@ export function SequenceOrderRenderer({ activity, onComplete }: SequenceOrderRen
         })}
       </div>
       <div className="learn-image-grid">
-        {activity.content.items.map((item) => {
+        {choices.map((item) => {
           const pickIndex = pickedIds.indexOf(item.id);
           const stateClass = pickIndex >= 0
             ? answered
@@ -64,6 +94,11 @@ export function SequenceOrderRenderer({ activity, onComplete }: SequenceOrderRen
               className={`learn-image-choice ${stateClass}`.trim()}
               aria-label={item.label}
               onClick={() => handlePick(item.id)}
+              draggable={!answered}
+              onDragStart={(event) => {
+                event.dataTransfer.setData('text/plain', item.id);
+                event.dataTransfer.effectAllowed = 'move';
+              }}
               disabled={answered || pickIndex >= 0}
             >
               <span className="learn-image-choice-symbol" aria-hidden="true">{item.image}</span>

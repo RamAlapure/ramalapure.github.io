@@ -2056,6 +2056,97 @@
         }
       ],
       "answer": "freeze"
+    },
+    {
+      "id": "grade1-interaction-memory-match",
+      "type": "MEMORY_MATCH",
+      "subjectId": "reasoning",
+      "skill": "memory-pairs",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-interaction-memory-match",
+      "outcomeCode": "FS.R1.1",
+      "pairs": [
+        {
+          "id": "ten",
+          "left": "10",
+          "right": "1 ten"
+        },
+        {
+          "id": "twelve",
+          "left": "12",
+          "right": "10 + 2"
+        },
+        {
+          "id": "fifteen",
+          "left": "15",
+          "right": "10 + 5"
+        },
+        {
+          "id": "twenty",
+          "left": "20",
+          "right": "2 tens"
+        }
+      ]
+    },
+    {
+      "id": "grade1-interaction-spatial-puzzle",
+      "type": "SPATIAL_PUZZLE",
+      "subjectId": "reasoning",
+      "skill": "spatial-puzzles",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-interaction-spatial-puzzle",
+      "outcomeCode": "FS.R1.1",
+      "tiles": [
+        "🔺",
+        "🟦",
+        "⭕",
+        "🟦",
+        "?",
+        "🟦",
+        "⭕",
+        "🟦",
+        "🔺"
+      ],
+      "columns": 3,
+      "missingIndex": 4,
+      "options": [
+        {
+          "id": "square",
+          "label": "Square",
+          "image": "🟥"
+        },
+        {
+          "id": "circle",
+          "label": "Circle",
+          "image": "⭕"
+        },
+        {
+          "id": "triangle",
+          "label": "Triangle",
+          "image": "🔺"
+        }
+      ],
+      "answer": "square"
+    },
+    {
+      "id": "grade1-interaction-open-drawing",
+      "type": "DRAWING",
+      "subjectId": "reasoning",
+      "skill": "creative-art",
+      "ageGroup": "grade1",
+      "difficulty": 2,
+      "instructionKey": "grade1-interaction-open-drawing",
+      "outcomeCode": "FS.R1.1",
+      "palette": [
+        "#e63946",
+        "#457b9d",
+        "#2a9d8f",
+        "#f4a261",
+        "#7b2cbf",
+        "#222222"
+      ]
     }
   ]
 }

@@ -52,6 +52,42 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         type: 'MATCHING',
         pairs: activity.content.pairs,
       };
+    case 'SEQUENCE_ORDER':
+      return {
+        ...base,
+        type: 'SEQUENCE_ORDER',
+        items: activity.content.items,
+      };
+    case 'TEN_FRAME':
+      return {
+        ...base,
+        type: 'TEN_FRAME',
+        count: activity.content.count,
+        itemEmoji: activity.content.itemEmoji,
+        choices: activity.content.choices,
+      };
+    case 'MEMORY_MATCH':
+      return {
+        ...base,
+        type: 'MEMORY_MATCH',
+        pairs: activity.content.pairs,
+      };
+    case 'SPATIAL_PUZZLE':
+      return {
+        ...base,
+        type: 'SPATIAL_PUZZLE',
+        tiles: activity.content.tiles,
+        columns: activity.content.columns,
+        missingIndex: activity.content.missingIndex,
+        options: activity.content.choices.map(({ id, label, image }) => ({ id, label, image })),
+        answer: correctId(activity.content.choices),
+      };
+    case 'DRAWING':
+      return {
+        ...base,
+        type: 'DRAWING',
+        palette: activity.content.palette,
+      };
     case 'COLOR_SELECTION':
       return {
         ...base,
