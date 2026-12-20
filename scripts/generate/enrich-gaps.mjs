@@ -3395,6 +3395,227 @@ function interactionVarietyGaps() {
   }
 }
 
+// ─── Literacy progression: sounds, stories, word building, and writing ───
+
+function literacyProgressionGaps() {
+  const grouped = new Map();
+
+  function add(level, subjectId, skill, suffix, type, instruction, content, outcomeCode) {
+    const id = `${level}-${suffix}`;
+    const activity = {
+      id,
+      type,
+      subjectId,
+      skill,
+      ageGroup: level,
+      difficulty: level === 'grade1' ? 3 : 2,
+      instructionKey: id,
+      ...(level === 'grade1' ? { outcomeCode } : {}),
+      ...content,
+    };
+    const key = `${level}:${subjectId}`;
+    const activities = grouped.get(key) ?? [];
+    activities.push(activity);
+    grouped.set(key, activities);
+    track(id, instruction);
+  }
+
+  const levelData = {
+    nursery: {
+      subjectId: 'alphabet',
+      rhyme: {
+        target: 'cat',
+        options: [
+          { id: 'hat', label: 'hat', image: '🎩' },
+          { id: 'sun', label: 'sun', image: '☀️' },
+          { id: 'dog', label: 'dog', image: '🐶' },
+        ],
+        answer: 'hat',
+      },
+      syllable: { word: 'banana', count: 3 },
+      story: [
+        { id: 'seed', label: 'A seed', image: '🌰' },
+        { id: 'sprout', label: 'A sprout grows', image: '🌱' },
+        { id: 'flower', label: 'A flower blooms', image: '🌼' },
+      ],
+      writing: 'Write one letter you know.',
+    },
+    jkg: {
+      subjectId: 'words',
+      rhyme: {
+        target: 'sun',
+        options: [
+          { id: 'bun', label: 'bun', image: '🥯' },
+          { id: 'hat', label: 'hat', image: '🎩' },
+          { id: 'fish', label: 'fish', image: '🐟' },
+        ],
+        answer: 'bun',
+      },
+      syllable: { word: 'tiger', count: 2 },
+      wordBuild: [
+        { word: 'PIG', tiles: ['P', 'I', 'G', 'A', 'T'] },
+        { word: 'HEN', tiles: ['H', 'E', 'N', 'T', 'S'] },
+      ],
+      story: [
+        { id: 'wake', label: 'Wake up', image: '🌅' },
+        { id: 'dress', label: 'Get dressed', image: '👕' },
+        { id: 'school', label: 'Go to school', image: '🎒' },
+      ],
+      sentence: ['I', 'see', 'a', 'cat.'],
+      writing: 'Write a word that starts with M.',
+    },
+    skg: {
+      subjectId: 'words',
+      rhyme: {
+        target: 'light',
+        options: [
+          { id: 'kite', label: 'kite', image: '🪁' },
+          { id: 'leaf', label: 'leaf', image: '🍃' },
+          { id: 'moon', label: 'moon', image: '🌙' },
+        ],
+        answer: 'kite',
+      },
+      syllable: { word: 'elephant', count: 3 },
+      wordBuild: [
+        { word: 'FROG', tiles: ['F', 'R', 'O', 'G', 'L', 'A'] },
+        { word: 'STOP', tiles: ['S', 'T', 'O', 'P', 'A', 'E'] },
+      ],
+      story: [
+        { id: 'soil', label: 'Fill a pot with soil', image: '🪴' },
+        { id: 'seed', label: 'Plant a seed', image: '🌰' },
+        { id: 'water', label: 'Water the soil', image: '💧' },
+        { id: 'sprout', label: 'Watch a sprout grow', image: '🌱' },
+      ],
+      sentence: ['The', 'little', 'dog', 'can', 'run.'],
+      writing: 'Write one sentence about something you like.',
+    },
+    grade1: {
+      subjectId: 'reading',
+      rhyme: {
+        target: 'train',
+        options: [
+          { id: 'plane', label: 'plane', image: '✈️' },
+          { id: 'tree', label: 'tree', image: '🌳' },
+          { id: 'brown', label: 'brown', image: '🟤' },
+        ],
+        answer: 'plane',
+      },
+      syllable: { word: 'tomorrow', count: 3 },
+      wordBuild: [
+        { word: 'PLANT', tiles: ['P', 'L', 'A', 'N', 'T', 'E', 'R'] },
+        { word: 'BRIGHT', tiles: ['B', 'R', 'I', 'G', 'H', 'T', 'S'] },
+      ],
+      story: [
+        { id: 'choose', label: 'Choose a book', image: '📚' },
+        { id: 'read', label: 'Read the story', image: '📖' },
+        { id: 'tell', label: 'Tell a friend about it', image: '🗣️' },
+      ],
+      sentence: ['My', 'green', 'kite', 'flies', 'high.'],
+      writing: 'Write a short story in two or three sentences.',
+    },
+  };
+
+  for (const [level, data] of Object.entries(levelData)) {
+    const gradeReadingOutcome = 'FS.L1.2';
+    const gradeWritingOutcome = 'FS.W1.1';
+    const levelSubject = data.subjectId;
+    const rhyme = data.rhyme;
+
+    add(
+      level,
+      levelSubject,
+      'rhyming-words',
+      'literacy-rhyme',
+      'IMAGE_CHOICE',
+      `Which word rhymes with "${rhyme.target}"?`,
+      {
+        options: rhyme.options,
+        answer: rhyme.answer,
+      },
+      gradeReadingOutcome,
+    );
+
+    const syllableOptions = [1, 2, 3].map((count) => ({ id: String(count), label: String(count) }));
+    add(
+      level,
+      levelSubject,
+      'syllable-awareness',
+      'literacy-syllables',
+      'MULTIPLE_CHOICE',
+      `Say "${data.syllable.word}" and clap its beats. How many syllables do you hear?`,
+      {
+        options: syllableOptions,
+        answer: String(data.syllable.count),
+      },
+      gradeReadingOutcome,
+    );
+
+    add(
+      level,
+      levelSubject,
+      'story-sequencing',
+      'literacy-story-order',
+      'SEQUENCE_ORDER',
+      'Listen to the direction, then put the story pictures in order from first to last.',
+      {
+        items: data.story,
+        showLabelsInSlots: true,
+      },
+      gradeReadingOutcome,
+    );
+
+    if (data.wordBuild) {
+      for (const [index, wordData] of data.wordBuild.entries()) {
+        add(
+          level,
+          levelSubject,
+          'word-building',
+          `literacy-build-word-${index + 1}`,
+          'WORD_BUILD',
+          `Use the letter tiles to build the word "${wordData.word}".`,
+          wordData,
+          gradeReadingOutcome,
+        );
+      }
+
+      const sentenceItems = data.sentence.map((label, index) => ({
+        id: `word-${index}`,
+        label,
+        image: '🔤',
+      }));
+      add(
+        level,
+        levelSubject,
+        'sentence-order',
+        'literacy-build-sentence',
+        'SEQUENCE_ORDER',
+        'Use every word tile to make a sensible sentence.',
+        {
+          items: sentenceItems,
+          showLabelsInSlots: true,
+        },
+        gradeReadingOutcome,
+      );
+    }
+
+    add(
+      level,
+      'writing',
+      'open-writing',
+      'literacy-open-writing',
+      'OPEN_WRITING',
+      data.writing,
+      { maxLength: 500 },
+      gradeWritingOutcome,
+    );
+  }
+
+  for (const [key, activities] of grouped) {
+    const [level, subjectId] = key.split(':');
+    mergePack(level, subjectId, activities);
+  }
+}
+
 // ─── Run ───
 
 nurseryGaps();
@@ -3406,6 +3627,7 @@ researchReportGaps();
 curriculumDepthGaps();
 nonAcademicGaps();
 interactionVarietyGaps();
+literacyProgressionGaps();
 
 const enLocale = JSON.parse(readFileSync(enLocalePath, 'utf8'));
 enLocale.activities = { ...enLocale.activities, ...instructions };

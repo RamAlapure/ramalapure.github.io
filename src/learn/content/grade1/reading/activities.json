@@ -2324,6 +2324,165 @@
           "image": "📚"
         }
       ]
+    },
+    {
+      "id": "grade1-literacy-rhyme",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "reading",
+      "skill": "rhyming-words",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-literacy-rhyme",
+      "outcomeCode": "FS.L1.2",
+      "options": [
+        {
+          "id": "plane",
+          "label": "plane",
+          "image": "✈️"
+        },
+        {
+          "id": "tree",
+          "label": "tree",
+          "image": "🌳"
+        },
+        {
+          "id": "brown",
+          "label": "brown",
+          "image": "🟤"
+        }
+      ],
+      "answer": "plane"
+    },
+    {
+      "id": "grade1-literacy-syllables",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "reading",
+      "skill": "syllable-awareness",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-literacy-syllables",
+      "outcomeCode": "FS.L1.2",
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "grade1-literacy-story-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reading",
+      "skill": "story-sequencing",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-literacy-story-order",
+      "outcomeCode": "FS.L1.2",
+      "items": [
+        {
+          "id": "choose",
+          "label": "Choose a book",
+          "image": "📚"
+        },
+        {
+          "id": "read",
+          "label": "Read the story",
+          "image": "📖"
+        },
+        {
+          "id": "tell",
+          "label": "Tell a friend about it",
+          "image": "🗣️"
+        }
+      ],
+      "showLabelsInSlots": true
+    },
+    {
+      "id": "grade1-literacy-build-word-1",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "word-building",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-literacy-build-word-1",
+      "outcomeCode": "FS.L1.2",
+      "word": "PLANT",
+      "tiles": [
+        "P",
+        "L",
+        "A",
+        "N",
+        "T",
+        "E",
+        "R"
+      ]
+    },
+    {
+      "id": "grade1-literacy-build-word-2",
+      "type": "WORD_BUILD",
+      "subjectId": "reading",
+      "skill": "word-building",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-literacy-build-word-2",
+      "outcomeCode": "FS.L1.2",
+      "word": "BRIGHT",
+      "tiles": [
+        "B",
+        "R",
+        "I",
+        "G",
+        "H",
+        "T",
+        "S"
+      ]
+    },
+    {
+      "id": "grade1-literacy-build-sentence",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "reading",
+      "skill": "sentence-order",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-literacy-build-sentence",
+      "outcomeCode": "FS.L1.2",
+      "items": [
+        {
+          "id": "word-0",
+          "label": "My",
+          "image": "🔤"
+        },
+        {
+          "id": "word-1",
+          "label": "green",
+          "image": "🔤"
+        },
+        {
+          "id": "word-2",
+          "label": "kite",
+          "image": "🔤"
+        },
+        {
+          "id": "word-3",
+          "label": "flies",
+          "image": "🔤"
+        },
+        {
+          "id": "word-4",
+          "label": "high.",
+          "image": "🔤"
+        }
+      ],
+      "showLabelsInSlots": true
     }
   ]
 }

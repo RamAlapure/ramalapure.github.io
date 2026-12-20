@@ -69,6 +69,9 @@ export function SequenceOrderRenderer({ activity, onComplete }: SequenceOrderRen
                 <>
                   <span className="learn-sequence-slot-num">{index + 1}</span>
                   <span className="learn-sequence-slot-item">{picked.image}</span>
+                  {activity.content.showLabelsInSlots ? (
+                    <span className="learn-sequence-slot-label">{picked.label}</span>
+                  ) : null}
                 </>
               ) : (
                 <span className="learn-sequence-slot-num">{index + 1}</span>

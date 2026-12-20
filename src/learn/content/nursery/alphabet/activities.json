@@ -510,6 +510,84 @@
       ],
       "answer": "correct",
       "instructionKey": "alphabet-picture-j"
+    },
+    {
+      "id": "nursery-literacy-rhyme",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "rhyming-words",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "nursery-literacy-rhyme",
+      "options": [
+        {
+          "id": "hat",
+          "label": "hat",
+          "image": "🎩"
+        },
+        {
+          "id": "sun",
+          "label": "sun",
+          "image": "☀️"
+        },
+        {
+          "id": "dog",
+          "label": "dog",
+          "image": "🐶"
+        }
+      ],
+      "answer": "hat"
+    },
+    {
+      "id": "nursery-literacy-syllables",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "alphabet",
+      "skill": "syllable-awareness",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "nursery-literacy-syllables",
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "nursery-literacy-story-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "alphabet",
+      "skill": "story-sequencing",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "nursery-literacy-story-order",
+      "items": [
+        {
+          "id": "seed",
+          "label": "A seed",
+          "image": "🌰"
+        },
+        {
+          "id": "sprout",
+          "label": "A sprout grows",
+          "image": "🌱"
+        },
+        {
+          "id": "flower",
+          "label": "A flower blooms",
+          "image": "🌼"
+        }
+      ],
+      "showLabelsInSlots": true
     }
   ]
 }

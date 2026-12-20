@@ -2332,6 +2332,13 @@ html:not([data-theme]) .learn-language-select {
   font-size: 1.5rem;
 }
 
+.learn-sequence-slot-label {
+  max-width: 10rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .learn-sequence-slot {
   min-width: 4.5rem;
   min-height: 4.5rem;
@@ -2473,6 +2480,33 @@ html:not([data-theme]) .learn-language-select {
   margin: 0;
   color: var(--learn-muted);
   text-align: center;
+}
+
+.learn-open-writing {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.learn-open-writing label {
+  font-weight: 700;
+}
+
+.learn-open-writing-input {
+  width: 100%;
+  min-height: 8rem;
+  padding: 0.75rem;
+  border: 2px solid var(--learn-border);
+  border-radius: 0.75rem;
+  color: var(--learn-text);
+  background: var(--learn-surface);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.learn-open-writing-input:focus-visible {
+  outline: 3px solid var(--learn-accent);
+  outline-offset: 2px;
 }
 
 .learn-skip-btn {

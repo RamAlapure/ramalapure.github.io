@@ -418,6 +418,16 @@
       "instructionKey": "jkg-writing-number-9",
       "patternId": "number-9",
       "displayLabel": "9"
+    },
+    {
+      "id": "jkg-literacy-open-writing",
+      "type": "OPEN_WRITING",
+      "subjectId": "writing",
+      "skill": "open-writing",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-literacy-open-writing",
+      "maxLength": 500
     }
   ]
 }

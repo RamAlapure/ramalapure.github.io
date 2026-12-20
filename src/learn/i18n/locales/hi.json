@@ -565,6 +565,9 @@
     "drawing.undo": "पहले जैसा करें",
     "drawing.clear": "मिटाएँ",
     "drawing.done": "पूरा हुआ",
+    "writing.responseLabel": "आपकी लिखाई",
+    "writing.notScored": "आपकी लिखाई को अंक नहीं दिए जाते। जितना चाहें लिखें।",
+    "writing.done": "लिखना पूरा हुआ",
     "matching.item": "चित्र {value} मिलाएँ",
     "matching.option": "विकल्प {value} मिलाएँ",
     "counting.itemsAria": "गिनने के लिए {count} चित्र",
@@ -739,7 +742,11 @@
     "tracing-patterns": "रेखाएँ बनाना",
     "tracing-shapes": "आकार बनाना",
     "tracing-letters": "अक्षर लिखना",
-    "tracing-numbers": "संख्या लिखना"
+    "tracing-numbers": "संख्या लिखना",
+    "rhyming-words": "तुक वाले शब्द",
+    "syllable-awareness": "शब्दों की ध्वनि-लय",
+    "story-sequencing": "कहानी का क्रम",
+    "open-writing": "स्वतंत्र लेखन"
   },
   "badges": {
     "alphabet": "अक्षर खोजकर्ता",

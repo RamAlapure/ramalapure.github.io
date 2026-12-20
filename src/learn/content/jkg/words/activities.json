@@ -778,6 +778,150 @@
         "D",
         "G"
       ]
+    },
+    {
+      "id": "jkg-literacy-rhyme",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "rhyming-words",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-literacy-rhyme",
+      "options": [
+        {
+          "id": "bun",
+          "label": "bun",
+          "image": "🥯"
+        },
+        {
+          "id": "hat",
+          "label": "hat",
+          "image": "🎩"
+        },
+        {
+          "id": "fish",
+          "label": "fish",
+          "image": "🐟"
+        }
+      ],
+      "answer": "bun"
+    },
+    {
+      "id": "jkg-literacy-syllables",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "words",
+      "skill": "syllable-awareness",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-literacy-syllables",
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "jkg-literacy-story-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "words",
+      "skill": "story-sequencing",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-literacy-story-order",
+      "items": [
+        {
+          "id": "wake",
+          "label": "Wake up",
+          "image": "🌅"
+        },
+        {
+          "id": "dress",
+          "label": "Get dressed",
+          "image": "👕"
+        },
+        {
+          "id": "school",
+          "label": "Go to school",
+          "image": "🎒"
+        }
+      ],
+      "showLabelsInSlots": true
+    },
+    {
+      "id": "jkg-literacy-build-word-1",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-literacy-build-word-1",
+      "word": "PIG",
+      "tiles": [
+        "P",
+        "I",
+        "G",
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "jkg-literacy-build-word-2",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-literacy-build-word-2",
+      "word": "HEN",
+      "tiles": [
+        "H",
+        "E",
+        "N",
+        "T",
+        "S"
+      ]
+    },
+    {
+      "id": "jkg-literacy-build-sentence",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "words",
+      "skill": "sentence-order",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-literacy-build-sentence",
+      "items": [
+        {
+          "id": "word-0",
+          "label": "I",
+          "image": "🔤"
+        },
+        {
+          "id": "word-1",
+          "label": "see",
+          "image": "🔤"
+        },
+        {
+          "id": "word-2",
+          "label": "a",
+          "image": "🔤"
+        },
+        {
+          "id": "word-3",
+          "label": "cat.",
+          "image": "🔤"
+        }
+      ],
+      "showLabelsInSlots": true
     }
   ]
 }

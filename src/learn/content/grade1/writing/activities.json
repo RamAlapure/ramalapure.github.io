@@ -432,6 +432,17 @@
       "instructionKey": "g1-writing-number-9",
       "patternId": "number-9",
       "displayLabel": "9"
+    },
+    {
+      "id": "grade1-literacy-open-writing",
+      "type": "OPEN_WRITING",
+      "subjectId": "writing",
+      "skill": "open-writing",
+      "ageGroup": "grade1",
+      "difficulty": 3,
+      "instructionKey": "grade1-literacy-open-writing",
+      "outcomeCode": "FS.W1.1",
+      "maxLength": 500
     }
   ]
 }

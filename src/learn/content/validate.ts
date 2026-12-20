@@ -51,6 +51,7 @@ const ACTIVITY_TYPES: ActivityType[] = [
   'MEMORY_MATCH',
   'SPATIAL_PUZZLE',
   'DRAWING',
+  'OPEN_WRITING',
 ];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -206,6 +207,26 @@ function validateAuthoring(
       !definition.palette.every((color) => typeof color === 'string' && color.trim().length > 0))
   ) {
     issues.push({ path: `${path}.palette`, message: 'DRAWING requires a non-empty color palette.' });
+  }
+
+  if (
+    definition.type === 'OPEN_WRITING' &&
+    definition.maxLength !== undefined &&
+    (!Number.isInteger(definition.maxLength) || Number(definition.maxLength) < 1 ||
+      Number(definition.maxLength) > 2000)
+  ) {
+    issues.push({ path: `${path}.maxLength`, message: 'OPEN_WRITING maxLength must be an integer from 1 to 2000.' });
+  }
+
+  if (
+    definition.type === 'SEQUENCE_ORDER' &&
+    definition.showLabelsInSlots !== undefined &&
+    typeof definition.showLabelsInSlots !== 'boolean'
+  ) {
+    issues.push({
+      path: `${path}.showLabelsInSlots`,
+      message: 'SEQUENCE_ORDER showLabelsInSlots must be a boolean.',
+    });
   }
 
   if (level === 'grade1') {

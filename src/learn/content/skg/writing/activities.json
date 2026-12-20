@@ -330,6 +330,16 @@
       "instructionKey": "skg-writing-number-9",
       "patternId": "number-9",
       "displayLabel": "9"
+    },
+    {
+      "id": "skg-literacy-open-writing",
+      "type": "OPEN_WRITING",
+      "subjectId": "writing",
+      "skill": "open-writing",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-literacy-open-writing",
+      "maxLength": 500
     }
   ]
 }

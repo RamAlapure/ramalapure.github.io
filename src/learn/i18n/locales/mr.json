@@ -565,6 +565,9 @@
     "drawing.undo": "मागे घ्या",
     "drawing.clear": "पुसून टाका",
     "drawing.done": "पूर्ण झाले",
+    "writing.responseLabel": "तुमचे लेखन",
+    "writing.notScored": "तुमच्या लेखनाला गुण दिले जाणार नाहीत. तुम्हाला हवे तेवढे लिहा.",
+    "writing.done": "लेखन पूर्ण झाले",
     "matching.item": "चित्र {value} जुळवा",
     "matching.option": "पर्याय {value} जुळवा",
     "counting.itemsAria": "मोजण्यासाठी {count} चित्रे",
@@ -739,7 +742,11 @@
     "tracing-patterns": "रेषा काढणे",
     "tracing-shapes": "आकार काढणे",
     "tracing-letters": "अक्षर लिहिणे",
-    "tracing-numbers": "संख्या लिहिणे"
+    "tracing-numbers": "संख्या लिहिणे",
+    "rhyming-words": "यमक जुळणारे शब्द",
+    "syllable-awareness": "शब्दांचे अक्षरगण",
+    "story-sequencing": "कथेचा क्रम",
+    "open-writing": "मुक्त लेखन"
   },
   "badges": {
     "alphabet": "अक्षर शोधक",

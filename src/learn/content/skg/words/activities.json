@@ -761,6 +761,162 @@
           "image": "📚"
         }
       ]
+    },
+    {
+      "id": "skg-literacy-rhyme",
+      "type": "IMAGE_CHOICE",
+      "subjectId": "words",
+      "skill": "rhyming-words",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-literacy-rhyme",
+      "options": [
+        {
+          "id": "kite",
+          "label": "kite",
+          "image": "🪁"
+        },
+        {
+          "id": "leaf",
+          "label": "leaf",
+          "image": "🍃"
+        },
+        {
+          "id": "moon",
+          "label": "moon",
+          "image": "🌙"
+        }
+      ],
+      "answer": "kite"
+    },
+    {
+      "id": "skg-literacy-syllables",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "words",
+      "skill": "syllable-awareness",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-literacy-syllables",
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "3"
+    },
+    {
+      "id": "skg-literacy-story-order",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "words",
+      "skill": "story-sequencing",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-literacy-story-order",
+      "items": [
+        {
+          "id": "soil",
+          "label": "Fill a pot with soil",
+          "image": "🪴"
+        },
+        {
+          "id": "seed",
+          "label": "Plant a seed",
+          "image": "🌰"
+        },
+        {
+          "id": "water",
+          "label": "Water the soil",
+          "image": "💧"
+        },
+        {
+          "id": "sprout",
+          "label": "Watch a sprout grow",
+          "image": "🌱"
+        }
+      ],
+      "showLabelsInSlots": true
+    },
+    {
+      "id": "skg-literacy-build-word-1",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-literacy-build-word-1",
+      "word": "FROG",
+      "tiles": [
+        "F",
+        "R",
+        "O",
+        "G",
+        "L",
+        "A"
+      ]
+    },
+    {
+      "id": "skg-literacy-build-word-2",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-literacy-build-word-2",
+      "word": "STOP",
+      "tiles": [
+        "S",
+        "T",
+        "O",
+        "P",
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "skg-literacy-build-sentence",
+      "type": "SEQUENCE_ORDER",
+      "subjectId": "words",
+      "skill": "sentence-order",
+      "ageGroup": "skg",
+      "difficulty": 2,
+      "instructionKey": "skg-literacy-build-sentence",
+      "items": [
+        {
+          "id": "word-0",
+          "label": "The",
+          "image": "🔤"
+        },
+        {
+          "id": "word-1",
+          "label": "little",
+          "image": "🔤"
+        },
+        {
+          "id": "word-2",
+          "label": "dog",
+          "image": "🔤"
+        },
+        {
+          "id": "word-3",
+          "label": "can",
+          "image": "🔤"
+        },
+        {
+          "id": "word-4",
+          "label": "run.",
+          "image": "🔤"
+        }
+      ],
+      "showLabelsInSlots": true
     }
   ]
 }

@@ -32,7 +32,8 @@ export type ActivityType =
   | 'TEN_FRAME'
   | 'MEMORY_MATCH'
   | 'SPATIAL_PUZZLE'
-  | 'DRAWING';
+  | 'DRAWING'
+  | 'OPEN_WRITING';
 
 export type ShapeKind = 'circle' | 'square' | 'triangle' | 'rectangle' | 'oval';
 
@@ -154,6 +155,7 @@ export interface SortCategoryContent {
 export interface SequenceOrderContent {
   items: Array<{ id: string; label: string; image: string }>;
   choices?: Array<{ id: string; label: string; image: string }>;
+  showLabelsInSlots?: boolean;
 }
 
 export interface TenFrameContent {
@@ -175,6 +177,10 @@ export interface SpatialPuzzleContent {
 
 export interface DrawingContent {
   palette: string[];
+}
+
+export interface OpenWritingContent {
+  maxLength: number;
 }
 
 export interface PatternCompleteContent {
@@ -213,7 +219,8 @@ export type Activity =
   | (ActivityBase & { type: 'TEN_FRAME'; content: TenFrameContent })
   | (ActivityBase & { type: 'MEMORY_MATCH'; content: MemoryMatchContent })
   | (ActivityBase & { type: 'SPATIAL_PUZZLE'; content: SpatialPuzzleContent })
-  | (ActivityBase & { type: 'DRAWING'; content: DrawingContent });
+  | (ActivityBase & { type: 'DRAWING'; content: DrawingContent })
+  | (ActivityBase & { type: 'OPEN_WRITING'; content: OpenWritingContent });
 
 export interface SessionResult {
   subjectId: import('../curriculum/subjects').SubjectId;

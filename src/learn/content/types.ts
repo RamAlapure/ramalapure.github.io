@@ -155,6 +155,7 @@ export interface SortCategoryAuthoring extends ActivityAuthoringBase {
 export interface SequenceOrderAuthoring extends ActivityAuthoringBase {
   type: 'SEQUENCE_ORDER';
   items: Array<{ id: string; label: string; image: string }>;
+  showLabelsInSlots?: boolean;
 }
 
 export interface TenFrameAuthoring extends ActivityAuthoringBase {
@@ -181,6 +182,11 @@ export interface SpatialPuzzleAuthoring extends ActivityAuthoringBase {
 export interface DrawingAuthoring extends ActivityAuthoringBase {
   type: 'DRAWING';
   palette: string[];
+}
+
+export interface OpenWritingAuthoring extends ActivityAuthoringBase {
+  type: 'OPEN_WRITING';
+  maxLength?: number;
 }
 
 export interface PatternCompleteAuthoring extends ActivityAuthoringBase {
@@ -222,7 +228,8 @@ export type ActivityAuthoring =
   | TenFrameAuthoring
   | MemoryMatchAuthoring
   | SpatialPuzzleAuthoring
-  | DrawingAuthoring;
+  | DrawingAuthoring
+  | OpenWritingAuthoring;
 
 export interface SubjectActivityPack {
   ageGroup: string;

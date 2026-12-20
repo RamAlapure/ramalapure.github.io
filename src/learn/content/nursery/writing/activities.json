@@ -149,6 +149,16 @@
       "instructionKey": "writing-number-5",
       "patternId": "number-5",
       "displayLabel": "5"
+    },
+    {
+      "id": "nursery-literacy-open-writing",
+      "type": "OPEN_WRITING",
+      "subjectId": "writing",
+      "skill": "open-writing",
+      "ageGroup": "nursery",
+      "difficulty": 2,
+      "instructionKey": "nursery-literacy-open-writing",
+      "maxLength": 500
     }
   ]
 }

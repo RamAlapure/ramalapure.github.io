@@ -36,8 +36,11 @@ function inferStrand(skill, subjectId) {
   if (
     skill.includes('letter') ||
     skill.includes('phonics') ||
+    skill.includes('rhyme') ||
+    skill.includes('syllable') ||
     skill.includes('word') ||
     skill.includes('reading') ||
+    skill.includes('story-sequencing') ||
     skill.includes('sight') ||
     skill.includes('grammar') ||
     skill.includes('sentence') ||
@@ -97,10 +100,17 @@ function inferDomain(skill, strand) {
     return 'Number Sense';
   }
   if (strand === 'literacy') {
+    if (skill.includes('rhyme') || skill.includes('syllable')) return 'Phonological Awareness';
     if (skill.includes('phonics') || skill.includes('sound') || skill.includes('vowel') || skill.includes('cvc')) {
       return 'Phonics';
     }
-    if (skill.includes('reading') || skill.includes('comprehension') || skill.includes('inference') || skill.includes('sentence')) {
+    if (
+      skill.includes('reading') ||
+      skill.includes('comprehension') ||
+      skill.includes('inference') ||
+      skill.includes('sentence') ||
+      skill.includes('story-sequencing')
+    ) {
       return 'Reading';
     }
     return 'Literacy';

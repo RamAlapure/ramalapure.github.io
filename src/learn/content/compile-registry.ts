@@ -15,6 +15,7 @@ import {
   multipleChoice,
   numberLine,
   oddOneOut,
+  openWriting,
   patternComplete,
   placeValue,
   readComprehend,
@@ -354,6 +355,7 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.items,
       def.difficulty ?? 1,
       level,
+      def.showLabelsInSlots ?? false,
     );
   },
   PATTERN_COMPLETE(definition, level) {
@@ -427,6 +429,18 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.skill,
       def.instruction!,
       def.palette,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  OPEN_WRITING(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'OPEN_WRITING' }>;
+    return openWriting(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.maxLength ?? 500,
       def.difficulty ?? 1,
       level,
     );

@@ -13,6 +13,7 @@ import type {
   MemoryMatchContent,
   MultipleChoiceContent,
   NumberLineContent,
+  OpenWritingContent,
   OddOneOutContent,
   PatternCompleteContent,
   PlaceValueContent,
@@ -470,8 +471,9 @@ export function sequenceOrder(
   items: SequenceOrderContent['items'],
   difficulty = 1,
   level: LevelId = 'nursery',
+  showLabelsInSlots = false,
 ): Activity {
-  const content: SequenceOrderContent = { items, choices: shuffle(items) };
+  const content: SequenceOrderContent = { items, choices: shuffle(items), showLabelsInSlots };
   return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'SEQUENCE_ORDER', content };
 }
 
@@ -535,6 +537,19 @@ export function drawing(
 ): Activity {
   const content: DrawingContent = { palette };
   return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'DRAWING', content };
+}
+
+export function openWriting(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  maxLength = 500,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: OpenWritingContent = { maxLength };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'OPEN_WRITING', content };
 }
 
 export function patternComplete(

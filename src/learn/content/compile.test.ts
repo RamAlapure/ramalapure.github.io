@@ -50,6 +50,7 @@ describe('compileActivity', () => {
         skill: 'sequence',
         instructionKey: 'test-sequence',
         instruction: 'Put these in order.',
+        showLabelsInSlots: true,
         items: [
           { id: 'first', label: 'First', image: '1' },
           { id: 'second', label: 'Second', image: '2' },
@@ -100,6 +101,14 @@ describe('compileActivity', () => {
         instruction: 'Draw a picture.',
         palette: ['#000000', '#ffffff'],
       },
+      {
+        id: 'test-open-writing',
+        type: 'OPEN_WRITING',
+        subjectId: 'writing',
+        skill: 'open-writing',
+        instructionKey: 'test-open-writing',
+        instruction: 'Write a sentence.',
+      },
     ];
 
     const activities = definitions.map((definition) => compileActivity(definition));
@@ -109,14 +118,18 @@ describe('compileActivity', () => {
       'MEMORY_MATCH',
       'SPATIAL_PUZZLE',
       'DRAWING',
+      'OPEN_WRITING',
     ]);
 
     const sequence = activities[0];
-    expect(sequence.type === 'SEQUENCE_ORDER' && sequence.content.choices.map(({ id }) => id).sort())
+    expect(sequence.type === 'SEQUENCE_ORDER' && sequence.content.choices?.map(({ id }) => id).sort())
       .toEqual(['first', 'second']);
+    expect(sequence.type === 'SEQUENCE_ORDER' && sequence.content.showLabelsInSlots).toBe(true);
     const puzzle = activities[3];
     expect(puzzle.type === 'SPATIAL_PUZZLE' && puzzle.content.choices.find(({ correct }) => correct)?.id)
       .toBe('red');
+    const writing = activities[5];
+    expect(writing.type === 'OPEN_WRITING' && writing.content.maxLength).toBe(500);
   });
 
   it('preserves outcomeCode on grade1 activities', () => {

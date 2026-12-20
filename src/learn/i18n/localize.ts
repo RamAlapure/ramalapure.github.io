@@ -267,6 +267,7 @@ function localizeDefinition(
     case 'MEMORY_MATCH':
     case 'SPATIAL_PUZZLE':
     case 'DRAWING':
+    case 'OPEN_WRITING':
       return { ...definition, instruction };
     case 'BEGINNING_SOUND':
       return localizeImageChoice(definition, language, instruction);

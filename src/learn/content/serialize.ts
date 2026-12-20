@@ -57,6 +57,7 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         ...base,
         type: 'SEQUENCE_ORDER',
         items: activity.content.items,
+        showLabelsInSlots: activity.content.showLabelsInSlots,
       };
     case 'TEN_FRAME':
       return {
@@ -87,6 +88,12 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         ...base,
         type: 'DRAWING',
         palette: activity.content.palette,
+      };
+    case 'OPEN_WRITING':
+      return {
+        ...base,
+        type: 'OPEN_WRITING',
+        maxLength: activity.content.maxLength,
       };
     case 'COLOR_SELECTION':
       return {
