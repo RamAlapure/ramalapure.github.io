@@ -2374,11 +2374,11 @@
         },
         {
           "id": "left",
-          "label": "52 is greater"
+          "label": "Left number is greater"
         },
         {
           "id": "right",
-          "label": "52 is greater"
+          "label": "Right number is greater"
         }
       ],
       "answer": "equal"

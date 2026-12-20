@@ -154,7 +154,7 @@
           "image": "🍎🍎🍎🍎🍎"
         },
         {
-          "id": "same",
+          "id": "some",
           "label": "3 apples",
           "image": "🍎🍎🍎"
         }
@@ -374,7 +374,7 @@
           "image": "⭐⭐⭐⭐⭐"
         },
         {
-          "id": "same",
+          "id": "some",
           "label": "Some stars",
           "image": "⭐⭐⭐⭐"
         }
@@ -401,9 +401,9 @@
           "image": "⚽⚽⚽⚽"
         },
         {
-          "id": "same",
+          "id": "some",
           "label": "Some balls",
-          "image": "⚽⚽⚽⚽"
+          "image": "⚽⚽⚽"
         }
       ],
       "answer": "more"
@@ -428,9 +428,9 @@
           "image": "🌸🌸🌸🌸🌸🌸"
         },
         {
-          "id": "same",
+          "id": "some",
           "label": "Some flowers",
-          "image": "🌸🌸🌸🌸🌸🌸"
+          "image": "🌸🌸🌸🌸"
         }
       ],
       "answer": "more"
@@ -455,7 +455,7 @@
           "image": "🐟🐟🐟🐟🐟"
         },
         {
-          "id": "same",
+          "id": "some",
           "label": "Some fish",
           "image": "🐟🐟"
         }
@@ -482,9 +482,9 @@
           "image": "🍪🍪🍪🍪"
         },
         {
-          "id": "same",
+          "id": "some",
           "label": "Some cookies",
-          "image": "🍪🍪🍪🍪"
+          "image": "🍪🍪🍪"
         }
       ],
       "answer": "more"

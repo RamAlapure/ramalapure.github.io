@@ -75,6 +75,24 @@ function localizeMultipleChoice(
     };
   }
 
+  if (definition.subjectId === 'math' && definition.skill === 'compare-numbers') {
+    return {
+      ...definition,
+      instruction,
+      options: definition.options.map((option) => ({
+        ...option,
+        label:
+          option.id === 'same' || option.id === 'equal'
+            ? translateActivity(language, 'compare-choice-equal')
+            : option.id === 'left'
+              ? translateActivity(language, 'compare-choice-left-greater')
+              : option.id === 'right'
+                ? translateActivity(language, 'compare-choice-right-greater')
+                : digitLabel(option.label, language),
+      })),
+    };
+  }
+
   if (definition.subjectId === 'numbers' && definition.skill === 'number-sequence') {
     return {
       ...definition,
