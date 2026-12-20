@@ -21,7 +21,7 @@ export function compileTracePath(authoring: TracePathAuthoring): TracePath {
   }
 
   return pathFromSegments(
-    authoring.id as TracePath['id'],
+    authoring.id,
     authoring.label,
     segments,
     tolerance,

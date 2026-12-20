@@ -10,7 +10,7 @@ const DEVANAGARI_LETTERS: Record<string, string> = {
   f: 'फ',
   g: 'ग',
   h: 'ह',
-  i: 'ई',
+  i: 'इ',
   j: 'ज',
 };
 
@@ -55,26 +55,4 @@ export function letterFromActivityKey(instructionKey: string): string | null {
 export function numberFromWritingKey(instructionKey: string): string | null {
   const match = instructionKey.match(/writing-number-(\d+)$/);
   return match?.[1] ?? null;
-}
-
-export function tracePatternIdForLetter(
-  latin: string,
-  language: LearnLanguage,
-): `letter-${string}` | `devanagari-${string}` {
-  const key = latin.toLowerCase();
-  if (language === 'en') {
-    return `letter-${key}`;
-  }
-  return `devanagari-${key}`;
-}
-
-export function tracePatternIdForNumber(
-  digit: string,
-  language: LearnLanguage,
-): `number-${string}` | `devanagari-${string}` {
-  const key = digit.toLowerCase();
-  if (language === 'en') {
-    return `number-${key}`;
-  }
-  return `devanagari-${key}`;
 }

@@ -9,13 +9,27 @@ interface DrawingRendererProps {
   onComplete: OnActivityComplete;
 }
 
+type DrawingTool = 'pen' | 'circle' | 'square' | 'triangle';
+
 interface DrawingStroke {
   color: string;
   points: Array<{ x: number; y: number }>;
 }
 
+interface DrawingShape {
+  color: string;
+  shape: Exclude<DrawingTool, 'pen'>;
+  x: number;
+  y: number;
+}
+
+type DrawingMark =
+  | { kind: 'stroke'; stroke: DrawingStroke }
+  | { kind: 'shape'; shape: DrawingShape };
+
 const VIEW_WIDTH = 1000;
 const VIEW_HEIGHT = 500;
+const SHAPE_SIZE = 52;
 
 function pointFromEvent(event: PointerEvent<SVGSVGElement>) {
   const bounds = event.currentTarget.getBoundingClientRect();
@@ -32,26 +46,40 @@ function pathForPoints(points: DrawingStroke['points']): string {
 export function DrawingRenderer({ activity, onComplete }: DrawingRendererProps) {
   const { tUi } = useLearnI18n();
   const [color, setColor] = useState(activity.content.palette[0]);
-  const [strokes, setStrokes] = useState<DrawingStroke[]>([]);
+  const [tool, setTool] = useState<DrawingTool>('pen');
+  const [marks, setMarks] = useState<DrawingMark[]>([]);
   const [keyboardPoint, setKeyboardPoint] = useState({ x: VIEW_WIDTH / 2, y: VIEW_HEIGHT / 2 });
   const drawingRef = useRef(false);
 
   function startStroke(event: PointerEvent<SVGSVGElement>) {
     if (event.button !== 0) return;
+    const point = pointFromEvent(event);
+    if (tool !== 'pen') {
+      setMarks((current) => [
+        ...current,
+        { kind: 'shape', shape: { color, shape: tool, x: point.x, y: point.y } },
+      ]);
+      return;
+    }
+
     event.currentTarget.setPointerCapture(event.pointerId);
     drawingRef.current = true;
-    setStrokes((current) => [...current, { color, points: [pointFromEvent(event)] }]);
+    setMarks((current) => [
+      ...current,
+      { kind: 'stroke', stroke: { color, points: [point] } },
+    ]);
   }
 
   function continueStroke(event: PointerEvent<SVGSVGElement>) {
     if (!drawingRef.current) return;
     const point = pointFromEvent(event);
-    setStrokes((current) => {
-      if (current.length === 0) return current;
-      const next = [...current];
-      const last = next[next.length - 1];
-      next[next.length - 1] = { ...last, points: [...last.points, point] };
-      return next;
+    setMarks((current) => {
+      const last = current.at(-1);
+      if (!last || last.kind !== 'stroke') return current;
+      return [
+        ...current.slice(0, -1),
+        { kind: 'stroke', stroke: { ...last.stroke, points: [...last.stroke.points, point] } },
+      ];
     });
   }
 
@@ -77,12 +105,36 @@ export function DrawingRenderer({ activity, onComplete }: DrawingRendererProps) 
     }
     if (event.key === ' ' || event.key === 'Enter') {
       event.preventDefault();
-      setStrokes((current) => [...current, { color, points: [keyboardPoint] }]);
+      if (tool === 'pen') {
+        setMarks((current) => [
+          ...current,
+          { kind: 'stroke', stroke: { color, points: [keyboardPoint] } },
+        ]);
+      } else {
+        setMarks((current) => [
+          ...current,
+          { kind: 'shape', shape: { color, shape: tool, ...keyboardPoint } },
+        ]);
+      }
     }
   }
 
   return (
     <div className="learn-drawing">
+      <div className="learn-drawing-tools" role="group" aria-label={tUi('drawing.tools')}>
+        {(['pen', 'circle', 'square', 'triangle'] as const).map((drawingTool) => (
+          <button
+            key={drawingTool}
+            type="button"
+            className={`learn-drawing-tool ${tool === drawingTool ? 'is-selected' : ''}`.trim()}
+            aria-pressed={tool === drawingTool}
+            onClick={() => setTool(drawingTool)}
+          >
+            {tUi(`drawing.tool.${drawingTool}`)}
+          </button>
+        ))}
+      </div>
+      <p className="learn-drawing-note">{tUi('drawing.toolsHint')}</p>
       <div className="learn-drawing-palette" role="group" aria-label={tUi('drawing.palette')}>
         {activity.content.palette.map((paletteColor, index) => (
           <button
@@ -110,27 +162,69 @@ export function DrawingRenderer({ activity, onComplete }: DrawingRendererProps) 
         onPointerCancel={endStroke}
       >
         <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} fill="white" />
-        {strokes.map((stroke, index) => (
-          stroke.points.length === 1 ? (
-            <circle
+        {marks.map((mark, index) => {
+          if (mark.kind === 'stroke') {
+            const { stroke } = mark;
+            return stroke.points.length === 1 ? (
+              <circle
+                key={index}
+                cx={stroke.points[0].x}
+                cy={stroke.points[0].y}
+                r="9"
+                fill={stroke.color}
+              />
+            ) : (
+              <path
+                key={index}
+                d={pathForPoints(stroke.points)}
+                fill="none"
+                stroke={stroke.color}
+                strokeWidth="18"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            );
+          }
+
+          const { shape } = mark;
+          if (shape.shape === 'circle') {
+            return (
+              <circle
+                key={index}
+                cx={shape.x}
+                cy={shape.y}
+                r={SHAPE_SIZE}
+                fill="none"
+                stroke={shape.color}
+                strokeWidth="16"
+              />
+            );
+          }
+          if (shape.shape === 'square') {
+            return (
+              <rect
+                key={index}
+                x={shape.x - SHAPE_SIZE}
+                y={shape.y - SHAPE_SIZE}
+                width={SHAPE_SIZE * 2}
+                height={SHAPE_SIZE * 2}
+                fill="none"
+                stroke={shape.color}
+                strokeWidth="16"
+              />
+            );
+          }
+          return (
+            <polygon
               key={index}
-              cx={stroke.points[0].x}
-              cy={stroke.points[0].y}
-              r="9"
-              fill={stroke.color}
-            />
-          ) : (
-            <path
-              key={index}
-              d={pathForPoints(stroke.points)}
+              points={`${shape.x},${shape.y - SHAPE_SIZE} ${shape.x + SHAPE_SIZE},${shape.y + SHAPE_SIZE} ${shape.x - SHAPE_SIZE},${shape.y + SHAPE_SIZE}`}
               fill="none"
-              stroke={stroke.color}
-              strokeWidth="18"
-              strokeLinecap="round"
+              stroke={shape.color}
+              strokeWidth="16"
               strokeLinejoin="round"
             />
-          )
-        ))}
+          );
+        })}
         <circle className="learn-drawing-cursor" cx={keyboardPoint.x} cy={keyboardPoint.y} r="12" />
       </svg>
       <p className="learn-drawing-note">{tUi('drawing.keyboard')}</p>
@@ -139,16 +233,16 @@ export function DrawingRenderer({ activity, onComplete }: DrawingRendererProps) 
         <button
           type="button"
           className="learn-btn learn-btn-secondary"
-          onClick={() => setStrokes((current) => current.slice(0, -1))}
-          disabled={strokes.length === 0}
+          onClick={() => setMarks((current) => current.slice(0, -1))}
+          disabled={marks.length === 0}
         >
           {tUi('drawing.undo')}
         </button>
         <button
           type="button"
           className="learn-btn learn-btn-secondary"
-          onClick={() => setStrokes([])}
-          disabled={strokes.length === 0}
+          onClick={() => setMarks([])}
+          disabled={marks.length === 0}
         >
           {tUi('drawing.clear')}
         </button>
@@ -156,7 +250,7 @@ export function DrawingRenderer({ activity, onComplete }: DrawingRendererProps) 
           type="button"
           className="learn-btn"
           onClick={() => onComplete(unassessedCompletion())}
-          disabled={strokes.length === 0}
+          disabled={marks.length === 0}
         >
           {tUi('drawing.done')}
         </button>

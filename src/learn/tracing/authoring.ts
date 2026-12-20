@@ -1,8 +1,8 @@
-import type { TracePoint } from './types';
+import type { TracePatternId, TracePoint } from './types';
 
 /** Authoring definition for a trace pattern — SVG strokes or pre-sampled segments. */
 export interface TracePathAuthoring {
-  id: string;
+  id: TracePatternId;
   label: string;
   tolerance?: number;
   multiStroke?: boolean;

@@ -34,18 +34,8 @@ export const letterGlyphsDevanagari: TracePathAuthoring[] = [
     tolerance: 0.16,
     multiStroke: true,
     strokes: [
-      'M 28 24 Q 50 8 72 24',
-      'M 24 40 Q 16 62 40 76 Q 72 90 80 58 Q 78 42 58 38',
-    ],
-  },
-  {
-    id: 'devanagari-i',
-    label: 'ई',
-    tolerance: 0.16,
-    multiStroke: true,
-    strokes: [
-      'M 24 40 Q 16 62 40 76 Q 72 90 80 58 Q 78 42 58 38',
-      'M 26 18 Q 56 4 84 20 L 90 12',
+      'M 22 20 H 78',
+      'M 38 20 V 54 Q 38 72 54 78 Q 70 84 78 70 Q 82 60 68 52',
     ],
   },
   {
@@ -54,23 +44,13 @@ export const letterGlyphsDevanagari: TracePathAuthoring[] = [
     tolerance: 0.16,
     multiStroke: true,
     strokes: [
-      'M 24 40 Q 16 62 40 76 Q 72 90 80 58 Q 78 42 58 38',
-      'M 26 18 Q 56 4 84 20 L 90 12',
+      'M 22 20 H 78',
+      'M 38 20 V 54 Q 38 72 54 78 Q 70 84 78 70 Q 82 60 68 52',
+      'M 58 20 Q 62 7 76 8 Q 86 8 84 20',
     ],
   },
   {
     id: 'devanagari-ka',
-    label: 'क',
-    tolerance: 0.16,
-    multiStroke: true,
-    strokes: [
-      'M 14 20 H 86',
-      'M 38 20 V 84',
-      'M 38 40 Q 80 26 78 54 Q 76 78 42 82',
-    ],
-  },
-  {
-    id: 'devanagari-c',
     label: 'क',
     tolerance: 0.16,
     multiStroke: true,
@@ -92,29 +72,7 @@ export const letterGlyphsDevanagari: TracePathAuthoring[] = [
     ],
   },
   {
-    id: 'devanagari-g',
-    label: 'ग',
-    tolerance: 0.16,
-    multiStroke: true,
-    strokes: [
-      'M 14 20 H 86',
-      'M 34 20 V 84',
-      'M 34 20 H 78 Q 82 38 50 46',
-    ],
-  },
-  {
     id: 'devanagari-ja',
-    label: 'ज',
-    tolerance: 0.16,
-    multiStroke: true,
-    strokes: [
-      'M 14 20 H 86',
-      'M 36 20 V 84',
-      'M 36 50 H 74 Q 86 52 80 74 Q 74 86 52 84',
-    ],
-  },
-  {
-    id: 'devanagari-j',
     label: 'ज',
     tolerance: 0.16,
     multiStroke: true,
@@ -136,29 +94,7 @@ export const letterGlyphsDevanagari: TracePathAuthoring[] = [
     ],
   },
   {
-    id: 'devanagari-d',
-    label: 'द',
-    tolerance: 0.16,
-    multiStroke: true,
-    strokes: [
-      'M 26 30 Q 50 10 78 32',
-      'M 50 30 V 84',
-      'M 50 84 Q 22 70 26 44',
-    ],
-  },
-  {
     id: 'devanagari-ba',
-    label: 'ब',
-    tolerance: 0.16,
-    multiStroke: true,
-    strokes: [
-      'M 14 20 H 86',
-      'M 34 20 V 84',
-      'M 34 30 Q 82 38 34 56 Q 84 68 34 84',
-    ],
-  },
-  {
-    id: 'devanagari-b',
     label: 'ब',
     tolerance: 0.16,
     multiStroke: true,
@@ -181,30 +117,7 @@ export const letterGlyphsDevanagari: TracePathAuthoring[] = [
     ],
   },
   {
-    id: 'devanagari-f',
-    label: 'फ',
-    tolerance: 0.16,
-    multiStroke: true,
-    strokes: [
-      'M 14 20 H 86',
-      'M 38 20 V 84',
-      'M 38 22 Q 80 32 38 52',
-      'M 56 10 H 72',
-    ],
-  },
-  {
     id: 'devanagari-ha',
-    label: 'ह',
-    tolerance: 0.16,
-    multiStroke: true,
-    strokes: [
-      'M 14 20 H 86',
-      'M 32 20 V 84',
-      'M 32 48 Q 64 24 80 50 V 84',
-    ],
-  },
-  {
-    id: 'devanagari-h',
     label: 'ह',
     tolerance: 0.16,
     multiStroke: true,

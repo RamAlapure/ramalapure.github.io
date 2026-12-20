@@ -254,7 +254,7 @@ const ALPHABET_PICTURES_HI: Record<string, PictureActivitySet> = {
   'alphabet-picture-i': {
     answer: 'correct',
     options: [
-      { id: 'correct', label: 'ईडली', image: '🍚' },
+      { id: 'correct', label: 'इडली', image: '🍚' },
       { id: 'wrong-1', label: 'शेर', image: '🦁' },
       { id: 'wrong-0', label: 'पतंग', image: '🪁' },
     ],
@@ -337,7 +337,7 @@ const ALPHABET_PICTURES_MR: Record<string, PictureActivitySet> = {
   'alphabet-picture-i': {
     answer: 'correct',
     options: [
-      { id: 'correct', label: 'ईडली', image: '🍚' },
+      { id: 'correct', label: 'इडली', image: '🍚' },
       { id: 'wrong-1', label: 'सिंह', image: '🦁' },
       { id: 'wrong-0', label: 'पतंग', image: '🪁' },
     ],

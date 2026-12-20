@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateTrace } from './evaluate';
+import { evaluateGlyphOutline, evaluateTrace } from './evaluate';
 import { getTracePath } from './paths';
 import { linePoints, pathFromSegments } from './geometry';
 
@@ -43,5 +43,26 @@ describe('evaluateTrace', () => {
     const result = evaluateTrace(drawn, path);
     expect(result.passed).toBe(false);
     expect(result.startedNearGuide).toBe(false);
+  });
+});
+
+describe('evaluateGlyphOutline', () => {
+  const outline = Array.from({ length: 25 }, (_, index) => ({
+    x: 0.1 + (index / 24) * 0.8,
+    y: 0.5,
+  }));
+
+  it('accepts a trace that follows and covers a glyph outline', () => {
+    const result = evaluateGlyphOutline(outline, outline);
+    expect(result.passed).toBe(true);
+    expect(result.coverage).toBe(1);
+  });
+
+  it('rejects a trace that misses the glyph outline', () => {
+    const drawn = Array.from({ length: 25 }, (_, index) => ({
+      x: 0.1 + (index / 24) * 0.8,
+      y: 0.2,
+    }));
+    expect(evaluateGlyphOutline(drawn, outline).passed).toBe(false);
   });
 });

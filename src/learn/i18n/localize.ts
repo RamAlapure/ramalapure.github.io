@@ -4,11 +4,8 @@ import {
   letterFromActivityKey,
   letterLabel,
   numberFromWritingKey,
-  tracePatternIdForLetter,
-  tracePatternIdForNumber,
   usesIndicScript,
 } from './letters';
-import type {TracePatternId} from '../tracing/types';
 import {translateActivity} from './translate';
 import type {LearnLanguage} from './types';
 import {
@@ -203,21 +200,15 @@ function localizeTracing(
   language: LearnLanguage,
   instruction: string,
 ): ActivityAuthoring {
-  let patternId = definition.patternId;
+  const patternId = definition.patternId;
   let displayLabel = definition.displayLabel;
 
   if (definition.patternId.startsWith('letter-')) {
     const latin = definition.patternId.replace('letter-', '');
-    displayLabel = letterLabel(latin, language);
-    if (usesIndicScript(language)) {
-      patternId = tracePatternIdForLetter(latin, language) as TracePatternId;
-    }
+    displayLabel ??= latin.toUpperCase();
   } else if (definition.patternId.startsWith('number-')) {
     const digit = definition.patternId.replace('number-', '');
-    displayLabel = digitLabel(digit, language);
-    if (usesIndicScript(language)) {
-      patternId = tracePatternIdForNumber(digit, language) as TracePatternId;
-    }
+    displayLabel ??= digit;
   }
 
   return {

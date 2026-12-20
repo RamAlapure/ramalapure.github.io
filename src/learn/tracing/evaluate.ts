@@ -98,8 +98,50 @@ export interface TraceEvaluation {
   stayedOnPath: boolean;
 }
 
+export interface GlyphOutlineEvaluation extends TraceEvaluation {
+  coverage: number;
+}
+
 const MIN_DRAWN_POINTS = 12;
 const SAMPLE_STEP = 3;
+
+export function evaluateGlyphOutline(
+  drawn: TracePoint[],
+  outline: TracePoint[],
+  tolerance = 0.045,
+): GlyphOutlineEvaluation {
+  if (drawn.length < MIN_DRAWN_POINTS || outline.length === 0) {
+    return {
+      passed: false,
+      startedNearGuide: false,
+      endedNearGuide: false,
+      stayedOnPath: false,
+      coverage: 0,
+    };
+  }
+
+  const sampledDrawn = drawn.filter(
+    (_, index) => index % SAMPLE_STEP === 0 || index === drawn.length - 1,
+  );
+  const closeToOutline = (point: TracePoint) =>
+    outline.some((outlinePoint) => distance(point, outlinePoint) <= tolerance);
+  const closeToDrawing = (point: TracePoint) =>
+    sampledDrawn.some((drawnPoint) => distance(point, drawnPoint) <= tolerance);
+  const onOutlineRatio =
+    sampledDrawn.filter(closeToOutline).length / sampledDrawn.length;
+  const coverage = outline.filter(closeToDrawing).length / outline.length;
+  const startedNearGuide = closeToOutline(sampledDrawn[0]);
+  const endedNearGuide = closeToOutline(sampledDrawn[sampledDrawn.length - 1]);
+  const stayedOnPath = onOutlineRatio >= 0.78 && coverage >= 0.55;
+
+  return {
+    passed: startedNearGuide && onOutlineRatio >= 0.78 && coverage >= 0.55,
+    startedNearGuide,
+    endedNearGuide,
+    stayedOnPath,
+    coverage,
+  };
+}
 
 export function evaluateTrace(drawn: TracePoint[], path: TracePath): TraceEvaluation {
   if (drawn.length < MIN_DRAWN_POINTS) {

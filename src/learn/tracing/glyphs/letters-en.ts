@@ -29,8 +29,8 @@ export const letterGlyphsEn: TracePathAuthoring[] = [
     label: 'D',
     tolerance: 0.15,
     multiStroke: true,
-    strokes: ['M 62 20 L 62 82', 'M 62 25 Q 28 30 28 50 Q 28 70 62 75'],
-    pointCount: 16,
+    strokes: ['M 32 20 L 32 82', 'M 32 20 C 66 20 78 32 78 51 C 78 70 66 82 32 82'],
+    pointCount: 22,
   },
   {
     id: 'letter-e',
@@ -69,8 +69,8 @@ export const letterGlyphsEn: TracePathAuthoring[] = [
     label: 'I',
     tolerance: 0.12,
     multiStroke: true,
-    strokes: ['M 48 22 L 52 22', 'M 50 28 L 50 82'],
-    pointCount: 14,
+    strokes: ['M 32 22 L 68 22', 'M 50 22 L 50 78', 'M 32 78 L 68 78'],
+    pointCount: 12,
   },
   {
     id: 'letter-j',
@@ -151,7 +151,10 @@ export const letterGlyphsEn: TracePathAuthoring[] = [
     id: 'letter-s',
     label: 'S',
     tolerance: 0.14,
-    strokes: ['M 70 30 Q 30 30 30 50 Q 30 70 70 70'],
+    strokes: [
+      'M 70 28 C 58 20 34 22 28 38 C 20 56 34 58 51 62 C 69 66 78 70 72 82 C 65 96 40 86 28 78',
+    ],
+    pointCount: 32,
   },
   {
     id: 'letter-t',
