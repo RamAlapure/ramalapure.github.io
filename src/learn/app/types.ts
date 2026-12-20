@@ -53,8 +53,18 @@ export interface MultipleChoiceContent {
   choices: Array<{ id: string; label: string; correct: boolean }>;
 }
 
+export interface ImageChoiceLayout {
+  items: Array<{ symbol: string; x: number; y: number; scale?: number }>;
+}
+
 export interface ImageChoiceContent {
-  choices: Array<{ id: string; label: string; image: string; correct: boolean }>;
+  choices: Array<{
+    id: string;
+    label: string;
+    image: string;
+    correct: boolean;
+    layout?: ImageChoiceLayout;
+  }>;
 }
 
 export interface CountingContent {

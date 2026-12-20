@@ -1,5 +1,6 @@
 import type {
   ActivityType,
+  ImageChoiceLayout,
   MathMode,
   PlaceValueMode,
   ShapeKind,
@@ -34,7 +35,7 @@ export interface MultipleChoiceAuthoring extends ActivityAuthoringBase {
 
 export interface ImageChoiceAuthoring extends ActivityAuthoringBase {
   type: 'IMAGE_CHOICE';
-  options: Array<{ id: string; label: string; image: string }>;
+  options: Array<{ id: string; label: string; image: string; layout?: ImageChoiceLayout }>;
   answer: string;
 }
 

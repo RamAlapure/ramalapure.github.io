@@ -36,6 +36,7 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
           id: choice.id,
           label: choice.label,
           image: choice.image,
+          layout: choice.layout,
         })),
         answer: correctId(activity.content.choices),
       };

@@ -64,6 +64,20 @@ function localizeMultipleChoice(
   language: LearnLanguage,
   instruction: string,
 ): ActivityAuthoring {
+  if (definition.skill === 'spatial-language' && usesIndicScript(language)) {
+    return {
+      ...definition,
+      instruction,
+      options: definition.options.map((option) => ({
+        ...option,
+        label: vocabLabel(
+          option.label.charAt(0).toUpperCase() + option.label.slice(1),
+          language,
+        ),
+      })),
+    };
+  }
+
   if (definition.subjectId === 'alphabet' && definition.skill === 'letter-recognition') {
     return {
       ...definition,

@@ -7,6 +7,7 @@ import type {
   CountingContent,
   DrawingContent,
   ImageChoiceContent,
+  ImageChoiceLayout,
   LetterSoundContent,
   MatchingContent,
   MathMode,
@@ -80,7 +81,7 @@ export function imageChoice(
   subjectId: string,
   skill: string,
   instruction: string,
-  choices: Array<Choice & { image: string }>,
+  choices: Array<Choice & { image: string; layout?: ImageChoiceLayout }>,
   difficulty = 1,
   level: LevelId = 'nursery',
 ): Activity {

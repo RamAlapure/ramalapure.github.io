@@ -41,7 +41,28 @@ export function ImageChoiceRenderer({ activity, onComplete }: ImageChoiceRendere
               onClick={() => handleSelect(choice.id, choice.correct)}
               disabled={answered}
             >
-              <span className="learn-image-choice-symbol" aria-hidden="true">{choice.image}</span>
+              <span
+                className={`learn-image-choice-symbol ${choice.layout ? 'has-layout' : ''}`.trim()}
+                aria-hidden="true"
+              >
+                {choice.layout ? (
+                  <span className="learn-image-choice-layout">
+                    {choice.layout.items.map((item, index) => (
+                      <span
+                        key={`${choice.id}-${index}`}
+                        className="learn-image-choice-layout-item"
+                        style={{
+                          left: `${item.x}%`,
+                          top: `${item.y}%`,
+                          transform: `translate(-50%, -50%) scale(${item.scale ?? 1})`,
+                        }}
+                      >
+                        {item.symbol}
+                      </span>
+                    ))}
+                  </span>
+                ) : choice.image}
+              </span>
               <span className="learn-image-choice-label">{choice.label}</span>
             </button>
           );

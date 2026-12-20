@@ -73,6 +73,7 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
         id: option.id,
         label: option.label,
         image: option.image,
+        layout: option.layout,
         correct: option.id === def.answer,
       })),
       def.difficulty ?? 1,

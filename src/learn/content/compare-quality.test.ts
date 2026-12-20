@@ -4,6 +4,20 @@ import nurseryNumbers from './nursery/numbers/activities.json';
 import grade1Math from './grade1/math/activities.json';
 
 describe('comparison activity quality', () => {
+  it('does not repeat a visible choice label or image', () => {
+    const activities = [...nurseryGames.activities, ...nurseryNumbers.activities, ...grade1Math.activities];
+    for (const activity of activities) {
+      if (!('options' in activity)) continue;
+      const labels = activity.options.map(({ label }) => label);
+      expect(new Set(labels).size, `${activity.id} labels`).toBe(labels.length);
+
+      if (activity.type === 'IMAGE_CHOICE') {
+        const images = activity.options.map(({ image }) => image);
+        expect(new Set(images).size, `${activity.id} images`).toBe(images.length);
+      }
+    }
+  });
+
   it('uses a distinct quantity for every nursery image-choice option', () => {
     const activities = [...nurseryGames.activities, ...nurseryNumbers.activities];
     for (const activity of activities) {
