@@ -9,11 +9,21 @@ import { normalizeLevel } from '../curriculum/levels';
 import type { DifficultyMode, LearnPreferences, LearnStore } from './types';
 
 export const DEFAULT_DAILY_GOAL = 12;
-export const DEFAULT_SESSION_LENGTH = 4;
+export const MAX_DAILY_GOAL = 50;
+export const DEFAULT_SESSION_LENGTH = 7;
 export const SUBJECT_SCHEMA_VERSION = 3;
 
-export const SESSION_LENGTH_OPTIONS = [4, 6, 8] as const;
+export const SESSION_LENGTH_OPTIONS = [7, 10, 20] as const;
 export const DAILY_LIMIT_OPTIONS = [0, 15, 30] as const;
+
+function isSessionLength(value: number | undefined): value is (typeof SESSION_LENGTH_OPTIONS)[number] {
+  return SESSION_LENGTH_OPTIONS.some((option) => option === value);
+}
+
+function normalizeDailyGoal(value: number | undefined, fallback: number): number {
+  if (value === undefined || !Number.isFinite(value)) return fallback;
+  return Math.min(MAX_DAILY_GOAL, Math.max(1, Math.trunc(value)));
+}
 
 export function defaultLearnPreferences(level = 'nursery' as const): LearnPreferences {
   return {
@@ -39,8 +49,8 @@ export function migrateLearnPreferences(
 ): LearnPreferences {
   const defaults = defaultLearnPreferences(level);
   const merged: LearnPreferences = {
-    sessionLength: prefs.sessionLength ?? defaults.sessionLength,
-    dailyGoal: prefs.dailyGoal ?? defaults.dailyGoal,
+    sessionLength: isSessionLength(prefs.sessionLength) ? prefs.sessionLength : defaults.sessionLength,
+    dailyGoal: normalizeDailyGoal(prefs.dailyGoal, defaults.dailyGoal ?? DEFAULT_DAILY_GOAL),
     enabledSubjects: prefs.enabledSubjects ?? defaults.enabledSubjects,
     subjectSchemaVersion: prefs.subjectSchemaVersion ?? 0,
     difficultyMode: prefs.difficultyMode ?? defaults.difficultyMode,

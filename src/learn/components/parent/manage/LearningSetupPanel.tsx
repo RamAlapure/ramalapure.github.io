@@ -5,9 +5,12 @@ import { levelLabelKey, normalizeLevel } from '../../../curriculum/levels';
 import { getSubjectsForLevel } from '../../../curriculum/subjects';
 import { useLearnI18n } from '../../../context/LearnI18nContext';
 import {
+  DEFAULT_DAILY_GOAL,
+  DEFAULT_SESSION_LENGTH,
   DAILY_LIMIT_OPTIONS,
   getEnabledSubjects,
   getLearnPreferences,
+  MAX_DAILY_GOAL,
   SESSION_LENGTH_OPTIONS,
   SUBJECT_SCHEMA_VERSION,
 } from '../../../storage/preferences';
@@ -24,8 +27,8 @@ export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetup
   const levelLabel = tUi(levelLabelKey(level));
   const levelSubjects = getSubjectsForLevel(level);
   const current = getLearnPreferences(store);
-  const [sessionLength, setSessionLength] = useState(current.sessionLength ?? 4);
-  const [dailyGoal, setDailyGoal] = useState(current.dailyGoal ?? 12);
+  const [sessionLength, setSessionLength] = useState(current.sessionLength ?? DEFAULT_SESSION_LENGTH);
+  const [dailyGoal, setDailyGoal] = useState(current.dailyGoal ?? DEFAULT_DAILY_GOAL);
   const [difficultyMode, setDifficultyMode] = useState<DifficultyMode>(current.difficultyMode ?? 'adaptive');
   const [dailyLimitMinutes, setDailyLimitMinutes] = useState(current.dailyLimitMinutes ?? 0);
   const [enabledSubjects, setEnabledSubjects] = useState<SubjectId[]>(getEnabledSubjects(store));
@@ -33,8 +36,8 @@ export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetup
 
   useEffect(() => {
     const prefs = getLearnPreferences(store);
-    setSessionLength(prefs.sessionLength ?? 4);
-    setDailyGoal(prefs.dailyGoal ?? 12);
+    setSessionLength(prefs.sessionLength ?? DEFAULT_SESSION_LENGTH);
+    setDailyGoal(prefs.dailyGoal ?? DEFAULT_DAILY_GOAL);
     setDifficultyMode(prefs.difficultyMode ?? 'adaptive');
     setDailyLimitMinutes(prefs.dailyLimitMinutes ?? 0);
     setEnabledSubjects(getEnabledSubjects(store));
@@ -55,7 +58,7 @@ export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetup
   function save() {
     onUpdatePreferences({
       sessionLength,
-      dailyGoal: Math.max(1, Math.min(30, dailyGoal)),
+      dailyGoal: Math.max(1, Math.min(MAX_DAILY_GOAL, Math.trunc(dailyGoal))),
       difficultyMode,
       dailyLimitMinutes,
       enabledSubjects,
@@ -97,7 +100,7 @@ export function LearningSetupPanel({ store, onUpdatePreferences }: LearningSetup
             className="learn-text-input"
             type="number"
             min={1}
-            max={30}
+            max={MAX_DAILY_GOAL}
             value={dailyGoal}
             onChange={(event) => {
               setDailyGoal(Number(event.target.value));
