@@ -1588,6 +1588,7 @@
     "home.openParentHub": "Open parent hub",
     "settings.grownUpTitle": "Grown-up settings",
     "settings.grownUpHint": "Class and theme apply right away. Parent hub still needs a PIN.",
+    "settings.learner": "Learner",
     "settings.classLevel": "Class",
     "settings.englishOnlyLevel": "Learning activities for this class are in English for now.",
     "settings.englishOnlyContent": "App menus stay in your language, but activities for this class play in English.",

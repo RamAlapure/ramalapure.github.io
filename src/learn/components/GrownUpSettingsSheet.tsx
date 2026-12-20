@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
-import { applyPref, THEME_CHANGE_EVENT, type ResolvedTheme } from '../../scripts/theme';
+import { applyPref, THEME_CHANGE_EVENT, type ResolvedTheme } from '@/scripts/theme.ts';
 import { LEVELS, levelLabelKey, type LevelId } from '../curriculum/levels';
 import { useLearnI18n } from '../context/LearnI18nContext';
+import type { ProfileSummary } from '../storage/store';
+import { learnerAvatarEmoji } from '../storage/profile-avatar';
 
 interface GrownUpSettingsSheetProps {
   onOpenParentHub: () => void;
   onClose: () => void;
+  profiles: ProfileSummary[];
+  onSelectLearner: (profileId: string) => void;
   level?: LevelId;
   onLevelChange?: (level: LevelId) => void;
 }
@@ -17,6 +21,8 @@ function readResolvedTheme(): ResolvedTheme {
 export function GrownUpSettingsSheet({
   onOpenParentHub,
   onClose,
+  profiles,
+  onSelectLearner,
   level,
   onLevelChange,
 }: GrownUpSettingsSheetProps) {
@@ -56,6 +62,30 @@ export function GrownUpSettingsSheet({
           </button>
         </div>
         <p className="learn-subtitle">{tUi('settings.grownUpHint')}</p>
+
+        {profiles.length > 1 ? (
+          <div className="learn-grownup-field">
+            <span className="learn-field-label">{tUi('settings.learner')}</span>
+            <div className="learn-setting-chips" role="group" aria-label={tUi('settings.learner')}>
+              {profiles.map((profile) => (
+                <button
+                  key={profile.id}
+                  type="button"
+                  className={`learn-profile-chip ${profile.isActive ? 'is-active' : ''}`.trim()}
+                  aria-pressed={profile.isActive}
+                  disabled={profile.isActive}
+                  onClick={() => {
+                    onClose();
+                    onSelectLearner(profile.id);
+                  }}
+                >
+                  {learnerAvatarEmoji(profile.avatar)}{' '}
+                  {profile.needsName ? tUi('profile.defaultName') : profile.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         {level && onLevelChange ? (
           <div className="learn-grownup-field">

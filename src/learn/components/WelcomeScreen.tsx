@@ -121,6 +121,11 @@ export function WelcomeScreen({
 
       {settingsOpen ? (
         <GrownUpSettingsSheet
+          profiles={profiles}
+          onSelectLearner={(profileId) => {
+            const profile = profiles.find((candidate) => candidate.id === profileId);
+            if (profile) handleProfileSelect(profile);
+          }}
           level={learnerLevel}
           onLevelChange={onLevelChange}
           onClose={() => setSettingsOpen(false)}

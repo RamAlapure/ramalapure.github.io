@@ -459,6 +459,7 @@ export default function LearnApp() {
         return (
           <HomeScreen
             store={store}
+            profiles={getProfileSummaries()}
             subjects={levelSubjects}
             learnerName={store.profile?.name ?? 'Learner'}
             learnerAvatar={store.profile?.avatar}
@@ -468,6 +469,12 @@ export default function LearnApp() {
             onLevelChange={handleLevelChange}
             onOpenWorksheets={openWorksheets}
             onOpenParentHub={() => openParentHub()}
+            onSelectLearner={(profileId) => {
+              resetSessionState();
+              const next = switchChildProfile(profileId);
+              setStore(next);
+              if (profileNeedsName(next.profile?.name)) setScreen('welcome');
+            }}
           />
         );
       case 'worksheets': {

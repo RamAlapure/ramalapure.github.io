@@ -7,6 +7,7 @@ import { DEFAULT_LEARNER_NAME } from '../storage/store';
 import { learnerAvatarEmoji, type LearnerAvatar } from '../storage/profile-avatar';
 import type { LevelId } from '../curriculum/levels';
 import type { LearnStore } from '../storage/types';
+import type { ProfileSummary } from '../storage/store';
 import { GrownUpSettingsSheet } from './GrownUpSettingsSheet';
 
 interface HomeScreenProps {
@@ -14,12 +15,14 @@ interface HomeScreenProps {
   subjects: Subject[];
   learnerName: string;
   learnerAvatar?: LearnerAvatar;
+  profiles: ProfileSummary[];
   learnerLevel: LevelId;
   lastSubject?: SubjectId;
   onSelectSubject: (subjectId: SubjectId) => void;
   onLevelChange: (level: LevelId) => void;
   onOpenWorksheets: () => void;
   onOpenParentHub: () => void;
+  onSelectLearner: (profileId: string) => void;
 }
 
 function masteryDots(stars: number): boolean[] {
@@ -31,12 +34,14 @@ export function HomeScreen({
   subjects,
   learnerName,
   learnerAvatar,
+  profiles,
   learnerLevel,
   lastSubject,
   onSelectSubject,
   onLevelChange,
   onOpenWorksheets,
   onOpenParentHub,
+  onSelectLearner,
 }: HomeScreenProps) {
   const { language, tUi, tUiDigits, tSubject } = useLearnI18n();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -78,6 +83,8 @@ export function HomeScreen({
 
       {settingsOpen ? (
         <GrownUpSettingsSheet
+          profiles={profiles}
+          onSelectLearner={onSelectLearner}
           level={learnerLevel}
           onLevelChange={onLevelChange}
           onClose={() => setSettingsOpen(false)}
