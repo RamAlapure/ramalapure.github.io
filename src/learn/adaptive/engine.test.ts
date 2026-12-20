@@ -31,6 +31,35 @@ describe('buildAdaptiveSubjectSession', () => {
     expect(plan.activities.every((activity) => activity.subjectId === 'numeracy')).toBe(true);
   });
 
+  it('varies formats and prompts within a seven-activity session', async () => {
+    await ensureActivitiesLoaded('nursery');
+
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const plan = buildAdaptiveSubjectSession('evs', baseStore(), 7);
+      const types = plan.activities.map((activity) => activity.type);
+      const typeCounts = new Map<string, number>();
+      for (const type of types) typeCounts.set(type, (typeCounts.get(type) ?? 0) + 1);
+      const prompts = plan.activities.map((activity) =>
+        activity.instruction.trim().replace(/\s+/g, ' ').toLowerCase(),
+      );
+
+      expect(new Set(types).size).toBeGreaterThanOrEqual(4);
+      expect(Math.max(...typeCounts.values())).toBeLessThanOrEqual(2);
+      expect(types.every((type, index) => index === 0 || type !== types[index - 1])).toBe(true);
+      expect(new Set(prompts).size).toBe(prompts.length);
+    }
+  });
+
+  it('returns unique activities when the request exceeds the eligible pool', async () => {
+    await ensureActivitiesLoaded('nursery');
+
+    const plan = buildAdaptiveSubjectSession('hindi', baseStore(), 20);
+
+    expect(plan.activities.length).toBeGreaterThan(0);
+    expect(plan.activities.length).toBeLessThanOrEqual(20);
+    expect(new Set(plan.activities.map((activity) => activity.id)).size).toBe(plan.activities.length);
+  });
+
   it('targets the next difficulty band after solid mastery at the current band', async () => {
     await ensureActivitiesLoaded('nursery');
 

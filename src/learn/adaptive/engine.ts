@@ -13,7 +13,6 @@ import type { LearnStore } from '../storage/types';
 import {
   buildActivityAttemptStats,
   freshnessScore,
-  sortByFreshness,
 } from './freshness';
 import { applyDifficultyOverride, getDifficultyMode } from '../storage/preferences';
 import { activityDifficultyBand, difficultyDistance, targetDifficultyForMastery } from './difficulty';
@@ -30,6 +29,10 @@ interface ScoredActivity {
   skill: string;
   targetDifficulty: number;
   priority: number;
+}
+
+function normalizedInstruction(activity: Activity): string {
+  return activity.instruction.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 function profileLevel(store: LearnStore): LevelId {
@@ -174,89 +177,64 @@ function pickActivities(
   scored: ScoredActivity[],
   size: number,
   focusSkills: string[],
-  attemptStats: ReturnType<typeof buildActivityAttemptStats>,
 ): Activity[] {
-  const freshPool = sortByFreshness(
-    scored.map((item) => item.activity),
-    attemptStats,
+  const uniqueById = new Map<string, ScoredActivity>();
+  for (const item of scored) {
+    if (!uniqueById.has(item.activity.id)) uniqueById.set(item.activity.id, item);
+  }
+  const ranked = shuffle([...uniqueById.values()]).sort(
+    (left, right) => left.priority - right.priority,
   );
-  const selected: Activity[] = [];
-  const usedIds = new Set<string>();
+  const availableTypes = new Set(ranked.map(({ activity }) => activity.type));
+  const targetTypeCount = Math.min(4, size, availableTypes.size);
   const focusCount = focusSkills.length > 0 ? Math.min(Math.ceil(size * 0.5), size) : 0;
+  const selected: ScoredActivity[] = [];
+  const remaining = [...ranked];
+  const typeCounts = new Map<Activity['type'], number>();
+  const selectedInstructions = new Set<string>();
 
-  for (const activity of freshPool) {
-    if (selected.length >= size || focusCount === 0) break;
-    if (!focusSkills.includes(activity.skill)) continue;
-    if (usedIds.has(activity.id)) continue;
-    selected.push(activity);
-    usedIds.add(activity.id);
-    if (selected.filter((item) => focusSkills.includes(item.skill)).length >= focusCount) {
-      break;
+  while (selected.length < size && remaining.length > 0) {
+    const lastType = selected.at(-1)?.activity.type;
+    const belowTypeLimit = remaining.filter(
+      ({ activity }) => (typeCounts.get(activity.type) ?? 0) < 2,
+    );
+    const notAdjacent = (candidates: ScoredActivity[]) =>
+      lastType ? candidates.filter(({ activity }) => activity.type !== lastType) : candidates;
+
+    let candidates = notAdjacent(belowTypeLimit);
+    if (candidates.length === 0) {
+      candidates = notAdjacent(remaining);
     }
-  }
-
-  for (const activity of freshPool) {
-    if (selected.length >= size) break;
-    if (usedIds.has(activity.id)) continue;
-    selected.push(activity);
-    usedIds.add(activity.id);
-  }
-
-  if (selected.length < size) {
-    for (const activity of shuffle(scored.map((item) => item.activity))) {
-      if (selected.length >= size) break;
-      if (!usedIds.has(activity.id)) {
-        selected.push(activity);
-        usedIds.add(activity.id);
-      }
+    if (candidates.length === 0) {
+      candidates = belowTypeLimit.length > 0 ? belowTypeLimit : remaining;
     }
+
+    const selectedFocusCount = selected.filter(({ skill }) => focusSkills.includes(skill)).length;
+    if (selectedFocusCount < focusCount) {
+      const focused = candidates.filter(({ skill }) => focusSkills.includes(skill));
+      if (focused.length > 0) candidates = focused;
+    }
+
+    if (typeCounts.size < targetTypeCount) {
+      const newTypes = candidates.filter(({ activity }) => !typeCounts.has(activity.type));
+      if (newTypes.length > 0) candidates = newTypes;
+    }
+
+    const newInstructions = candidates.filter(({ activity }) => {
+      const instruction = normalizedInstruction(activity);
+      return instruction.length === 0 || !selectedInstructions.has(instruction);
+    });
+    if (newInstructions.length > 0) candidates = newInstructions;
+
+    const [next] = candidates;
+    selected.push(next);
+    remaining.splice(remaining.findIndex(({ activity }) => activity.id === next.activity.id), 1);
+    typeCounts.set(next.activity.type, (typeCounts.get(next.activity.type) ?? 0) + 1);
+    const instruction = normalizedInstruction(next.activity);
+    if (instruction) selectedInstructions.add(instruction);
   }
 
-  return selected;
-}
-
-function pickMicroTracing(
-  subjectId: SubjectId,
-  level: LevelId,
-  store: LearnStore,
-  attemptStats: ReturnType<typeof buildActivityAttemptStats>,
-): Activity | null {
-  const tracingPool = getActivitiesForSubject(level, subjectId, 'en').filter(
-    (activity) => activity.type === 'TRACING',
-  );
-  if (tracingPool.length === 0) return null;
-
-  const sorted = sortByFreshness(tracingPool, attemptStats);
-  if (subjectId === 'literacy') {
-    return sorted.find((activity) => activity.skill.includes('letter') || activity.id.includes('letter')) ?? null;
-  }
-  if (subjectId === 'numeracy') {
-    return sorted.find((activity) => activity.skill.includes('number') || activity.id.includes('number')) ?? null;
-  }
-  return null;
-}
-
-function injectMicroTracing(
-  subjectId: SubjectId,
-  activities: Activity[],
-  level: LevelId,
-  store: LearnStore,
-  attemptStats: ReturnType<typeof buildActivityAttemptStats>,
-  size: number,
-): Activity[] {
-  if (subjectId !== 'literacy' && subjectId !== 'numeracy') {
-    return activities;
-  }
-
-  const tracing = pickMicroTracing(subjectId, level, store, attemptStats);
-  if (!tracing) return activities;
-
-  const withoutTracing = activities.filter((activity) => activity.id !== tracing.id);
-  const trimmed = withoutTracing.slice(0, Math.max(0, size - 1));
-  const insertAt = Math.min(1, trimmed.length);
-  const next = [...trimmed];
-  next.splice(insertAt, 0, tracing);
-  return next.slice(0, size);
+  return selected.map(({ activity }) => activity);
 }
 
 export function buildAdaptiveSubjectSession(
@@ -291,10 +269,7 @@ export function buildAdaptiveSubjectSession(
 
   const scored = scoreActivities(pool, subjectId, store, focusSkills, attemptStats, level);
   const sessionSize = Math.min(size, pool.length);
-  let activities = shuffle(
-    pickActivities(scored, sessionSize, focusSkills, attemptStats),
-  );
-  activities = injectMicroTracing(subjectId, activities, level, store, attemptStats, sessionSize);
+  const activities = pickActivities(scored, sessionSize, focusSkills);
 
   const difficultyMode = getDifficultyMode(store);
   const targetDifficulty = Math.round(
