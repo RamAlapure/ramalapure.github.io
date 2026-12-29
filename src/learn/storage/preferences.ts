@@ -25,7 +25,7 @@ function normalizeDailyGoal(value: number | undefined, fallback: number): number
   return Math.min(MAX_DAILY_GOAL, Math.max(1, Math.trunc(value)));
 }
 
-export function defaultLearnPreferences(level = 'nursery' as const): LearnPreferences {
+export function defaultLearnPreferences(level: LevelId = 'nursery'): LearnPreferences {
   return {
     sessionLength: DEFAULT_SESSION_LENGTH,
     dailyGoal: DEFAULT_DAILY_GOAL,

@@ -96,6 +96,15 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         type: 'OPEN_WRITING',
         maxLength: activity.content.maxLength,
       };
+    case 'CONCEPT_LESSON':
+      return {
+        ...base,
+        type: 'CONCEPT_LESSON',
+        titleKey: activity.content.titleKey,
+        explanationKey: activity.content.explanationKey,
+        workedExampleKey: activity.content.workedExampleKey,
+        worksheetId: activity.content.worksheetId,
+      };
     case 'COLOR_SELECTION':
       return {
         ...base,

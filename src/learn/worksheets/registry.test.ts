@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LEVELS } from '../curriculum/levels';
-import { SUBJECT_IDS } from '../curriculum/subjects';
+import { getSubjectsForLevel } from '../curriculum/subjects';
 import { SOUND_ITEMS } from './WorksheetDocument';
 import { WORKSHEETS, getWorksheet, getWorksheetsForLevel } from './registry';
 
@@ -9,9 +9,9 @@ describe('worksheet registry', () => {
     const ids = WORKSHEETS.map((worksheet) => worksheet.id);
     expect(ids).toHaveLength(new Set(ids).size);
     for (const level of LEVELS) {
-      const subjects = getWorksheetsForLevel(level).map((worksheet) => worksheet.subjectId);
-      expect(subjects).toHaveLength(SUBJECT_IDS.length);
-      expect([...subjects].sort()).toEqual([...SUBJECT_IDS].sort());
+      const worksheetSubjects = new Set(getWorksheetsForLevel(level).map((worksheet) => worksheet.subjectId));
+      const supportedSubjects = getSubjectsForLevel(level).map((subject) => subject.id);
+      expect([...worksheetSubjects].sort()).toEqual([...supportedSubjects].sort());
     }
   });
 

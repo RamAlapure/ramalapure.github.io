@@ -6,6 +6,7 @@ import {
   clockRead,
   coinCount,
   colorSelection,
+  conceptLesson,
   counting,
   drawing,
   imageChoice,
@@ -442,6 +443,27 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.skill,
       def.instruction!,
       def.maxLength ?? 500,
+      def.difficulty ?? 1,
+      level,
+    );
+  },
+  CONCEPT_LESSON(definition, level) {
+    const def = definition as Extract<ActivityAuthoring, { type: 'CONCEPT_LESSON' }>;
+    if (!def.title || !def.explanation || !def.workedExample) {
+      throw new Error(`Activity "${def.id}" is missing resolved lesson content.`);
+    }
+    return conceptLesson(
+      def.id,
+      def.subjectId,
+      def.skill,
+      def.instruction!,
+      def.title,
+      def.explanation,
+      def.workedExample,
+      def.titleKey,
+      def.explanationKey,
+      def.workedExampleKey,
+      def.worksheetId,
       def.difficulty ?? 1,
       level,
     );

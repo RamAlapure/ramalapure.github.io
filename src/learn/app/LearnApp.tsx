@@ -210,7 +210,7 @@ export default function LearnApp() {
     subjectId,
   ]);
 
-  const language = 'en';
+  const language = store.settings.language;
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -312,7 +312,7 @@ export default function LearnApp() {
     }
 
     const size = getSessionLength(current);
-    const plan = buildAdaptiveSession(nextSubjectId, current, size);
+    const plan = buildAdaptiveSession(nextSubjectId, current, size, language);
     if (plan.activities.length === 0) {
       setBannerMessage(translateUi(language, 'home.noActivities'));
       return;

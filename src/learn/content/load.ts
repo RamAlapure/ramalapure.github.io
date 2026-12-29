@@ -22,7 +22,10 @@ const packModules = import.meta.glob<SubjectActivityPack>('./*/**/activities.jso
 function extractLevel(path: string): LevelId {
   const match = path.match(/\.\/([^/]+)\//);
   const level = match?.[1];
-  if (level === 'nursery' || level === 'jkg' || level === 'skg' || level === 'grade1') {
+  if (
+    level === 'nursery' || level === 'jkg' || level === 'skg' ||
+    level === 'grade1' || level === 'grade2' || level === 'grade3'
+  ) {
     return level;
   }
   return 'nursery';
@@ -34,7 +37,7 @@ function packPathsForLevel(level: LevelId): string[] {
 
 const definitionsCache = new Map<LevelId, ActivityAuthoring[]>();
 const definitionsLoads = new Map<LevelId, Promise<ActivityAuthoring[]>>();
-const activityCache = new Map<LevelId, Activity[]>();
+const activityCache = new Map<LevelId, Map<LearnLanguage, Activity[]>>();
 
 function assertValidPacksInDev(packs: LoadedPack[]): void {
   if (!import.meta.env.DEV) return;
@@ -47,10 +50,13 @@ function assertValidPacksInDev(packs: LoadedPack[]): void {
   }
 }
 
-function localizeBySubject(definitions: ActivityAuthoring[]): ActivityAuthoring[] {
+function localizeBySubject(
+  definitions: ActivityAuthoring[],
+  preference: LearnLanguage,
+): ActivityAuthoring[] {
   const groups = new Map<LearnLanguage, ActivityAuthoring[]>();
   for (const definition of definitions) {
-    const language = contentLanguageForSubject(definition.subjectId, definition.skill);
+    const language = contentLanguageForSubject(definition.subjectId, definition.skill, preference);
     const group = groups.get(language) ?? [];
     group.push(definition);
     groups.set(language, group);
@@ -97,22 +103,24 @@ async function loadDefinitionsForLevel(level: LevelId): Promise<ActivityAuthorin
 
 export function isAuthoredActivitiesLoaded(
   level: LevelId,
-  _language: LearnLanguage = 'en',
+  language: LearnLanguage = 'en',
 ): boolean {
-  return activityCache.has(level);
+  return activityCache.get(level)?.has(language) ?? false;
 }
 
 export async function ensureAuthoredActivitiesLoaded(
   level: LevelId = 'nursery',
-  _language: LearnLanguage = 'en',
+  language: LearnLanguage = 'en',
 ): Promise<Activity[]> {
-  const cached = activityCache.get(level);
+  const cached = activityCache.get(level)?.get(language);
   if (cached) return cached;
 
   const definitions = await loadDefinitionsForLevel(level);
-  const localized = localizeBySubject(definitions);
+  const localized = localizeBySubject(definitions, language);
   const activities = compileActivities(localized, level);
-  activityCache.set(level, activities);
+  const levelCache = activityCache.get(level) ?? new Map<LearnLanguage, Activity[]>();
+  levelCache.set(language, activities);
+  activityCache.set(level, levelCache);
   return activities;
 }
 
@@ -130,9 +138,9 @@ export async function preloadLevelContent(
 /** Returns compiled activities for a level after preload; empty until loaded. */
 export function loadAuthoredActivities(
   level: LevelId = 'nursery',
-  _language: LearnLanguage = 'en',
+  language: LearnLanguage = 'en',
 ): Activity[] {
-  return activityCache.get(level) ?? [];
+  return activityCache.get(level)?.get(language) ?? [];
 }
 
 export function getAuthoredActivityCount(level: LevelId, subjectId: SubjectId): number {

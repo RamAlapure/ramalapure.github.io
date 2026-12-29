@@ -1,8 +1,12 @@
-import type { LearnLanguage } from '../i18n/types';
-import { canonicalSubjectId, type SubjectId } from './subjects';
+import type {LearnLanguage} from '../i18n/types';
+import {canonicalSubjectId, type SubjectId} from './subjects';
 
-/** Hindi and Marathi content is subject-scoped. Other subjects stay in English. */
-export function contentLanguageForSubject(subjectId: SubjectId | string, skill?: string): LearnLanguage {
+/** Hindi and Marathi subjects stay in their language; number content follows the selected app language. */
+export function contentLanguageForSubject(
+  subjectId: SubjectId | string,
+  skill?: string,
+  preference: LearnLanguage = 'en',
+): LearnLanguage {
   const canonical = canonicalSubjectId(subjectId, skill);
   switch (canonical) {
     case 'hindi':
@@ -10,17 +14,17 @@ export function contentLanguageForSubject(subjectId: SubjectId | string, skill?:
     case 'marathi':
       return 'mr';
     case 'literacy':
-    case 'numeracy':
     case 'evs':
       return 'en';
+    case 'numeracy':
+      return preference;
     default: {
-      const unexpected: never = canonical;
-      throw new Error(`Unhandled subject language: ${unexpected}`);
+      throw new Error(`Unhandled subject language: ${canonical}`);
     }
   }
 }
 
-/** @deprecated Content language is now per subject, not per class. */
+/** @deprecated Content language is now per subject and selected app language. */
 export const ENGLISH_ONLY_LEVELS = [] as const;
 
 /** @deprecated Use contentLanguageForSubject. */
@@ -28,7 +32,7 @@ export function isEnglishOnlyLevel(_level: string): boolean {
   return false;
 }
 
-/** @deprecated Use contentLanguageForSubject. UI language is always English. */
-export function resolveContentLanguage(_level: string, _preferred: LearnLanguage = 'en'): LearnLanguage {
-  return 'en';
+/** @deprecated Use contentLanguageForSubject. */
+export function resolveContentLanguage(_level: string, preferred: LearnLanguage = 'en'): LearnLanguage {
+  return preferred;
 }

@@ -190,6 +190,18 @@ export interface OpenWritingAuthoring extends ActivityAuthoringBase {
   maxLength?: number;
 }
 
+export interface ConceptLessonAuthoring extends ActivityAuthoringBase {
+  type: 'CONCEPT_LESSON';
+  titleKey: string;
+  explanationKey: string;
+  workedExampleKey: string;
+  worksheetId?: string;
+  /** Resolved by the localizer before compile. */
+  title?: string;
+  explanation?: string;
+  workedExample?: string;
+}
+
 export interface PatternCompleteAuthoring extends ActivityAuthoringBase {
   type: 'PATTERN_COMPLETE';
   items: string[];
@@ -230,9 +242,11 @@ export type ActivityAuthoring =
   | MemoryMatchAuthoring
   | SpatialPuzzleAuthoring
   | DrawingAuthoring
-  | OpenWritingAuthoring;
+  | OpenWritingAuthoring
+  | ConceptLessonAuthoring;
 
 export interface SubjectActivityPack {
+  schemaVersion?: number;
   ageGroup: string;
   activities: ActivityAuthoring[];
 }

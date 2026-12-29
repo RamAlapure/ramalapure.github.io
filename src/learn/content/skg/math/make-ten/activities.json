@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "ageGroup": "skg",
+  "activities": [
+    {
+      "id": "skg-make-ten-review-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "make-ten",
+      "ageGroup": "skg",
+      "instructionKey": "skg-make-ten-instruction",
+      "titleKey": "skg-make-ten-title",
+      "explanationKey": "skg-make-ten-explanation",
+      "workedExampleKey": "skg-make-ten-example",
+      "worksheetId": "skg-make-ten"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import { getCatalog } from '../i18n/catalog';
 import { getPacksForLevel } from '../curriculum/packs';
 import { validateActivitySkill, validateSkillRegistry } from '../curriculum/skill-registry';
 import { isTracePatternId } from '../tracing/paths';
+import { getWorksheet } from '../worksheets/registry';
 import { compileActivity } from './compile';
 import type { ActivityAuthoring, ContentValidationIssue, SubjectActivityPack } from './types';
 
@@ -52,6 +53,7 @@ const ACTIVITY_TYPES: ActivityType[] = [
   'SPATIAL_PUZZLE',
   'DRAWING',
   'OPEN_WRITING',
+  'CONCEPT_LESSON',
 ];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -218,6 +220,35 @@ function validateAuthoring(
     issues.push({ path: `${path}.maxLength`, message: 'OPEN_WRITING maxLength must be an integer from 1 to 2000.' });
   }
 
+  if (definition.type === 'CONCEPT_LESSON') {
+    for (const field of ['titleKey', 'explanationKey', 'workedExampleKey']) {
+      const key = definition[field];
+      pushIfMissing(issues, `${path}.${field}`, key, field);
+      if (typeof key === 'string' && !getCatalog('en').activities[key]) {
+        issues.push({
+          path: `${path}.${field}`,
+          message: `Missing English translation for lesson key: ${key}`,
+        });
+      }
+    }
+    if (definition.worksheetId !== undefined && typeof definition.worksheetId !== 'string') {
+      issues.push({ path: `${path}.worksheetId`, message: 'worksheetId must be a string.' });
+    } else if (typeof definition.worksheetId === 'string') {
+      const worksheet = getWorksheet(definition.worksheetId);
+      if (!worksheet) {
+        issues.push({
+          path: `${path}.worksheetId`,
+          message: `Unknown worksheet id: ${definition.worksheetId}`,
+        });
+      } else if (worksheet.level !== level) {
+        issues.push({
+          path: `${path}.worksheetId`,
+          message: `Worksheet "${definition.worksheetId}" belongs to "${worksheet.level}", not "${level}".`,
+        });
+      }
+    }
+  }
+
   if (
     definition.type === 'SEQUENCE_ORDER' &&
     definition.showLabelsInSlots !== undefined &&
@@ -243,7 +274,7 @@ function validateAuthoring(
   if (issues.length > 0) return issues;
 
   try {
-    const localized = localizeAuthoring(definition as ActivityAuthoring, 'en');
+    const localized = localizeAuthoring(definition as unknown as ActivityAuthoring, 'en');
     compileActivity(localized, level);
   } catch (error) {
     issues.push({
@@ -267,6 +298,13 @@ export function validateSubjectPack(
 
   if (!Array.isArray(pack.activities)) {
     return [{ path: filePath, message: 'Pack must include an activities array.' }];
+  }
+
+  if (
+    pack.schemaVersion !== undefined &&
+    (!Number.isInteger(pack.schemaVersion) || Number(pack.schemaVersion) < 1)
+  ) {
+    issues.push({ path: `${filePath}.schemaVersion`, message: 'schemaVersion must be a positive integer.' });
   }
 
   if (pack.ageGroup && normalizeLevel(String(pack.ageGroup)) !== level) {

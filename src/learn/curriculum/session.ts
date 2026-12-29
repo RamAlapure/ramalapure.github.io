@@ -27,6 +27,7 @@ export function buildAdaptiveSession(
   subjectId: SubjectId,
   store: LearnStore,
   size = SESSION_SIZE,
+  language: LearnLanguage = 'en',
 ): AdaptiveSessionPlan {
-  return buildAdaptiveSubjectSession(subjectId, store, size);
+  return buildAdaptiveSubjectSession(subjectId, store, size, language);
 }

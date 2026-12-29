@@ -161,6 +161,29 @@ html:not([data-theme]) .learn-language-select {
   justify-content: center;
 }
 
+.learn-concept-lesson {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.learn-concept-lesson h2,
+.learn-concept-example h3,
+.learn-concept-lesson p {
+  margin: 0;
+}
+
+.learn-concept-example {
+  padding: 1rem;
+  border: 1px solid var(--learn-border);
+  border-radius: 12px;
+  background: var(--learn-accent-soft);
+}
+
+.learn-concept-worksheet,
+.learn-concept-continue {
+  justify-self: start;
+}
+
 .learn-loading-text {
   margin: 0;
   font-size: 1.1rem;
@@ -3224,6 +3247,32 @@ html:not([data-theme]) .learn-language-select {
 
 .worksheet-instruction {
   margin: 0 0 1rem;
+}
+
+.worksheet-math-problems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  padding-left: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.worksheet-math-problems li {
+  min-height: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #9aa3ad;
+}
+
+.worksheet-family-challenge {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid #9aa3ad;
+  border-radius: 0.5rem;
+}
+
+.worksheet-family-challenge h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
 }
 
 .worksheet-colour-swatch {

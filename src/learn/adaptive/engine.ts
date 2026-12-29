@@ -28,6 +28,7 @@ interface ScoredActivity {
   activity: Activity;
   skill: string;
   targetDifficulty: number;
+  freshness: number;
   priority: number;
 }
 
@@ -53,12 +54,18 @@ function getSkillMastery(store: LearnStore, subjectId: SubjectId, skill: string)
 }
 
 function levelDifficultyBoost(level: LevelId): number {
+  if (level === 'grade2') return 2;
+  if (level === 'grade3') return 3;
   return level === 'grade1' ? 1 : 0;
 }
 
-function weakSkillsAtLevel(store: LearnStore, level: LevelId): Set<string> {
+function weakSkillsAtLevel(
+  store: LearnStore,
+  level: LevelId,
+  language: LearnLanguage,
+): Set<string> {
   const weak = new Set<string>();
-  const activities = getActivities(level, 'en');
+  const activities = getActivities(level, language);
   for (const activity of activities) {
     const mastery = getSkillMastery(store, activity.subjectId, activity.skill);
     if (mastery.attempts > 0 && masteryLevel(mastery.percent) === 'needs-practice') {
@@ -110,7 +117,7 @@ function buildActivityPool(
   let pool = current;
 
   if (prev) {
-    const weakAtPrev = weakSkillsAtLevel(store, prev);
+    const weakAtPrev = weakSkillsAtLevel(store, prev, language);
     if (weakAtPrev.size > 0) {
       const remediation = getActivitiesForSubject(prev, subjectId, language).filter((activity) =>
         weakAtPrev.has(activity.skill),
@@ -145,7 +152,7 @@ function scoreActivities(
         mastery.attempts,
         skillResults,
       );
-      if (level === 'grade1' && mastery.percent >= 85) {
+      if ((level === 'grade1' || level === 'grade2' || level === 'grade3') && mastery.percent >= 85) {
         target = Math.min(4, target + 1);
       }
       target = applyDifficultyOverride(target, getDifficultyMode(store));
@@ -164,6 +171,7 @@ function scoreActivities(
         activity,
         skill: activity.skill,
         targetDifficulty,
+        freshness: fresh,
         priority:
           fresh * 2 +
           bandDistance * 1.5 +
@@ -185,6 +193,13 @@ function pickActivities(
   const ranked = shuffle([...uniqueById.values()]).sort(
     (left, right) => left.priority - right.priority,
   );
+  const lesson = ranked.find(
+    ({ activity, freshness }) => activity.type === 'CONCEPT_LESSON' && freshness === 0,
+  );
+  if (lesson) {
+    ranked.splice(ranked.indexOf(lesson), 1);
+    ranked.unshift(lesson);
+  }
   const availableTypes = new Set(ranked.map(({ activity }) => activity.type));
   const targetTypeCount = Math.min(4, size, availableTypes.size);
   const focusCount = focusSkills.length > 0 ? Math.min(Math.ceil(size * 0.5), size) : 0;
@@ -241,9 +256,9 @@ export function buildAdaptiveSubjectSession(
   subjectId: SubjectId,
   store: LearnStore,
   size = SESSION_SIZE,
+  language: LearnLanguage = 'en',
 ): AdaptiveSessionPlan {
   const level = profileLevel(store);
-  const language: LearnLanguage = 'en';
   const pool = buildActivityPool(level, subjectId, language, store);
   if (pool.length === 0) {
     return {

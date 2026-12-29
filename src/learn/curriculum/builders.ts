@@ -4,6 +4,7 @@ import type {
   ClockReadContent,
   CoinCountContent,
   ColorSelectionContent,
+  ConceptLessonContent,
   CountingContent,
   DrawingContent,
   ImageChoiceContent,
@@ -551,6 +552,33 @@ export function openWriting(
 ): Activity {
   const content: OpenWritingContent = { maxLength };
   return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'OPEN_WRITING', content };
+}
+
+export function conceptLesson(
+  id: string,
+  subjectId: string,
+  skill: string,
+  instruction: string,
+  title: string,
+  explanation: string,
+  workedExample: string,
+  titleKey: string,
+  explanationKey: string,
+  workedExampleKey: string,
+  worksheetId?: string,
+  difficulty = 1,
+  level: LevelId = 'nursery',
+): Activity {
+  const content: ConceptLessonContent = {
+    title,
+    explanation,
+    workedExample,
+    titleKey,
+    explanationKey,
+    workedExampleKey,
+    worksheetId,
+  };
+  return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'CONCEPT_LESSON', content };
 }
 
 export function patternComplete(

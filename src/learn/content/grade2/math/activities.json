@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "ageGroup": "grade2",
+  "activities": [
+    {
+      "id": "grade2-place-value-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "place-value-to-1000",
+      "instructionKey": "grade2-place-value-instruction",
+      "titleKey": "grade2-place-value-title",
+      "explanationKey": "grade2-place-value-explanation",
+      "workedExampleKey": "grade2-place-value-example",
+      "worksheetId": "grade2-number-strand"
+    },
+    {
+      "id": "grade2-place-value-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "place-value-to-1000",
+      "difficulty": 2,
+      "instructionKey": "grade2-place-value-practice",
+      "options": [
+        { "id": "236", "label": "236" },
+        { "id": "263", "label": "263" },
+        { "id": "326", "label": "326" }
+      ],
+      "answer": "236"
+    },
+    {
+      "id": "grade2-place-value-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "place-value-to-1000",
+      "difficulty": 2,
+      "instructionKey": "grade2-place-value-practice-2",
+      "options": [
+        { "id": "428", "label": "428" },
+        { "id": "482", "label": "482" },
+        { "id": "824", "label": "824" }
+      ],
+      "answer": "428"
+    },
+    {
+      "id": "grade2-addition-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "addition-within-1000",
+      "instructionKey": "grade2-addition-instruction",
+      "titleKey": "grade2-addition-title",
+      "explanationKey": "grade2-addition-explanation",
+      "workedExampleKey": "grade2-addition-example",
+      "worksheetId": "grade2-number-strand"
+    },
+    {
+      "id": "grade2-addition-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "addition-within-1000",
+      "difficulty": 2,
+      "instructionKey": "grade2-addition-practice",
+      "options": [
+        { "id": "605", "label": "605" },
+        { "id": "615", "label": "615" },
+        { "id": "625", "label": "625" }
+      ],
+      "answer": "615"
+    },
+    {
+      "id": "grade2-addition-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "addition-within-1000",
+      "difficulty": 3,
+      "instructionKey": "grade2-addition-practice-2",
+      "options": [
+        { "id": "801", "label": "801" },
+        { "id": "811", "label": "811" },
+        { "id": "821", "label": "821" }
+      ],
+      "answer": "811"
+    },
+    {
+      "id": "grade2-subtraction-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "subtraction-within-1000",
+      "instructionKey": "grade2-subtraction-instruction",
+      "titleKey": "grade2-subtraction-title",
+      "explanationKey": "grade2-subtraction-explanation",
+      "workedExampleKey": "grade2-subtraction-example",
+      "worksheetId": "grade2-number-strand"
+    },
+    {
+      "id": "grade2-subtraction-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "subtraction-within-1000",
+      "difficulty": 2,
+      "instructionKey": "grade2-subtraction-practice",
+      "options": [
+        { "id": "404", "label": "404" },
+        { "id": "414", "label": "414" },
+        { "id": "424", "label": "424" }
+      ],
+      "answer": "414"
+    },
+    {
+      "id": "grade2-subtraction-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "subtraction-within-1000",
+      "difficulty": 3,
+      "instructionKey": "grade2-subtraction-practice-2",
+      "options": [
+        { "id": "348", "label": "348" },
+        { "id": "358", "label": "358" },
+        { "id": "338", "label": "338" }
+      ],
+      "answer": "348"
+    }
+  ]
+}

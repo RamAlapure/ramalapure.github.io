@@ -33,10 +33,22 @@ const LEVEL_SKILL_PREREQUISITES: Partial<Record<LevelId, Record<string, string[]
     safety: [],
     'clock-read': ['number-sequence-20'],
     'coin-count': ['addition-within-10'],
+    'make-ten': ['addition-within-10'],
   },
   grade1: {
     'clock-read': ['number-sequence-100'],
     'coin-count': ['addition-within-100'],
+    'make-ten': ['addition-within-20'],
+  },
+  grade2: {
+    'place-value-to-1000': ['place-value-100'],
+    'addition-within-1000': ['place-value-to-1000', 'addition-within-100'],
+    'subtraction-within-1000': ['addition-within-1000'],
+  },
+  grade3: {
+    'place-value-to-10000': ['place-value-to-1000'],
+    'addition-within-10000': ['place-value-to-10000', 'addition-within-1000'],
+    'subtraction-within-10000': ['addition-within-10000'],
   },
 };
 

@@ -8,14 +8,14 @@ export interface SubjectDef {
   badgeEmoji: string;
 }
 
-const ALL_LEVELS = LEVELS;
+const FOUNDATIONAL_LEVELS = LEVELS.slice(0, 4);
 
 export const SUBJECTS = [
-  { id: 'literacy', emoji: '📖', levels: ALL_LEVELS, badgeEmoji: '📖' },
-  { id: 'numeracy', emoji: '🔢', levels: ALL_LEVELS, badgeEmoji: '🔢' },
-  { id: 'evs', emoji: '🌱', levels: ALL_LEVELS, badgeEmoji: '🌱' },
-  { id: 'hindi', emoji: 'अ', levels: ALL_LEVELS, badgeEmoji: 'अ' },
-  { id: 'marathi', emoji: 'ळ', levels: ALL_LEVELS, badgeEmoji: 'ळ' },
+  { id: 'literacy', emoji: '📖', levels: FOUNDATIONAL_LEVELS, badgeEmoji: '📖' },
+  { id: 'numeracy', emoji: '🔢', levels: LEVELS, badgeEmoji: '🔢' },
+  { id: 'evs', emoji: '🌱', levels: FOUNDATIONAL_LEVELS, badgeEmoji: '🌱' },
+  { id: 'hindi', emoji: 'अ', levels: FOUNDATIONAL_LEVELS, badgeEmoji: 'अ' },
+  { id: 'marathi', emoji: 'ळ', levels: FOUNDATIONAL_LEVELS, badgeEmoji: 'ळ' },
 ] as const satisfies readonly SubjectDef[];
 
 export type SubjectId = (typeof SUBJECTS)[number]['id'];

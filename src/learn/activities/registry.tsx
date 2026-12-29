@@ -119,6 +119,10 @@ const rendererLoaders: Record<ActivityType, () => Promise<{ default: RendererCom
     import('./renderers/OpenWritingRenderer').then((module) => ({
       default: module.OpenWritingRenderer,
     })),
+  CONCEPT_LESSON: () =>
+    import('./renderers/ConceptLessonRenderer').then((module) => ({
+      default: module.ConceptLessonRenderer,
+    })),
 };
 
 export const activityRenderers: Record<ActivityType, RendererComponent> = {
@@ -149,6 +153,7 @@ export const activityRenderers: Record<ActivityType, RendererComponent> = {
   SPATIAL_PUZZLE: lazy(rendererLoaders.SPATIAL_PUZZLE),
   DRAWING: lazy(rendererLoaders.DRAWING),
   OPEN_WRITING: lazy(rendererLoaders.OPEN_WRITING),
+  CONCEPT_LESSON: lazy(rendererLoaders.CONCEPT_LESSON),
 };
 
 export function getActivityRenderer(type: ActivityType): RendererComponent {

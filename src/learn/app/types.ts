@@ -33,7 +33,8 @@ export type ActivityType =
   | 'MEMORY_MATCH'
   | 'SPATIAL_PUZZLE'
   | 'DRAWING'
-  | 'OPEN_WRITING';
+  | 'OPEN_WRITING'
+  | 'CONCEPT_LESSON';
 
 export type ShapeKind = 'circle' | 'square' | 'triangle' | 'rectangle' | 'oval';
 
@@ -193,6 +194,16 @@ export interface OpenWritingContent {
   maxLength: number;
 }
 
+export interface ConceptLessonContent {
+  title: string;
+  explanation: string;
+  workedExample: string;
+  titleKey: string;
+  explanationKey: string;
+  workedExampleKey: string;
+  worksheetId?: string;
+}
+
 export interface PatternCompleteContent {
   items: string[];
   choices: Array<{ id: string; label: string; correct: boolean }>;
@@ -230,7 +241,8 @@ export type Activity =
   | (ActivityBase & { type: 'MEMORY_MATCH'; content: MemoryMatchContent })
   | (ActivityBase & { type: 'SPATIAL_PUZZLE'; content: SpatialPuzzleContent })
   | (ActivityBase & { type: 'DRAWING'; content: DrawingContent })
-  | (ActivityBase & { type: 'OPEN_WRITING'; content: OpenWritingContent });
+  | (ActivityBase & { type: 'OPEN_WRITING'; content: OpenWritingContent })
+  | (ActivityBase & { type: 'CONCEPT_LESSON'; content: ConceptLessonContent });
 
 export interface SessionResult {
   subjectId: import('../curriculum/subjects').SubjectId;

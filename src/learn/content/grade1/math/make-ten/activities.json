@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ageGroup": "grade1",
+  "activities": [
+    {
+      "id": "grade1-make-ten-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "make-ten",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "instructionKey": "grade1-make-ten-instruction",
+      "titleKey": "grade1-make-ten-title",
+      "explanationKey": "grade1-make-ten-explanation",
+      "workedExampleKey": "grade1-make-ten-example",
+      "worksheetId": "grade1-make-ten"
+    },
+    {
+      "id": "grade1-make-ten-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "make-ten",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "grade1-make-ten-practice",
+      "options": [
+        { "id": "13", "label": "13" },
+        { "id": "12", "label": "12" },
+        { "id": "14", "label": "14" }
+      ],
+      "answer": "13"
+    },
+    {
+      "id": "grade1-make-ten-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "make-ten",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "grade1-make-ten-practice-2",
+      "options": [
+        { "id": "15", "label": "15" },
+        { "id": "16", "label": "16" },
+        { "id": "14", "label": "14" }
+      ],
+      "answer": "16"
+    }
+  ]
+}

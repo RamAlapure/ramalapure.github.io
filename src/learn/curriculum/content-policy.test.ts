@@ -3,9 +3,11 @@ import { contentLanguageForSubject } from './content-policy';
 import { canonicalSubjectId } from './subjects';
 
 describe('content policy', () => {
-  it('keeps literacy, numeracy, and EVS in English', () => {
+  it('keeps literacy and EVS in English and localizes the number strand to the selected language', () => {
     expect(contentLanguageForSubject('literacy')).toBe('en');
     expect(contentLanguageForSubject('numeracy')).toBe('en');
+    expect(contentLanguageForSubject('numeracy', undefined, 'hi')).toBe('hi');
+    expect(contentLanguageForSubject('numeracy', undefined, 'mr')).toBe('mr');
     expect(contentLanguageForSubject('evs')).toBe('en');
   });
 

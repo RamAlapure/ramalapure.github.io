@@ -1,4 +1,4 @@
-export const LEVELS = ['nursery', 'jkg', 'skg', 'grade1'] as const;
+export const LEVELS = ['nursery', 'jkg', 'skg', 'grade1', 'grade2', 'grade3'] as const;
 export type LevelId = (typeof LEVELS)[number];
 
 export const LEVEL_ORDER: Record<LevelId, number> = {
@@ -6,6 +6,8 @@ export const LEVEL_ORDER: Record<LevelId, number> = {
   jkg: 1,
   skg: 2,
   grade1: 3,
+  grade2: 4,
+  grade3: 5,
 };
 
 /** @deprecated Use LevelId — kept for persisted profile field compatibility. */
@@ -13,7 +15,11 @@ export type AgeGroup = LevelId;
 
 export function normalizeLevel(value: string | undefined): LevelId {
   if (value === 'class1' || value === 'grade1') return 'grade1';
-  if (value === 'jkg' || value === 'skg' || value === 'nursery') return value;
+  if (value === 'class2' || value === 'grade2') return 'grade2';
+  if (value === 'class3' || value === 'grade3') return 'grade3';
+  if (value === 'grade2' || value === 'grade3' || value === 'jkg' || value === 'skg' || value === 'nursery') {
+    return value;
+  }
   return 'nursery';
 }
 
@@ -39,9 +45,12 @@ export function levelLabelKey(level: LevelId): string {
       return 'parent.ageSkg';
     case 'grade1':
       return 'parent.ageGrade1';
+    case 'grade2':
+      return 'parent.ageGrade2';
+    case 'grade3':
+      return 'parent.ageGrade3';
     default: {
-      const unexpected: never = level;
-      throw new Error(`Unhandled level: ${unexpected}`);
+      throw new Error(`Unhandled level: ${level}`);
     }
   }
 }

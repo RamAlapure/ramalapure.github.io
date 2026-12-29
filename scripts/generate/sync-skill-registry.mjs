@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const contentRoot = join(root, 'src', 'learn', 'content');
 const outPath = join(root, 'src', 'learn', 'curriculum', 'skill-registry.data.json');
 
-const LEVEL_ORDER = { nursery: 0, jkg: 1, skg: 2, grade1: 3 };
+const LEVEL_ORDER = { nursery: 0, jkg: 1, skg: 2, grade1: 3, grade2: 4, grade3: 5 };
 
 function inferStrand(skill, subjectId) {
   if (skill.startsWith('hindi-') || skill.startsWith('marathi-')) return 'literacy';

@@ -27,13 +27,16 @@ export function ActivityScreen({
   onBack,
 }: ActivityScreenProps) {
   const { speakInstruction } = useLearnAudio();
-  const { tUi, tUiDigits } = useLearnI18n();
+  const { language, tUi, tUiDigits } = useLearnI18n();
   const [confirmExit, setConfirmExit] = useState(false);
   const [showSkip, setShowSkip] = useState(activity.type !== 'TRACING');
 
   useEffect(() => {
-    speakInstruction(activity.instruction, contentLanguageForSubject(activity.subjectId, activity.skill));
-  }, [activity.instruction, activity.skill, activity.subjectId, speakInstruction]);
+    speakInstruction(
+      activity.instruction,
+      contentLanguageForSubject(activity.subjectId, activity.skill, language),
+    );
+  }, [activity.instruction, activity.skill, activity.subjectId, language, speakInstruction]);
 
   useEffect(() => {
     if (activity.type !== 'TRACING') {

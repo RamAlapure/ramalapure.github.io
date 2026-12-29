@@ -22,7 +22,10 @@ describe('level order', () => {
   it('walks the ladder in sequence', () => {
     expect(previousLevel('jkg')).toBe('nursery');
     expect(nextLevel('nursery')).toBe('jkg');
-    expect(nextLevel('grade1')).toBeNull();
+    expect(nextLevel('grade1')).toBe('grade2');
+    expect(nextLevel('grade2')).toBe('grade3');
+    expect(nextLevel('grade3')).toBeNull();
+    expect(previousLevel('grade3')).toBe('grade2');
     expect(previousLevel('nursery')).toBeNull();
   });
 });

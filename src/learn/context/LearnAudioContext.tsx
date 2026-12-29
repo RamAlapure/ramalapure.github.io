@@ -49,7 +49,7 @@ export function LearnAudioProvider({
 
   useEffect(() => () => stopSpeech(), []);
 
-  const language: LearnLanguage = 'en';
+  const language = settings.language;
 
   const speakText = useCallback(
     (text: string, spokenLanguage: LearnLanguage = language) => {

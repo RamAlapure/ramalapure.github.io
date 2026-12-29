@@ -1,0 +1,11 @@
+{
+  "id": "grade3-cbse",
+  "version": 1,
+  "level": "grade3",
+  "framework": "CBSE",
+  "frameworkReference": "NCF-SE-2023",
+  "label": "Grade 3 — CBSE Primary Mathematics Pilot",
+  "subjects": ["numeracy"],
+  "activityPacks": ["math/activities.json"],
+  "outcomeCodes": []
+}

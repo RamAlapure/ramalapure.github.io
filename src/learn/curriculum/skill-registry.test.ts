@@ -62,6 +62,19 @@ describe('skill registry', () => {
     expect(getSkillPrerequisites('grade1', 'coin-count')).toEqual(['addition-within-100']);
   });
 
+  it('connects make-ten review and primary place-value, addition, and subtraction progressions', () => {
+    expect(getSkillRegistryEntry('make-ten')?.levels).toEqual(['skg', 'grade1']);
+    expect(getSkillPrerequisites('skg', 'make-ten')).toEqual(['addition-within-10']);
+    expect(getSkillPrerequisites('grade1', 'make-ten')).toEqual(['addition-within-20']);
+    expect(getSkillPrerequisites('grade2', 'addition-within-1000')).toEqual([
+      'place-value-to-1000',
+      'addition-within-100',
+    ]);
+    expect(getSkillPrerequisites('grade3', 'subtraction-within-10000')).toEqual([
+      'addition-within-10000',
+    ]);
+  });
+
   it('maps registry entries into level skill defs with domains', () => {
     const nurserySkills = getSkillsForLevel('nursery');
     const counting = nurserySkills.find((skill) => skill.id === 'count-objects');

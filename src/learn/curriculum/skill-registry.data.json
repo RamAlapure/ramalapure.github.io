@@ -26,6 +26,32 @@
     "domain": "Number Sense"
   },
   {
+    "id": "addition-within-1000",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "addition-within-10000",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
     "id": "addition-within-20",
     "levels": [
       "skg"
@@ -641,6 +667,20 @@
     "domain": "Phonics"
   },
   {
+    "id": "make-ten",
+    "levels": [
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
     "id": "marathi-letter-recognition",
     "levels": [
       "nursery",
@@ -1145,6 +1185,32 @@
     "domain": "Number Sense"
   },
   {
+    "id": "place-value-to-1000",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "place-value-to-10000",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
     "id": "read-comprehend",
     "levels": [
       "skg"
@@ -1550,6 +1616,32 @@
       "grade1"
     ],
     "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "subtraction-within-1000",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "subtraction-within-10000",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
     "subjectId": "math",
     "allowedSubjectIds": [
       "math"

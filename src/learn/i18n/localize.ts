@@ -292,6 +292,14 @@ function localizeDefinition(
     case 'DRAWING':
     case 'OPEN_WRITING':
       return { ...definition, instruction };
+    case 'CONCEPT_LESSON':
+      return {
+        ...definition,
+        instruction,
+        title: translateActivity(language, definition.titleKey),
+        explanation: translateActivity(language, definition.explanationKey),
+        workedExample: translateActivity(language, definition.workedExampleKey),
+      };
     case 'BEGINNING_SOUND':
       return localizeImageChoice(definition, language, instruction);
     default:

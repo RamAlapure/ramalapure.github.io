@@ -122,4 +122,44 @@ describe('buildAdaptiveSubjectSession', () => {
     const plan = buildAdaptiveSubjectSession('time', baseStore(), 5);
     expect(plan.activities).toEqual([]);
   });
+
+  it('starts fresh Grade 2 strands with a lesson and rotates past lessons already seen', async () => {
+    await ensureActivitiesLoaded('grade2');
+    const store = baseStore({
+      profile: {
+        id: 'child-grade2',
+        name: 'Test',
+        ageGroup: 'grade2',
+        createdAt: '2026-01-01T00:00:00.000Z',
+      },
+    });
+
+    const firstPlan = buildAdaptiveSubjectSession('numeracy', store, 4);
+    expect(firstPlan.activities[0]?.type).toBe('CONCEPT_LESSON');
+    expect(firstPlan.activities.some((activity) => activity.type === 'MULTIPLE_CHOICE')).toBe(true);
+
+    const firstLesson = firstPlan.activities[0];
+    if (!firstLesson || firstLesson.type !== 'CONCEPT_LESSON') {
+      throw new Error('Expected the fresh Grade 2 session to start with a concept lesson.');
+    }
+
+    const nextStore = baseStore({
+      ...store,
+      activityResults: [{
+        activityId: firstLesson.id,
+        subjectId: 'numeracy',
+        skill: firstLesson.skill,
+        correct: true,
+        attempts: 1,
+        responseTimeMs: 1000,
+        completedAt: new Date().toISOString(),
+        difficulty: firstLesson.difficulty,
+        level: 'grade2',
+        firstAttemptCorrect: true,
+      }],
+    });
+    const nextPlan = buildAdaptiveSubjectSession('numeracy', nextStore, 4);
+    expect(nextPlan.activities[0]?.type).toBe('CONCEPT_LESSON');
+    expect(nextPlan.activities[0]?.id).not.toBe(firstLesson.id);
+  });
 });

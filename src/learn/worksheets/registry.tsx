@@ -26,6 +26,12 @@ import {
   SeniorKgMarathiWorksheet,
 } from './pages/skg';
 import {
+  GradeOneMakeTenWorksheet,
+  GradeThreeNumberWorksheet,
+  GradeTwoNumberWorksheet,
+  SeniorKgMakeTenWorksheet,
+} from './pages/math-strands';
+import {
   GradeOneMathWorksheet,
   JuniorKgSoundsWorksheet,
   NurseryYellowWorksheet,
@@ -54,6 +60,10 @@ export const WORKSHEET_IDS = [
   'grade1-plant',
   'grade1-hindi',
   'grade1-marathi',
+  'skg-make-ten',
+  'grade1-make-ten',
+  'grade2-number-strand',
+  'grade3-number-strand',
 ] as const;
 export type WorksheetId = (typeof WORKSHEET_IDS)[number];
 
@@ -247,6 +257,42 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     descriptionKey: 'worksheets.grade1Marathi.description',
     printTitle: 'वाक्य लिहा',
     Renderer: GradeOneMarathiWorksheet,
+  },
+  {
+    id: 'skg-make-ten',
+    level: 'skg',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.skgMakeTen.title',
+    descriptionKey: 'worksheets.skgMakeTen.description',
+    printTitle: 'Make ten',
+    Renderer: SeniorKgMakeTenWorksheet,
+  },
+  {
+    id: 'grade1-make-ten',
+    level: 'grade1',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.grade1MakeTen.title',
+    descriptionKey: 'worksheets.grade1MakeTen.description',
+    printTitle: 'Make ten, keep the total',
+    Renderer: GradeOneMakeTenWorksheet,
+  },
+  {
+    id: 'grade2-number-strand',
+    level: 'grade2',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.grade2NumberStrand.title',
+    descriptionKey: 'worksheets.grade2NumberStrand.description',
+    printTitle: 'Numbers to 1,000',
+    Renderer: GradeTwoNumberWorksheet,
+  },
+  {
+    id: 'grade3-number-strand',
+    level: 'grade3',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.grade3NumberStrand.title',
+    descriptionKey: 'worksheets.grade3NumberStrand.description',
+    printTitle: 'Numbers to 10,000',
+    Renderer: GradeThreeNumberWorksheet,
   },
 ];
 

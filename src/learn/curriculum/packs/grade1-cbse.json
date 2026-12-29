@@ -1,5 +1,6 @@
 {
   "id": "grade1-cbse",
+  "version": 1,
   "level": "grade1",
   "framework": "CBSE",
   "frameworkReference": "NCF-FS-2022",
@@ -8,6 +9,7 @@
   "activityPacks": [
     "numbers/activities.json",
     "math/activities.json",
+    "math/make-ten/activities.json",
     "reading/activities.json",
     "writing/activities.json",
     "reasoning/activities.json",
