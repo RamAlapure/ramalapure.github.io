@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { ensureAuthoredActivitiesLoaded } from '../content/load';
+import type { LevelId } from '../curriculum/levels';
 import type { ActivityResult } from '../storage/types';
 import { buildGameTasks } from './ShortGamesScreen';
 import {
+  getAvailableShortGamePresets,
   getShortGameProgress,
-  nextFinishOrderTarget,
   nextPackOrderTarget,
-  selectFreshSourceId,
-  selectFreshWordId,
+  selectFreshSourceIds,
   SHORT_GAME_PRESETS,
 } from './short-games';
 
@@ -31,50 +31,82 @@ describe('short-game progression', () => {
     expect(nextPackOrderTarget([])).toBe(3);
     expect(nextPackOrderTarget([result('game-pack-order-v1-fresh-3-spoons', true)])).toBe(4);
     expect(nextPackOrderTarget([result('game-pack-order-v1-fresh-3-spoons', false)])).toBe(2);
+    expect(nextPackOrderTarget([], 4, 10)).toBe(6);
+    expect(nextPackOrderTarget([result('game-pack-order-v2-fresh-level-grade1-count-q6', true)], 4, 10)).toBe(7);
   });
 
-  it('raises or lowers the next finish-order quantity within its reviewed range', () => {
-    expect(nextFinishOrderTarget([])).toBe(9);
-    expect(nextFinishOrderTarget([result('game-finish-order-v1-fresh-9-brushes', true)])).toBe(10);
-    expect(nextFinishOrderTarget([result('game-finish-order-v1-fresh-9-brushes', false)])).toBe(8);
-    expect(nextFinishOrderTarget([result('game-finish-order-v1-fresh-10-brushes', true)])).toBe(10);
-  });
-
-  it('selects a fresh word task before reusing one and reports child progress', () => {
-    const words = ['jkg-words-build-map', 'jkg-words-build-mat', 'jkg-words-build-tap', 'jkg-words-build-cat'];
-    expect(selectFreshWordId(words, [])).toBe('jkg-words-build-tap');
-    expect(selectFreshWordId(words, [result('game-build-word-v1-fresh-jkg-words-build-tap', true)])).toBe('jkg-words-build-cat');
+  it('selects fresh tasks before repeating and reports child progress', () => {
+    const sources = ['source-a', 'source-b', 'source-c', 'source-d'];
+    expect(selectFreshSourceIds('pack-order', sources, [], 2)).toEqual(['source-a', 'source-b']);
+    expect(selectFreshSourceIds(
+      'pack-order',
+      sources,
+      [result('game-pack-order-v2-fresh-source-a-q4', true)],
+      2,
+    )).toEqual(['source-b', 'source-c']);
     expect(getShortGameProgress([
       result('game-pack-order-v1-practice-4-apples', true),
       result('game-pack-order-v1-fresh-3-spoons', false),
     ], 'pack-order')).toEqual({ attempts: 2, correctFirstTry: 1 });
   });
 
-  it('includes shape and pattern games and rotates their fresh source tasks', () => {
+  it('includes shape and pattern games', () => {
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('shape-hunt');
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('finish-pattern');
-    const candidates = ['shapes-find-triangle', 'shapes-find-rectangle'];
-    expect(selectFreshSourceId('shape-hunt', candidates, [])).toBe(candidates[0]);
-    expect(selectFreshSourceId(
-      'shape-hunt',
-      candidates,
-      [result('game-shape-hunt-v1-fresh-shapes-find-triangle', true)],
-    )).toBe(candidates[1]);
   });
 
-  it('builds three stages for shape and pattern games from authored activities', async () => {
-    const localizedLevels = await Promise.all((['en', 'hi', 'mr'] as const).map(async (language) => ({
-      nursery: await ensureAuthoredActivitiesLoaded('nursery', language),
-      jkg: await ensureAuthoredActivitiesLoaded('jkg', language),
-    })));
+  it('offers age-appropriate games and builds seven rounds through Grade 1', async () => {
+    const levels: LevelId[] = ['nursery', 'jkg', 'skg', 'grade1'];
+    const activitiesByLevel = new Map(
+      await Promise.all(
+        levels.map(async (level) => [
+          level,
+          await ensureAuthoredActivitiesLoaded(level, 'en'),
+        ] as const),
+      ),
+    );
 
-    for (const { nursery, jkg } of localizedLevels) {
-      const shapeTasks = buildGameTasks('shape-hunt', 1, nursery, []);
-      const patternTasks = buildGameTasks('finish-pattern', 1, jkg, []);
-      expect(shapeTasks.map((task) => task.stage)).toEqual(['worked', 'practice', 'fresh']);
-      expect(shapeTasks.map((task) => task.kind)).toEqual(['shape', 'shape', 'shape']);
-      expect(patternTasks.map((task) => task.stage)).toEqual(['worked', 'practice', 'fresh']);
-      expect(patternTasks.map((task) => task.kind)).toEqual(['pattern', 'pattern', 'pattern']);
+    expect(getAvailableShortGamePresets('nursery').map((preset) => preset.id)).toEqual([
+      'pack-order',
+      'shape-hunt',
+    ]);
+    for (const level of levels.slice(1)) {
+      expect(getAvailableShortGamePresets(level)).toHaveLength(5);
+    }
+
+    for (const level of levels) {
+      const activities = activitiesByLevel.get(level);
+      if (!activities) throw new Error(`Missing test content for ${level}.`);
+      const shapeActivities = level === 'nursery'
+        ? activities
+        : [...activitiesByLevel.get('nursery')!, ...activities];
+      for (const preset of getAvailableShortGamePresets(level)) {
+        const tasks = buildGameTasks(
+          preset.id,
+          preset.revision,
+          preset.id === 'shape-hunt' ? shapeActivities : activities,
+          [],
+          level,
+        );
+        expect(tasks).toHaveLength(7);
+        expect(tasks.map((task) => task.stage)).toEqual([
+          'worked',
+          'practice',
+          'fresh',
+          'fresh',
+          'fresh',
+          'fresh',
+          'fresh',
+        ]);
+        expect(new Set(tasks.map((task) => task.id)).size).toBe(7);
+        expect(tasks.every((task) => task.level === level && task.skill === preset.skill)).toBe(true);
+        if (preset.id === 'pack-order') {
+          expect(tasks.every((task) => task.kind !== 'pack' || task.quantity <= 10)).toBe(true);
+        }
+        if (preset.id === 'finish-order') {
+          expect(tasks.every((task) => task.kind !== 'finish' || task.total <= 20)).toBe(true);
+        }
+      }
     }
   });
 });

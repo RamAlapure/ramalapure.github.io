@@ -513,6 +513,7 @@ export default function LearnApp() {
       case 'games':
         return (
           <ShortGamesScreen
+            learnerLevel={learnerLevel}
             language={language}
             results={gamesReturn === 'home' ? store.activityResults : []}
             canRecordProgress={gamesReturn === 'home' && Boolean(store.profile)}

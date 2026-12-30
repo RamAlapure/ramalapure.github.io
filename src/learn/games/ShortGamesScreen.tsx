@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type {
   Activity,
-  AdditionContent,
   PatternCompleteContent,
   ShapeSelectionContent,
-  WordBuildContent,
 } from '../app/types';
 import { useLearnAudio } from '../context/LearnAudioContext';
 import { useLearnI18n } from '../context/LearnI18nContext';
@@ -15,15 +13,17 @@ import type { LearnLanguage } from '../i18n/types';
 import type { ActivityAttemptInput, ActivityResult } from '../storage/types';
 import {
   getShortGameProgress,
-  nextFinishOrderTarget,
+  getAvailableShortGamePresets,
+  getShortGameContentLevel,
   nextPackOrderTarget,
-  selectFreshSourceId,
-  selectFreshWordId,
+  selectFreshSourceIds,
   SHORT_GAME_PRESETS,
   type ShortGameId,
 } from './short-games';
 
 type GameStage = 'worked' | 'practice' | 'fresh';
+const GAME_ROUND_COUNT = 7;
+const FRESH_ROUND_COUNT = GAME_ROUND_COUNT - 2;
 
 interface GameTaskBase {
   id: string;
@@ -78,6 +78,7 @@ const GAME_EMOJI: Record<ShortGameId, string> = {
 };
 
 interface ShortGamesScreenProps {
+  learnerLevel: LevelId;
   language: LearnLanguage;
   results: ActivityResult[];
   canRecordProgress: boolean;
@@ -85,75 +86,18 @@ interface ShortGamesScreenProps {
   onBack: () => void;
 }
 
-function findActivity(activities: Activity[], id: string): Activity {
-  const activity = activities.find((candidate) => candidate.id === id);
-  if (!activity) throw new Error(`Short-game source activity not found: ${id}`);
-  return activity;
-}
-
-function findWordActivity(activities: Activity[], id: string): Activity & { type: 'WORD_BUILD' } {
-  const activity = findActivity(activities, id);
-  if (activity.type !== 'WORD_BUILD') {
-    throw new Error(`Short-game source activity must build a word: ${id}`);
-  }
-  return activity;
-}
-
-function findCountingActivity(activities: Activity[], quantity: number): Activity & { type: 'COUNTING' } {
-  const activity = activities.find(
-    (candidate) => candidate.type === 'COUNTING' && candidate.content.count === quantity,
-  );
-  if (!activity || activity.type !== 'COUNTING') {
-    throw new Error(`Short-game counting source not found for quantity ${quantity}`);
-  }
-  return activity;
-}
-
-function findShapeActivity(activities: Activity[], id: string): Activity & { type: 'SHAPE_SELECTION' } {
-  const activity = findActivity(activities, id);
-  if (activity.type !== 'SHAPE_SELECTION') {
-    throw new Error(`Short-game source must select a shape: ${id}`);
-  }
-  return activity;
-}
-
-function findPatternActivity(activities: Activity[], id: string): Activity & { type: 'PATTERN_COMPLETE' } {
-  const activity = findActivity(activities, id);
-  if (activity.type !== 'PATTERN_COMPLETE') {
-    throw new Error(`Short-game source must complete a pattern: ${id}`);
-  }
-  return activity;
-}
-
-function findMissingAddendActivity(
-  activities: Activity[],
-  total: number,
-  ready: number,
-): Activity & { type: 'ADDITION' } {
-  const activity = activities.find(
-    (candidate) =>
-      candidate.type === 'ADDITION' &&
-      candidate.content.mode === 'missing-addend' &&
-      candidate.content.sum === total &&
-      candidate.content.leftCount === ready,
-  );
-  if (!activity || activity.type !== 'ADDITION') {
-    throw new Error(`Short-game number-bond source not found for ${ready} to ${total}`);
-  }
-  return activity;
-}
-
 function makeTask(
   id: string,
   source: Activity,
   level: LevelId,
   stage: GameStage,
+  skill = source.skill,
 ): GameTaskBase {
   return {
     id,
     source,
     subjectId: source.subjectId,
-    skill: source.skill,
+    skill,
     difficulty: source.difficulty,
     level,
     stage,
@@ -169,128 +113,182 @@ export function buildGameTasks(
   revision: number,
   activities: Activity[],
   results: ActivityResult[],
+  level: LevelId,
 ): GameTask[] {
+  const preset = SHORT_GAME_PRESETS.find((candidate) => candidate.id === gameId);
+  if (!preset) throw new Error(`Unknown short game: ${gameId}`);
+  const makeGameTask = (source: Activity, stage: GameStage, variant: string) =>
+    makeTask(gameTaskId(gameId, revision, stage, variant), source, level, stage, preset.skill);
+  const variantFor = (sourceId: string) => `level-${level}-${sourceId}`;
+
   if (gameId === 'pack-order') {
-    const sampleSource = findCountingActivity(activities, 2);
-    const practiceSource = findCountingActivity(activities, 4);
-    const quantity = nextPackOrderTarget(results);
-    const freshSource = findCountingActivity(activities, quantity);
-    return [
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'worked', 'two-apples'), sampleSource, 'nursery', 'worked'),
-        kind: 'pack',
-        quantity: 2,
-        itemEmoji: '🍎',
-        itemLabelKey: 'games.item.apples',
-      },
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'practice', 'four-apples'), practiceSource, 'nursery', 'practice'),
-        kind: 'pack',
-        quantity: 4,
-        itemEmoji: '🍎',
-        itemLabelKey: 'games.item.apples',
-      },
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'fresh', `${quantity}-spoons`), freshSource, 'nursery', 'fresh'),
+    const sources = activities
+      .filter((activity): activity is Activity & { type: 'COUNTING' } => activity.type === 'COUNTING')
+      .sort((left, right) => left.content.count - right.content.count || left.id.localeCompare(right.id));
+    if (sources.length < GAME_ROUND_COUNT) {
+      throw new Error(`Pack-order requires at least ${GAME_ROUND_COUNT} counting activities for ${level}.`);
+    }
+    const contentLevel = getShortGameContentLevel(level);
+    const quantityRange: Record<LevelId, { min: number; max: number }> = {
+      nursery: { min: 1, max: 5 },
+      jkg: { min: 2, max: 8 },
+      skg: { min: 3, max: 9 },
+      grade1: { min: 4, max: 10 },
+      grade2: { min: 4, max: 10 },
+      grade3: { min: 4, max: 10 },
+    };
+    const { min, max } = quantityRange[contentLevel];
+    const packTask = (
+      source: Activity & { type: 'COUNTING' },
+      stage: GameStage,
+      quantity: number,
+    ): PackOrderTask => {
+      return {
+        ...makeGameTask(source, stage, `${variantFor(source.id)}-q${quantity}`),
         kind: 'pack',
         quantity,
-        itemEmoji: '🥄',
-        itemLabelKey: 'games.item.spoons',
-      },
+        itemEmoji: source.content.itemEmoji,
+        itemLabelKey: 'games.item.objects',
+      };
+    };
+    const freshSources = selectFreshSourceIds(
+      gameId,
+      sources.slice(2).map((source) => variantFor(source.id)),
+      results,
+      FRESH_ROUND_COUNT,
+    );
+    const sourceByVariant = new Map(sources.map((source) => [variantFor(source.id), source]));
+    const freshTarget = nextPackOrderTarget(results, min, max);
+    return [
+      packTask(sources[0], 'worked', min),
+      packTask(sources[1], 'practice', Math.min(max, min + 1)),
+      ...freshSources.map((variant, index) => {
+        const source = sourceByVariant.get(variant);
+        if (!source) throw new Error(`Pack-order source activity not found: ${variant}`);
+        return packTask(source, 'fresh', Math.min(max, freshTarget + index));
+      }),
     ];
   }
 
   if (gameId === 'finish-order') {
-    const sampleSource = findMissingAddendActivity(activities, 5, 2);
-    const practiceSource = findMissingAddendActivity(activities, 6, 4);
-    const total = nextFinishOrderTarget(results);
-    const ready = 5;
-    const freshSource = findMissingAddendActivity(activities, total, ready);
-    return [
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'worked', 'five-plates'), sampleSource, 'skg', 'worked'),
+    const sources = activities
+      .filter(
+        (activity): activity is Activity & { type: 'ADDITION' } =>
+          activity.type === 'ADDITION' &&
+          activity.content.mode === 'missing-addend' &&
+          activity.content.sum !== undefined &&
+          activity.content.sum <= 20 &&
+          activity.content.leftCount !== undefined,
+      )
+      .sort(
+        (left, right) =>
+          (left.content.sum ?? 0) - (right.content.sum ?? 0) ||
+          (left.content.leftCount ?? 0) - (right.content.leftCount ?? 0) ||
+          left.id.localeCompare(right.id),
+      );
+    if (sources.length < GAME_ROUND_COUNT) {
+      throw new Error(`Finish-order requires at least ${GAME_ROUND_COUNT} number-bond activities for ${level}.`);
+    }
+    const finishTask = (source: Activity & { type: 'ADDITION' }, stage: GameStage): FinishOrderTask => {
+      const { sum, leftCount } = source.content;
+      if (sum === undefined || leftCount === undefined) {
+        throw new Error(`Finish-order source must include a total and a ready quantity: ${source.id}`);
+      }
+      return {
+        ...makeGameTask(source, stage, variantFor(source.id)),
         kind: 'finish',
-        total: 5,
-        ready: 2,
+        total: sum,
+        ready: leftCount,
         itemEmoji: '🍽️',
         itemLabelKey: 'games.item.plates',
-      },
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'practice', 'six-cups'), practiceSource, 'skg', 'practice'),
-        kind: 'finish',
-        total: 6,
-        ready: 4,
-        itemEmoji: '🥤',
-        itemLabelKey: 'games.item.cups',
-      },
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'fresh', `${total}-brushes`), freshSource, 'skg', 'fresh'),
-        kind: 'finish',
-        total,
-        ready,
-        itemEmoji: '🪥',
-        itemLabelKey: 'games.item.brushes',
-      },
+      };
+    };
+    const freshSources = selectFreshSourceIds(
+      gameId,
+      sources.slice(2).map((source) => variantFor(source.id)),
+      results,
+      FRESH_ROUND_COUNT,
+    );
+    const sourceByVariant = new Map(sources.map((source) => [variantFor(source.id), source]));
+    return [
+      finishTask(sources[0], 'worked'),
+      finishTask(sources[1], 'practice'),
+      ...freshSources.map((variant) => {
+        const source = sourceByVariant.get(variant);
+        if (!source) throw new Error(`Finish-order source activity not found: ${variant}`);
+        return finishTask(source, 'fresh');
+      }),
     ];
   }
 
   if (gameId === 'shape-hunt') {
-    const sampleSource = findShapeActivity(activities, 'shapes-find-circle');
-    const practiceSource = findShapeActivity(activities, 'shapes-find-square');
-    const freshSourceId = selectFreshSourceId(
+    const shapeSources = activities
+      .filter((activity): activity is Activity & { type: 'SHAPE_SELECTION' } => activity.type === 'SHAPE_SELECTION')
+      .sort((left, right) => left.id.localeCompare(right.id));
+    if (shapeSources.length === 0) throw new Error('Shape-hunt requires authored shape-selection activities.');
+    const variants = Array.from({ length: GAME_ROUND_COUNT }, (_, index) => {
+      const source = shapeSources[index % shapeSources.length];
+      const shapes = source.content.shapes;
+      const offset = index % shapes.length;
+      const ordered = [...shapes.slice(offset), ...shapes.slice(0, offset)];
+      if (index >= shapes.length) ordered.reverse();
+      return {
+        id: `${source.id}-layout-${index + 1}`,
+        source,
+        content: { ...source.content, shapes: ordered },
+      };
+    });
+    const variantForShape = (id: string) => variantFor(id);
+    const freshVariants = selectFreshSourceIds(
       gameId,
-      ['shapes-find-triangle', 'shapes-find-rectangle', 'shapes-find-oval'],
+      variants.slice(2).map((variant) => variantForShape(variant.id)),
       results,
+      FRESH_ROUND_COUNT,
     );
-    const freshSource = findShapeActivity(activities, freshSourceId);
+    const variantById = new Map(variants.map((variant) => [variantForShape(variant.id), variant]));
+    const shapeTask = (variant: (typeof variants)[number], stage: GameStage): ShapeHuntTask => ({
+      ...makeGameTask(variant.source, stage, variantForShape(variant.id)),
+      kind: 'shape',
+      content: variant.content,
+    });
     return [
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'worked', 'circle'), sampleSource, 'nursery', 'worked'),
-        kind: 'shape',
-        content: sampleSource.content,
-      },
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'practice', 'square'), practiceSource, 'nursery', 'practice'),
-        kind: 'shape',
-        content: practiceSource.content,
-      },
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'fresh', freshSource.id), freshSource, 'nursery', 'fresh'),
-        kind: 'shape',
-        content: freshSource.content,
-      },
+      shapeTask(variants[0], 'worked'),
+      shapeTask(variants[1], 'practice'),
+      ...freshVariants.map((id) => {
+        const variant = variantById.get(id);
+        if (!variant) throw new Error(`Shape-hunt source activity not found: ${id}`);
+        return shapeTask(variant, 'fresh');
+      }),
     ];
   }
 
   if (gameId === 'finish-pattern') {
-    const sampleSource = findPatternActivity(activities, 'jkg-patterns-ab-red-blue-1');
-    const practiceSource = findPatternActivity(activities, 'jkg-patterns-ab-circle-square-2');
-    const freshSourceId = selectFreshSourceId(
+    const sources = activities
+      .filter((activity): activity is Activity & { type: 'PATTERN_COMPLETE' } => activity.type === 'PATTERN_COMPLETE')
+      .sort((left, right) => left.id.localeCompare(right.id));
+    if (sources.length < GAME_ROUND_COUNT) {
+      throw new Error(`Finish-pattern requires at least ${GAME_ROUND_COUNT} pattern activities for ${level}.`);
+    }
+    const patternTask = (source: Activity & { type: 'PATTERN_COMPLETE' }, stage: GameStage): FinishPatternTask => ({
+      ...makeGameTask(source, stage, variantFor(source.id)),
+      kind: 'pattern',
+      content: source.content,
+    });
+    const freshSources = selectFreshSourceIds(
       gameId,
-      [
-        'jkg-patterns-aab-star-3',
-        'jkg-patterns-abc-colors-4',
-        'jkg-patterns-grow-plant-5',
-      ],
+      sources.slice(2).map((source) => variantFor(source.id)),
       results,
+      FRESH_ROUND_COUNT,
     );
-    const freshSource = findPatternActivity(activities, freshSourceId);
+    const sourceByVariant = new Map(sources.map((source) => [variantFor(source.id), source]));
     return [
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'worked', 'red-blue'), sampleSource, 'jkg', 'worked'),
-        kind: 'pattern',
-        content: sampleSource.content,
-      },
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'practice', 'circle-square'), practiceSource, 'jkg', 'practice'),
-        kind: 'pattern',
-        content: practiceSource.content,
-      },
-      {
-        ...makeTask(gameTaskId(gameId, revision, 'fresh', freshSource.id), freshSource, 'jkg', 'fresh'),
-        kind: 'pattern',
-        content: freshSource.content,
-      },
+      patternTask(sources[0], 'worked'),
+      patternTask(sources[1], 'practice'),
+      ...freshSources.map((variant) => {
+        const source = sourceByVariant.get(variant);
+        if (!source) throw new Error(`Finish-pattern source activity not found: ${variant}`);
+        return patternTask(source, 'fresh');
+      }),
     ];
   }
 
@@ -298,47 +296,48 @@ export function buildGameTasks(
     throw new Error(`Unsupported short game: ${gameId}`);
   }
 
-  const mapSource = findWordActivity(activities, 'jkg-words-build-map');
-  const matSource = findWordActivity(activities, 'jkg-words-build-mat');
-  const wordSources = activities.filter(
-    (activity): activity is Activity & { type: 'WORD_BUILD' } => activity.type === 'WORD_BUILD',
-  );
-  const selectedFreshId = selectFreshWordId(
-    wordSources.map((activity) => activity.id),
+  const wordSources = activities
+    .filter((activity): activity is Activity & { type: 'WORD_BUILD' } => activity.type === 'WORD_BUILD')
+    .sort((left, right) => {
+      const preferredOrder = ['jkg-words-build-map', 'jkg-words-build-mat'];
+      const leftRank = preferredOrder.indexOf(left.id);
+      const rightRank = preferredOrder.indexOf(right.id);
+      if (leftRank >= 0 || rightRank >= 0) {
+        return (leftRank < 0 ? Number.MAX_SAFE_INTEGER : leftRank) -
+          (rightRank < 0 ? Number.MAX_SAFE_INTEGER : rightRank);
+      }
+      return left.id.localeCompare(right.id);
+    });
+  if (wordSources.length < GAME_ROUND_COUNT) {
+    throw new Error(`Build-word requires at least ${GAME_ROUND_COUNT} word-building activities for ${level}.`);
+  }
+  const wordTask = (source: Activity & { type: 'WORD_BUILD' }, stage: GameStage): BuildWordTask => ({
+    ...makeGameTask(source, stage, variantFor(source.id)),
+    kind: 'word',
+    word: source.content.word,
+    tiles: source.content.tiles.map((tile) => tile.letter),
+    ...(source.id === 'jkg-words-build-mat' ? { startLetters: ['M', 'A', 'P'] } : {}),
+  });
+  const freshSources = selectFreshSourceIds(
+    gameId,
+    wordSources.slice(2).map((source) => variantFor(source.id)),
     results,
+    FRESH_ROUND_COUNT,
   );
-  const freshSource = findWordActivity(activities, selectedFreshId);
-  const matContent: WordBuildContent = matSource.content;
-  const freshContent: WordBuildContent = freshSource.content;
+  const sourceByVariant = new Map(wordSources.map((source) => [variantFor(source.id), source]));
   return [
-    {
-      ...makeTask(gameTaskId(gameId, revision, 'worked', 'map'), mapSource, 'jkg', 'worked'),
-      kind: 'word',
-      word: mapSource.content.word,
-      tiles: mapSource.content.tiles.map((tile) => tile.letter),
-    },
-    {
-      ...makeTask(gameTaskId(gameId, revision, 'practice', 'mat'), matSource, 'jkg', 'practice'),
-      kind: 'word',
-      word: matContent.word,
-      tiles: matContent.tiles.map((tile) => tile.letter),
-      startLetters: ['M', 'A', 'P'],
-    },
-    {
-      ...makeTask(gameTaskId(gameId, revision, 'fresh', freshSource.id), freshSource, 'jkg', 'fresh'),
-      kind: 'word',
-      word: freshContent.word,
-      tiles: freshContent.tiles.map((tile) => tile.letter),
-    },
+    wordTask(wordSources[0], 'worked'),
+    wordTask(wordSources[1], 'practice'),
+    ...freshSources.map((variant) => {
+      const source = sourceByVariant.get(variant);
+      if (!source) throw new Error(`Build-word source activity not found: ${variant}`);
+      return wordTask(source, 'fresh');
+    }),
   ];
 }
 
-function sourceAddition(task: FinishOrderTask): AdditionContent {
-  if (task.source.type !== 'ADDITION') throw new Error('Finish-order task requires number-bond content.');
-  return task.source.content;
-}
-
 export function ShortGamesScreen({
+  learnerLevel,
   language,
   results,
   canRecordProgress,
@@ -352,6 +351,7 @@ export function ShortGamesScreen({
   const [tasks, setTasks] = useState<GameTask[]>([]);
   const [taskIndex, setTaskIndex] = useState(0);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const contentLevel = getShortGameContentLevel(learnerLevel);
   const currentTask = tasks[taskIndex];
   const spokenInstruction = currentTask
     ? getSpokenTaskInstruction(currentTask, tUi, tUiDigits)
@@ -366,25 +366,38 @@ export function ShortGamesScreen({
   async function startGame(gameId: ShortGameId) {
     const preset = SHORT_GAME_PRESETS.find((candidate) => candidate.id === gameId);
     if (!preset) throw new Error(`Unknown short game: ${gameId}`);
+    if (getAvailableShortGamePresets(learnerLevel).every((candidate) => candidate.id !== gameId)) {
+      throw new Error(`Short game ${gameId} is not available for ${learnerLevel}.`);
+    }
     setMode('loading');
     setLoadError(null);
     const contentLanguage = preset.contentLanguage === 'selected' ? language : preset.contentLanguage;
     try {
-      await ensureActivitiesLoaded(preset.level, contentLanguage);
+      await ensureActivitiesLoaded(contentLevel, contentLanguage);
+      if (gameId === 'shape-hunt' && contentLevel !== 'nursery') {
+        await ensureActivitiesLoaded('nursery', language);
+      }
     } catch (error) {
       console.error('Failed to load short-game content', error);
       setLoadError(tUi('games.loadError'));
       setMode('catalog');
       return;
     }
+    const activities = [
+      ...(gameId === 'shape-hunt' && contentLevel !== 'nursery'
+        ? getActivities('nursery', language)
+        : []),
+      ...getActivities(contentLevel, contentLanguage),
+    ];
     const nextTasks = buildGameTasks(
       gameId,
       preset.revision,
-      getActivities(preset.level, contentLanguage),
+      activities,
       results,
+      learnerLevel,
     );
-    if (nextTasks.some((task) => task.level !== preset.level || task.skill !== preset.skill)) {
-      throw new Error(`Short-game preset ${gameId} does not match its class and skill.`);
+    if (nextTasks.some((task) => task.level !== learnerLevel || task.skill !== preset.skill)) {
+      throw new Error(`Short-game preset ${gameId} does not match the learner's class and skill.`);
     }
     setSelectedGame(gameId);
     setTasks(nextTasks);
@@ -441,7 +454,7 @@ export function ShortGamesScreen({
         </header>
         {loadError ? <p className="learn-form-error" role="alert">{loadError}</p> : null}
         <div className="learn-grid learn-game-grid">
-          {SHORT_GAME_PRESETS.map((preset) => {
+          {getAvailableShortGamePresets(learnerLevel).map((preset) => {
             const progress = getShortGameProgress(results, preset.id);
             return (
               <button
@@ -454,7 +467,7 @@ export function ShortGamesScreen({
                   {GAME_EMOJI[preset.id]}
                 </span>
                 <span className="learn-card-label">{tUi(`games.${preset.id}.title`)}</span>
-                <span className="learn-subtitle">{tUi(levelLabelKey(preset.level))}</span>
+                <span className="learn-subtitle">{tUi(levelLabelKey(contentLevel))}</span>
                 <span className="learn-subtitle">{tUi(`games.${preset.id}.hint`)}</span>
                 <span className="learn-game-progress">
                   {tUiDigits('games.progress', {
@@ -563,11 +576,7 @@ function getSpokenTaskInstruction(
   if (task.stage !== 'worked') return prompt;
   if (task.kind === 'pack') return `${prompt} ${tUi('games.pack.worked')}`;
   if (task.kind === 'finish') {
-    const addition = sourceAddition(task);
-    if (addition.sum === undefined || addition.leftCount === undefined) {
-      throw new Error('Finish-order source must include a total and a ready quantity.');
-    }
-    const missing = addition.sum - addition.leftCount;
+    const missing = task.total - task.ready;
     return `${prompt} ${tUiDigits('games.finish.worked', {
       ready: task.ready,
       added: missing,
@@ -602,11 +611,7 @@ function WorkedExample({ task, onContinue }: WorkedExampleProps) {
     );
   }
   if (task.kind === 'finish') {
-    const addition = sourceAddition(task);
-    if (addition.sum === undefined || addition.leftCount === undefined) {
-      throw new Error('Finish-order source must include a total and a ready quantity.');
-    }
-    const missing = addition.sum - addition.leftCount;
+    const missing = task.total - task.ready;
     return (
       <div className="learn-game-example">
         <p>{tUiDigits('games.finish.worked', { ready: task.ready, added: missing, total: task.total })}</p>
