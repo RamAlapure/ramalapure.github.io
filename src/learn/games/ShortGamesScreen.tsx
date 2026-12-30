@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Activity, AdditionContent, WordBuildContent } from '../app/types';
 import { useLearnAudio } from '../context/LearnAudioContext';
 import { useLearnI18n } from '../context/LearnI18nContext';
+import { AudioControls } from '../components/AudioControls';
 import { levelLabelKey, type LevelId } from '../curriculum/levels';
 import { ensureActivitiesLoaded, getActivities } from '../curriculum/activities';
 import type { LearnLanguage } from '../i18n/types';
@@ -240,12 +241,22 @@ export function ShortGamesScreen({
   onBack,
 }: ShortGamesScreenProps) {
   const { tUi, tUiDigits } = useLearnI18n();
+  const { speakInstruction } = useLearnAudio();
   const [mode, setMode] = useState<'catalog' | 'loading' | 'round' | 'done'>('catalog');
   const [selectedGame, setSelectedGame] = useState<ShortGameId | null>(null);
   const [tasks, setTasks] = useState<GameTask[]>([]);
   const [taskIndex, setTaskIndex] = useState(0);
   const [loadError, setLoadError] = useState<string | null>(null);
   const currentTask = tasks[taskIndex];
+  const spokenInstruction = currentTask
+    ? getSpokenTaskInstruction(currentTask, tUi, tUiDigits)
+    : '';
+
+  useEffect(() => {
+    if (mode === 'round' && spokenInstruction) {
+      speakInstruction(spokenInstruction, language);
+    }
+  }, [currentTask?.id, language, mode, speakInstruction, spokenInstruction]);
 
   async function startGame(gameId: ShortGameId) {
     const preset = SHORT_GAME_PRESETS.find((candidate) => candidate.id === gameId);
@@ -394,6 +405,7 @@ export function ShortGamesScreen({
           <span key={task.id} className={`learn-session-dot ${index <= taskIndex ? 'is-done' : ''}`.trim()} />
         ))}
       </div>
+      <AudioControls />
       <section className="learn-panel learn-game-panel" aria-live="polite">
         <p className="learn-instruction">{instruction}</p>
         {currentTask.stage === 'worked' ? (
@@ -434,6 +446,29 @@ function getTaskInstruction(
     });
   }
   return tUi('games.word.instruction', { word: task.word });
+}
+
+function getSpokenTaskInstruction(
+  task: GameTask,
+  tUi: (key: string, params?: Record<string, string | number>) => string,
+  tUiDigits: (key: string, params?: Record<string, string | number>) => string,
+): string {
+  const prompt = getTaskInstruction(task, tUi, tUiDigits);
+  if (task.stage !== 'worked') return prompt;
+  if (task.kind === 'pack') return `${prompt} ${tUi('games.pack.worked')}`;
+  if (task.kind === 'finish') {
+    const addition = sourceAddition(task);
+    if (addition.sum === undefined || addition.leftCount === undefined) {
+      throw new Error('Finish-order source must include a total and a ready quantity.');
+    }
+    const missing = addition.sum - addition.leftCount;
+    return `${prompt} ${tUiDigits('games.finish.worked', {
+      ready: task.ready,
+      added: missing,
+      total: task.total,
+    })}`;
+  }
+  return `${prompt} ${tUi('games.word.worked')}`;
 }
 
 interface WorkedExampleProps {
@@ -544,6 +579,7 @@ function PackOrderInteraction({
   onContinue,
   startedAt,
 }: InteractionProps<PackOrderTask>) {
+  const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
   const inventoryCount = Math.max(task.quantity + 2, 5);
   const [basket, setBasket] = useState<number[]>([]);
   const [attempts, setAttempts] = useState(0);
@@ -556,11 +592,14 @@ function PackOrderInteraction({
     if (solved) return;
     if (basket.length === task.quantity) {
       setSolved(true);
+      speakSuccess();
       onSuccess(attempts + 1, startedAt);
       return;
     }
     setAttempts((count) => count + 1);
-    setMessage(tUi('games.pack.mismatch'));
+    const retryText = tUi('games.pack.mismatch');
+    setMessage(retryText);
+    speakTryAgain();
   }
 
   return (
@@ -604,7 +643,14 @@ function PackOrderInteraction({
       {message ? <p className="learn-game-message" role="status">{message}</p> : null}
       {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
         <div className="learn-activity-actions">
-          <button type="button" className="learn-btn learn-btn-secondary" onClick={() => setHintVisible(true)}>
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            onClick={() => {
+              setHintVisible(true);
+              speakInstruction(tUi('games.pack.hint'));
+            }}
+          >
             {tUi('games.hint')}
           </button>
           <button type="button" className="learn-btn" onClick={checkBasket}>{tUi('games.check')}</button>
@@ -622,6 +668,7 @@ function FinishOrderInteraction({
   onContinue,
   startedAt,
 }: InteractionProps<FinishOrderTask>) {
+  const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
   const [added, setAdded] = useState<number[]>([]);
   const [attempts, setAttempts] = useState(0);
   const [hintVisible, setHintVisible] = useState(false);
@@ -633,11 +680,13 @@ function FinishOrderInteraction({
     if (solved) return;
     if (added.length === missing) {
       setSolved(true);
+      speakSuccess();
       onSuccess(attempts + 1, startedAt);
       return;
     }
     setAttempts((count) => count + 1);
     setMessage(tUi('games.finish.mismatch'));
+    speakTryAgain();
   }
 
   return (
@@ -691,7 +740,14 @@ function FinishOrderInteraction({
       {message ? <p className="learn-game-message" role="status">{message}</p> : null}
       {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
         <div className="learn-activity-actions">
-          <button type="button" className="learn-btn learn-btn-secondary" onClick={() => setHintVisible(true)}>
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            onClick={() => {
+              setHintVisible(true);
+              speakInstruction(tUiDigits('games.finish.hint', { ready: task.ready, total: task.total }));
+            }}
+          >
             {tUi('games.hint')}
           </button>
           <button type="button" className="learn-btn" onClick={checkOrder}>{tUi('games.check')}</button>
@@ -709,7 +765,7 @@ function BuildWordInteraction({
   onContinue,
   startedAt,
 }: InteractionProps<BuildWordTask>) {
-  const { speakInstruction } = useLearnAudio();
+  const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
   const initialSlots = useMemo(() => {
     const available = new Set(task.tiles.map((_, index) => index));
     return (task.startLetters ?? []).map((letter) => {
@@ -742,16 +798,20 @@ function BuildWordInteraction({
   function checkWord() {
     if (solved) return;
     if (slots.some((index) => index < 0)) {
-      setMessage(tUi('games.word.fillSlots'));
+      const fillText = tUi('games.word.fillSlots');
+      setMessage(fillText);
+      speakInstruction(fillText);
       return;
     }
     if (builtWord === task.word) {
       setSolved(true);
+      speakSuccess();
       onSuccess(attempts + 1, startedAt);
       return;
     }
     setAttempts((count) => count + 1);
     setMessage(tUi('games.word.tryAgain'));
+    speakTryAgain();
   }
 
   return (
@@ -831,7 +891,14 @@ function BuildWordInteraction({
       {message ? <p className="learn-game-message" role="status">{message}</p> : null}
       {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
         <div className="learn-activity-actions">
-          <button type="button" className="learn-btn learn-btn-secondary" onClick={() => setHintVisible(true)}>
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            onClick={() => {
+              setHintVisible(true);
+              speakInstruction(tUi('games.word.hint'));
+            }}
+          >
             {tUi('games.hint')}
           </button>
           <button type="button" className="learn-btn" onClick={checkWord}>{tUi('games.check')}</button>
