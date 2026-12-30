@@ -6,6 +6,7 @@ import { LearnI18nProvider } from '../../context/LearnI18nContext';
 import type { Activity } from '../../app/types';
 import { AdditionRenderer } from './AdditionRenderer';
 import { ImageChoiceRenderer } from './ImageChoiceRenderer';
+import { MultipleChoiceRenderer } from './MultipleChoiceRenderer';
 import { PlaceValueRenderer } from './PlaceValueRenderer';
 
 const settings = {
@@ -83,6 +84,48 @@ describe('activity renderer accessibility', () => {
     expect(markup).toContain('इकाइयाँ');
     expect(markup).toContain('role="img"');
     expect(markup).toContain('aria-label="स्थानिक मान: २ दहाइयाँ और ३ इकाइयाँ।"');
+  });
+
+  it('shows the guided place-value chart only on the first selected question', () => {
+    const activity: Extract<Activity, { type: 'MULTIPLE_CHOICE' }> = {
+      id: 'grade3-place-value-practice',
+      type: 'MULTIPLE_CHOICE',
+      subjectId: 'math',
+      skill: 'place-value-to-10000',
+      ageGroup: 'grade3',
+      difficulty: 2,
+      instruction: 'What is the value of 6 in 3,671?',
+      content: {
+        choices: [
+          { id: '6000', label: '6,000', correct: false },
+          { id: '600', label: '600', correct: true },
+          { id: '60', label: '60', correct: false },
+        ],
+        placeValueQuestion: { number: 3671, digit: 6, place: 'hundreds' },
+      },
+    };
+    const render = (showPlaceValueScaffold: boolean, language: 'en' | 'hi' | 'mr' = 'en') =>
+      renderWithLanguage(
+        createElement(MultipleChoiceRenderer, {
+          activity,
+          onComplete: () => {},
+          showPlaceValueScaffold,
+        }),
+        language,
+      );
+
+    const guided = render(true);
+    expect(guided).toContain('learn-place-value-guide');
+    expect(guided).toContain('Hundreds');
+    expect(guided).toContain('learn-place-value-place-choice');
+    expect(guided).toContain('Which place is the highlighted digit in?');
+    expect(guided).not.toContain('class="learn-choice');
+    expect(render(true, 'hi')).toContain('सैकड़े');
+    expect(render(true, 'mr')).toContain('शतके');
+
+    const independent = render(false);
+    expect(independent).not.toContain('learn-place-value-guide');
+    expect(independent).toContain('class="learn-choice');
   });
 
   it('exposes an equation description in the selected language', () => {

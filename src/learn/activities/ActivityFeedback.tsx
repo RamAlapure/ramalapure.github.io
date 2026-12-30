@@ -6,9 +6,10 @@ import { POINTS_PER_CORRECT } from '../rewards/constants';
 interface ActivityFeedbackProps {
   answered: boolean;
   correct: boolean;
+  explanation?: string;
 }
 
-export function ActivityFeedback({ answered, correct }: ActivityFeedbackProps) {
+export function ActivityFeedback({ answered, correct, explanation }: ActivityFeedbackProps) {
   const { speakSuccess, speakTryAgain } = useLearnAudio();
   const { tUi, tUiDigits } = useLearnI18n();
 
@@ -30,6 +31,7 @@ export function ActivityFeedback({ answered, correct }: ActivityFeedbackProps) {
         <p className="learn-points-earned">
           ⭐ {tUiDigits('feedback.points', { points: POINTS_PER_CORRECT })}
         </p>
+        {explanation ? <p className="learn-feedback-explanation">{explanation}</p> : null}
       </div>
     );
   }
@@ -38,6 +40,7 @@ export function ActivityFeedback({ answered, correct }: ActivityFeedbackProps) {
     <div className="learn-feedback-block learn-gentle" role="status" aria-live="polite">
       <p className="learn-feedback is-encourage">😊 {tUi('feedback.almost')}</p>
       <p className="learn-feedback-sub">{tUi('feedback.tryAgain')}</p>
+      {explanation ? <p className="learn-feedback-explanation">{explanation}</p> : null}
     </div>
   );
 }

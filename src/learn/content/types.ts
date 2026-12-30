@@ -3,6 +3,7 @@ import type {
   ImageChoiceLayout,
   MathMode,
   PlaceValueMode,
+  PlaceValueQuestion,
   PlaceValueSimulation,
   ShapeKind,
 } from '../app/types';
@@ -32,6 +33,7 @@ export interface MultipleChoiceAuthoring extends ActivityAuthoringBase {
   type: 'MULTIPLE_CHOICE';
   options: Array<{ id: string; label: string }>;
   answer: string;
+  placeValueQuestion?: PlaceValueQuestion;
 }
 
 export interface ImageChoiceAuthoring extends ActivityAuthoringBase {

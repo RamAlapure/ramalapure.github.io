@@ -27,6 +27,7 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         type: 'MULTIPLE_CHOICE',
         options: activity.content.choices.map((choice) => ({ id: choice.id, label: choice.label })),
         answer: correctId(activity.content.choices),
+        placeValueQuestion: activity.content.placeValueQuestion,
       };
     case 'IMAGE_CHOICE':
       return {

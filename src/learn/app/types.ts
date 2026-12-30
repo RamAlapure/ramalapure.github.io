@@ -60,6 +60,15 @@ export interface ActivityBase {
 
 export interface MultipleChoiceContent {
   choices: Array<{ id: string; label: string; correct: boolean }>;
+  placeValueQuestion?: PlaceValueQuestion;
+}
+
+export type PlaceValuePlace = 'ones' | 'tens' | 'hundreds' | 'thousands';
+
+export interface PlaceValueQuestion {
+  number: number;
+  digit: number;
+  place: PlaceValuePlace;
 }
 
 export interface ImageChoiceLayout {

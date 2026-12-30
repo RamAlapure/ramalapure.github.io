@@ -821,6 +821,11 @@ html:not([data-theme]) .learn-language-select {
   color: var(--learn-muted);
 }
 
+.learn-feedback-explanation {
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+}
+
 .learn-points-earned {
   margin: 0.35rem 0 0;
   font-size: 1rem;
@@ -2783,6 +2788,97 @@ button.learn-word-slot {
   margin-bottom: 1rem;
 }
 
+.learn-place-value-guide {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border: 1px solid var(--learn-border);
+  border-radius: 0.8rem;
+  background: var(--learn-surface);
+}
+
+.learn-place-value-guide h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.learn-place-value-guide-prompt {
+  margin: 0 0 0.45rem;
+}
+
+.learn-place-value-place-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.learn-place-value-place-choice {
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--learn-border);
+  border-radius: 0.6rem;
+  background: var(--learn-surface);
+  color: var(--learn-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.learn-place-value-place-choice.is-selected {
+  border-color: var(--learn-accent);
+  background: var(--learn-accent-soft);
+}
+
+.learn-place-value-place-choice:focus-visible {
+  outline: 3px solid var(--learn-accent);
+  outline-offset: 2px;
+}
+
+.learn-place-value-guide table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0.35rem;
+}
+
+.learn-place-value-guide th {
+  padding: 0.25rem 0.1rem;
+  font-size: clamp(0.65rem, 2.4vw, 0.85rem);
+  overflow-wrap: anywhere;
+}
+
+.learn-place-value-guide td {
+  padding: 0.55rem 0.2rem;
+  border-radius: 0.6rem;
+  background: var(--learn-accent-soft);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.learn-place-value-guide td.is-target {
+  color: var(--learn-on-accent);
+  background: var(--learn-accent);
+  animation: learn-place-value-highlight 1.1s ease-in-out 2;
+}
+
+.learn-place-value-guide-callout {
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.learn-place-value-guide-continue {
+  margin-top: 0.65rem;
+}
+
+@keyframes learn-place-value-highlight {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
 .learn-place-value-group {
   display: flex;
   flex-direction: column;
@@ -4408,7 +4504,8 @@ button.learn-word-slot {
   .learn-pop,
   .learn-gentle,
   .learn-count-tally.is-nudge,
-  .learn-celebrate .learn-stars-animated span {
+  .learn-celebrate .learn-stars-animated span,
+  .learn-place-value-guide td.is-target {
     animation: none !important;
   }
 

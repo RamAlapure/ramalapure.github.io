@@ -1,5 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {ActivityScreen} from '../components/ActivityScreen';
+import {firstPlaceValueQuestionId} from '../activities/place-value-question';
 import {ConceptsScreen} from '../components/ConceptsScreen';
 import {HomeScreen} from '../components/HomeScreen';
 import {LearnErrorBoundary} from '../components/LearnErrorBoundary';
@@ -542,8 +543,9 @@ export default function LearnApp() {
             onBack={leaveGames}
           />
         );
-      case 'activity':
+      case 'activity': {
         if (!activity || !subject) return null;
+        const firstPlaceValueId = firstPlaceValueQuestionId(session);
         return (
           <ActivityScreen
             key={activityKey}
@@ -551,6 +553,7 @@ export default function LearnApp() {
             subjectLabel={subjectLabel}
             sessionProgress={{ current: sessionIndex + 1, total: session.length }}
             answerStreak={answerStreak}
+            showPlaceValueScaffold={activity.id === firstPlaceValueId}
             onComplete={completeActivity}
             onSkip={skipActivity}
             onBack={() => {
@@ -559,6 +562,7 @@ export default function LearnApp() {
             }}
           />
         );
+      }
       case 'result':
         if (!subject) return null;
         return (

@@ -12,6 +12,7 @@ interface ActivityScreenProps {
   subjectLabel: string;
   sessionProgress: { current: number; total: number };
   answerStreak: number;
+  showPlaceValueScaffold?: boolean;
   onComplete: OnActivityComplete;
   onSkip: () => void;
   onBack: () => void;
@@ -22,6 +23,7 @@ export function ActivityScreen({
   subjectLabel,
   sessionProgress,
   answerStreak,
+  showPlaceValueScaffold,
   onComplete,
   onSkip,
   onBack,
@@ -97,6 +99,7 @@ export function ActivityScreen({
           activity={activity}
           onComplete={onComplete}
           onUnlockSkip={() => setShowSkip(true)}
+          showPlaceValueScaffold={showPlaceValueScaffold}
         />
         <div className="learn-activity-actions">
           {showSkip ? (

@@ -6,6 +6,7 @@ interface ActivityRendererProps {
   activity: Activity;
   onComplete: OnActivityComplete;
   onUnlockSkip?: () => void;
+  showPlaceValueScaffold?: boolean;
 }
 
 type RendererComponent = ComponentType<ActivityRendererProps>;

@@ -31,6 +31,7 @@ import {
   wordSort,
 } from '../curriculum/builders';
 import type { ActivityAuthoring } from './types';
+import { getPlaceValueQuestionDetails } from '../activities/place-value-question';
 
 function assertAnswerInOptions(
   answer: string,
@@ -48,7 +49,7 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
   MULTIPLE_CHOICE(definition, level) {
     const def = definition as Extract<ActivityAuthoring, { type: 'MULTIPLE_CHOICE' }>;
     assertAnswerInOptions(def.answer, def.options, def.id);
-    return multipleChoice(
+    const activity = multipleChoice(
       def.id,
       def.subjectId,
       def.skill,
@@ -61,6 +62,20 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.difficulty ?? 1,
       level,
     );
+    if (!def.placeValueQuestion) return activity;
+    const details = getPlaceValueQuestionDetails(def.placeValueQuestion);
+    if (def.answer !== String(details.value)) {
+      throw new Error(
+        `Activity "${def.id}": place-value answer must be ${details.value}.`,
+      );
+    }
+    if (activity.type !== 'MULTIPLE_CHOICE') {
+      throw new Error(`Activity "${def.id}": multiple-choice compiler returned an invalid activity.`);
+    }
+    return {
+      ...activity,
+      content: { ...activity.content, placeValueQuestion: def.placeValueQuestion },
+    };
   },
   IMAGE_CHOICE(definition, level) {
     const def = definition as Extract<ActivityAuthoring, { type: 'IMAGE_CHOICE' }>;

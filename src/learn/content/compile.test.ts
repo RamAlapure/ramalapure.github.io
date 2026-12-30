@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { compileActivity } from './compile';
-import type { ActivityAuthoring, CountingAuthoring } from './types';
+import type {
+  ActivityAuthoring,
+  CountingAuthoring,
+  MultipleChoiceAuthoring,
+} from './types';
+import { serializeActivity } from './serialize';
 
 describe('compileActivity', () => {
   it('compiles counting activities with level metadata', () => {
@@ -39,6 +44,39 @@ describe('compileActivity', () => {
     expect(activity.type).toBe('ADDITION');
     expect(activity.content.choices).toContain(5);
     expect(activity.content.mode).toBe('addition');
+  });
+
+  it('preserves and validates authored place-value question details', () => {
+    const definition: MultipleChoiceAuthoring = {
+      id: 'grade3-place-value-test',
+      type: 'MULTIPLE_CHOICE',
+      subjectId: 'math',
+      skill: 'place-value-to-10000',
+      instructionKey: 'grade3-place-value-test',
+      instruction: 'What is the value of 6 in 3,671?',
+      options: [
+        { id: '6000', label: '6,000' },
+        { id: '600', label: '600' },
+        { id: '60', label: '60' },
+      ],
+      answer: '600',
+      placeValueQuestion: { number: 3671, digit: 6, place: 'hundreds' },
+    };
+
+    const activity = compileActivity(definition, 'grade3');
+    expect(activity.type).toBe('MULTIPLE_CHOICE');
+    if (activity.type !== 'MULTIPLE_CHOICE') throw new Error('Expected multiple-choice activity.');
+    expect(activity.content.placeValueQuestion).toEqual(definition.placeValueQuestion);
+    expect(serializeActivity(activity)).toMatchObject({
+      placeValueQuestion: { number: 3671, digit: 6, place: 'hundreds' },
+    });
+
+    expect(() => compileActivity({ ...definition, answer: '60' }, 'grade3'))
+      .toThrow(/place-value answer must be 600/);
+    expect(() => compileActivity({
+      ...definition,
+      placeValueQuestion: { number: 3671, digit: 6, place: 'tens' },
+    }, 'grade3')).toThrow(/does not match the specified place/);
   });
 
   it('compiles the new interaction varieties', () => {

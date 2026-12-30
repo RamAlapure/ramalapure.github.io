@@ -190,6 +190,7 @@
       "type": "MULTIPLE_CHOICE",
       "subjectId": "math",
       "skill": "place-value-to-10000",
+      "placeValueQuestion": { "number": 5842, "digit": 8, "place": "hundreds" },
       "difficulty": 2,
       "instructionKey": "grade3-place-value-practice-3",
       "options": [
@@ -213,6 +214,7 @@
       "type": "MULTIPLE_CHOICE",
       "subjectId": "math",
       "skill": "place-value-to-10000",
+      "placeValueQuestion": { "number": 3671, "digit": 6, "place": "hundreds" },
       "difficulty": 2,
       "instructionKey": "grade3-place-value-practice-4",
       "options": [
@@ -236,6 +238,7 @@
       "type": "MULTIPLE_CHOICE",
       "subjectId": "math",
       "skill": "place-value-to-10000",
+      "placeValueQuestion": { "number": 9604, "digit": 9, "place": "thousands" },
       "difficulty": 2,
       "instructionKey": "grade3-place-value-practice-5",
       "options": [
@@ -259,6 +262,7 @@
       "type": "MULTIPLE_CHOICE",
       "subjectId": "math",
       "skill": "place-value-to-10000",
+      "placeValueQuestion": { "number": 4286, "digit": 2, "place": "hundreds" },
       "difficulty": 2,
       "instructionKey": "grade3-place-value-practice-6",
       "options": [
