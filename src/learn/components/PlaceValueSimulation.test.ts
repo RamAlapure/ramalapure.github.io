@@ -10,11 +10,24 @@ describe('place-value simulation steps', () => {
       model: 'place-value',
     });
 
-    expect(steps.filter((step) => step.kind === 'exchange').map((step) => [
+    const exchanges = steps.filter((step) => step.kind === 'exchange');
+    expect(exchanges.map((step) => [
       step.fromIndex,
       step.toIndex,
     ])).toEqual([[3, 2], [1, 0]]);
+    expect(exchanges.map((step) => step.carryDigit)).toEqual([1, 1]);
     expect(steps.at(-1)).toMatchObject({ kind: 'complete', values: [4, 2, 8, 4] });
+  });
+
+  it('keeps the final carry in a new leftmost place', () => {
+    const steps = buildPlaceValueSimulationSteps({
+      operation: 'addition',
+      left: 9999,
+      right: 1,
+      model: 'place-value',
+    });
+
+    expect(steps.at(-1)).toMatchObject({ kind: 'complete', values: [1, 0, 0, 0, 0] });
   });
 
   it('regroups across a zero before subtracting each place', () => {

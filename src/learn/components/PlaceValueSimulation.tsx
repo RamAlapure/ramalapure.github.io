@@ -27,11 +27,12 @@ type PlaceValueStep =
       kind: 'exchange';
       fromIndex: number;
       toIndex: number;
+      carryDigit?: number;
       values: Array<number | null>;
     }
   | { kind: 'complete'; values: Array<number | null> };
 
-const PLACE_KEYS = ['ones', 'tens', 'hundreds', 'thousands'] as const;
+const PLACE_KEYS = ['ones', 'tens', 'hundreds', 'thousands', 'tenThousands'] as const;
 
 function getPlaceKeys(width: number): string[] {
   return Array.from({ length: width }, (_, index) => PLACE_KEYS[width - index - 1]);
@@ -44,7 +45,12 @@ function toDigits(value: number, width: number): number[] {
 export function buildPlaceValueSimulationSteps(
   config: PlaceValueSimulationConfig,
 ): PlaceValueStep[] {
-  const width = Math.max(String(config.left).length, String(config.right).length);
+  const width = Math.max(
+    String(config.left).length,
+    String(config.right).length,
+    config.operation === 'addition' ? String(config.left + config.right).length : 0,
+  );
+  if (width > PLACE_KEYS.length) throw new Error('Place-value simulation supports up to five places.');
   const leftDigits = toDigits(config.left, width);
   const rightDigits = toDigits(config.right, width);
   const steps: PlaceValueStep[] = [{ kind: 'start', values: [...leftDigits] }];
@@ -73,6 +79,7 @@ export function buildPlaceValueSimulationSteps(
           kind: 'exchange',
           fromIndex: placeIndex,
           toIndex: placeIndex - 1,
+          carryDigit: carry,
           values: [...values],
         });
       }
@@ -136,6 +143,20 @@ export function PlaceValueSimulation({ config }: PlaceValueSimulationProps) {
       : step.kind === 'exchange'
         ? step.toIndex
         : -1;
+  const carryPlaceIndex = config.operation === 'addition'
+    ? step.kind === 'exchange'
+      ? step.toIndex
+      : step.kind === 'add' && step.carryIn > 0
+        ? step.placeIndex
+        : -1
+    : -1;
+  const carryDigit = config.operation === 'addition'
+    ? step.kind === 'exchange'
+      ? step.carryDigit
+      : step.kind === 'add' && step.carryIn > 0
+        ? step.carryIn
+        : null
+    : null;
   const placeName = (index: number) => tUi(`concepts.place.${placeKeys[index]}`);
   const explanation = getStepExplanation(step, config, placeName, tUi, tUiDigits, formatCount);
   const stepLabel = tUiDigits('concepts.sim.step', {
@@ -173,7 +194,7 @@ export function PlaceValueSimulation({ config }: PlaceValueSimulationProps) {
                 <th
                   scope="col"
                   className={index === activePlaceIndex ? 'is-active' : undefined}
-                  key={key}
+                  key={index}
                 >
                   {placeName(index)}
                 </th>
@@ -193,6 +214,35 @@ export function PlaceValueSimulation({ config }: PlaceValueSimulationProps) {
                 <td key={index}>{formatCount(digit)}</td>
               ))}
             </tr>
+            {config.operation === 'addition' ? (
+              <tr className="learn-place-simulation-carry">
+                <th scope="row">{tUi('concepts.sim.carryRow')}</th>
+                {placeKeys.map((key, index) => (
+                  <td className={index === carryPlaceIndex ? 'is-active' : undefined} key={key}>
+                    {carryDigit != null && index === carryPlaceIndex ? (
+                      <span className="learn-place-carry-digit" key={`${stepIndex}-${index}`}>
+                        {formatCount(carryDigit)}
+                      </span>
+                    ) : null}
+                  </td>
+                ))}
+              </tr>
+            ) : null}
+            {config.operation === 'subtraction' && step.kind === 'exchange' ? (
+              <tr className="learn-place-simulation-regroup">
+                <th scope="row">{tUi('concepts.sim.regroupRow')}</th>
+                {step.values.map((digit, index) => (
+                  <td
+                    className={index === step.fromIndex || index === step.toIndex ? 'is-active' : undefined}
+                    key={index}
+                  >
+                    {digit !== null && (index === step.fromIndex || index === step.toIndex)
+                      ? formatCount(digit)
+                      : null}
+                  </td>
+                ))}
+              </tr>
+            ) : null}
             <tr className="learn-place-simulation-result">
               <th scope="row">{tUi('concepts.sim.yourWork')}</th>
               {step.values.map((digit, index) => (
@@ -209,14 +259,19 @@ export function PlaceValueSimulation({ config }: PlaceValueSimulationProps) {
           </tbody>
         </table>
       </div>
-      <div className={`learn-place-simulation-model ${step.kind === 'exchange' ? 'is-exchanging' : ''}`.trim()} aria-hidden="true">
+      <div
+        className={`learn-place-simulation-model is-${config.operation} ${step.kind === 'exchange' ? 'is-exchanging' : ''}`.trim()}
+        aria-hidden="true"
+      >
         {step.kind === 'exchange' ? (
           <>
             <BlockGroup
               count={config.operation === 'addition' ? 10 : 1}
               placeKey={placeKeys[step.fromIndex] ?? 'ones'}
             />
-            <span className="learn-place-simulation-arrow">→</span>
+            <span className="learn-place-simulation-arrow">
+              {config.operation === 'addition' ? '←' : '→'}
+            </span>
             <BlockGroup
               count={config.operation === 'addition' ? 1 : 10}
               placeKey={placeKeys[step.toIndex] ?? 'ones'}

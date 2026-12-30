@@ -280,6 +280,22 @@ html:not([data-theme]) .learn-language-select {
   font-weight: 800;
 }
 
+.learn-place-simulation-carry td {
+  color: var(--learn-accent);
+  font-weight: 800;
+}
+
+.learn-place-carry-digit {
+  display: inline-grid;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--learn-accent);
+  color: var(--learn-surface);
+  animation: learn-place-carry-in 360ms ease-out both;
+}
+
 .learn-place-simulation-model {
   display: flex;
   min-height: 3.25rem;
@@ -330,10 +346,22 @@ html:not([data-theme]) .learn-language-select {
   animation: learn-place-block-appear 260ms ease-out both;
 }
 
+.learn-place-simulation-model.is-addition.is-exchanging .learn-place-blocks:first-child {
+  animation: learn-place-carry-left 360ms ease-in both;
+}
+
+.learn-place-simulation-model.is-subtraction.is-exchanging .learn-place-blocks:first-child {
+  animation: learn-place-carry-right 360ms ease-in both;
+}
+
 .learn-place-simulation-arrow {
   color: var(--learn-accent);
   font-size: 1.5rem;
   font-weight: 800;
+}
+
+.learn-place-simulation-model.is-exchanging .learn-place-simulation-arrow {
+  animation: learn-place-arrow-pop 360ms ease-out both;
 }
 
 .learn-place-simulation-explanation {
@@ -535,8 +563,50 @@ html:not([data-theme]) .learn-language-select {
   }
 }
 
+@keyframes learn-place-carry-in {
+  from {
+    transform: translateY(0.65rem) scale(0.65);
+    opacity: 0.25;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes learn-place-carry-left {
+  to {
+    transform: translateX(-0.5rem) scale(0.75);
+    opacity: 0.35;
+  }
+}
+
+@keyframes learn-place-carry-right {
+  to {
+    transform: translateX(0.5rem) scale(0.75);
+    opacity: 0.35;
+  }
+}
+
+@keyframes learn-place-arrow-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .learn-place-blocks i {
+    animation: none;
+  }
+
+  .learn-place-carry-digit,
+  .learn-place-simulation-model.is-exchanging .learn-place-blocks:first-child,
+  .learn-place-simulation-model.is-exchanging .learn-place-simulation-arrow {
     animation: none;
   }
 }

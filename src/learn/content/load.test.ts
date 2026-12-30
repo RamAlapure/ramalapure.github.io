@@ -66,6 +66,43 @@ describe('localized authored content', () => {
     expect(marathi.find((activity) => activity.id === 'grade3-addition-lesson')?.type).toBe('CONCEPT_LESSON');
   });
 
+  it('explains concepts in concrete steps before introducing multi-place regrouping', async () => {
+    const [jkg, skg, grade2, grade3English, grade3Hindi, grade3Marathi] = await Promise.all([
+      ensureAuthoredActivitiesLoaded('jkg', 'en'),
+      ensureAuthoredActivitiesLoaded('skg', 'en'),
+      ensureAuthoredActivitiesLoaded('grade2', 'en'),
+      ensureAuthoredActivitiesLoaded('grade3', 'en'),
+      ensureAuthoredActivitiesLoaded('grade3', 'hi'),
+      ensureAuthoredActivitiesLoaded('grade3', 'mr'),
+    ]);
+    const jkgAddition = jkg.find((activity) => activity.id === 'jkg-add-on-lesson');
+    const skgSubtraction = skg.find((activity) => activity.id === 'skg-take-away-through-ten-lesson');
+    const grade2Addition = grade2.find((activity) => activity.id === 'grade2-addition-lesson');
+    const grade3Subtraction = grade3English.find((activity) => activity.id === 'grade3-subtraction-lesson');
+    const grade3SubtractionHindi = grade3Hindi.find((activity) => activity.id === 'grade3-subtraction-lesson');
+    const grade3SubtractionMarathi = grade3Marathi.find((activity) => activity.id === 'grade3-subtraction-lesson');
+
+    if (
+      jkgAddition?.type !== 'CONCEPT_LESSON' ||
+      skgSubtraction?.type !== 'CONCEPT_LESSON' ||
+      grade2Addition?.type !== 'CONCEPT_LESSON' ||
+      grade3Subtraction?.type !== 'CONCEPT_LESSON' ||
+      grade3SubtractionHindi?.type !== 'CONCEPT_LESSON' ||
+      grade3SubtractionMarathi?.type !== 'CONCEPT_LESSON'
+    ) {
+      throw new Error('Expected the age-banded concept lessons to be available in all requested languages.');
+    }
+
+    expect(jkgAddition.content.explanation).toContain('count one step forward');
+    expect(skgSubtraction.content.workedExample).toContain('now there are 13 ones');
+    expect(grade2Addition.content.workedExample).toContain('Write 5 ones');
+    expect(grade3Subtraction.content.workedExample).toContain('Trade 1 hundred for 10 tens');
+    expect(grade3Subtraction.content.workedExample).toContain('12 - 8 = 4 ones');
+    expect(grade3Subtraction.content.workedExample).toContain('12 - 4 = 8 hundreds');
+    expect(grade3SubtractionHindi.content.workedExample).toContain('10 दहाइयाँ');
+    expect(grade3SubtractionMarathi.content.workedExample).toContain('10 दशके');
+  });
+
   it('loads operation simulations with the matching Grade 2 and Grade 3 lesson content', async () => {
     const [grade2, grade3] = await Promise.all([
       ensureAuthoredActivitiesLoaded('grade2', 'en'),
