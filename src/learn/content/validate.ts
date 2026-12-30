@@ -94,6 +94,20 @@ function validateAuthoring(
     });
   }
 
+  if (typeof definition.instructionKey === 'string' && typeof definition.subjectId === 'string') {
+    const subjectId = canonicalSubjectId(definition.subjectId, String(definition.skill ?? ''));
+    if (subjectId === 'numeracy') {
+      for (const language of ['hi', 'mr'] as const) {
+        if (!getCatalog(language).activities[definition.instructionKey]) {
+          issues.push({
+            path: `${path}.instructionKey`,
+            message: `Missing ${language} translation for numeracy activity key: ${definition.instructionKey}`,
+          });
+        }
+      }
+    }
+  }
+
   if (definition.type && !ACTIVITY_TYPES.includes(definition.type as ActivityType)) {
     issues.push({ path: `${path}.type`, message: `Unknown activity type: ${definition.type}` });
   }
@@ -140,6 +154,57 @@ function validateAuthoring(
       path: `${path}.patternId`,
       message: `Unknown trace pattern: ${definition.patternId}`,
     });
+  }
+
+  if (definition.type === 'ADDITION') {
+    const mode = definition.mode ?? 'addition';
+    const isCount = (value: unknown) => Number.isInteger(value) && Number(value) >= 0;
+    if (mode !== 'addition' && mode !== 'subtraction' && mode !== 'missing-addend') {
+      issues.push({ path: `${path}.mode`, message: `Unknown addition mode: ${mode}` });
+    } else if (!isCount(definition.leftCount)) {
+      issues.push({ path: `${path}.leftCount`, message: 'leftCount must be a non-negative integer.' });
+    } else if (mode === 'addition' && !isCount(definition.rightCount)) {
+      issues.push({ path: `${path}.rightCount`, message: 'rightCount must be a non-negative integer for addition.' });
+    } else if (mode === 'subtraction') {
+      if (!isCount(definition.totalCount)) {
+        issues.push({ path: `${path}.totalCount`, message: 'totalCount must be a non-negative integer for subtraction.' });
+      }
+      if (!isCount(definition.subtractCount)) {
+        issues.push({
+          path: `${path}.subtractCount`,
+          message: 'subtractCount must be a non-negative integer for subtraction.',
+        });
+      } else if (isCount(definition.totalCount) && Number(definition.subtractCount) > Number(definition.totalCount)) {
+        issues.push({ path: `${path}.subtractCount`, message: 'subtractCount cannot exceed totalCount.' });
+      }
+    } else if (mode === 'missing-addend') {
+      if (!isCount(definition.sum)) {
+        issues.push({ path: `${path}.sum`, message: 'sum must be a non-negative integer for a missing addend.' });
+      } else if (Number(definition.leftCount) > Number(definition.sum)) {
+        issues.push({ path: `${path}.leftCount`, message: 'leftCount cannot exceed sum for a missing addend.' });
+      }
+    }
+
+    const skillRange = typeof definition.skill === 'string'
+      ? /^(?:addition|subtraction)-within-(\d+)$/.exec(definition.skill) ??
+        /^missing-addend-(\d+)$/.exec(definition.skill)
+      : null;
+    if (skillRange) {
+      const maximum = Number(skillRange[1]);
+      const result = mode === 'addition' && definition.skill.startsWith('addition-')
+        ? Number(definition.leftCount) + Number(definition.rightCount)
+        : mode === 'subtraction' && definition.skill.startsWith('subtraction-')
+          ? Number(definition.totalCount)
+          : mode === 'missing-addend' && definition.skill.startsWith('missing-addend-')
+            ? Number(definition.sum)
+            : null;
+      if (result !== null && Number.isFinite(result) && result > maximum) {
+        issues.push({
+          path: `${path}.skill`,
+          message: `Activity result ${result} exceeds the declared range of ${maximum} for "${definition.skill}".`,
+        });
+      }
+    }
   }
 
   if (definition.type === 'TEN_FRAME') {
@@ -245,6 +310,44 @@ function validateAuthoring(
           path: `${path}.worksheetId`,
           message: `Worksheet "${definition.worksheetId}" belongs to "${worksheet.level}", not "${level}".`,
         });
+      }
+    }
+    const simulation: unknown = definition.simulation;
+    if (simulation !== undefined) {
+      if (!isRecord(simulation)) {
+        issues.push({
+          path: `${path}.simulation`,
+          message: 'CONCEPT_LESSON simulation must be an operation with two integer operands.',
+        });
+      } else {
+        const { operation, left, right, model, itemEmoji } = simulation;
+        if (
+          (operation !== 'addition' && operation !== 'subtraction') ||
+          !['objects', 'number-line', 'ten-frame', 'place-value'].includes(String(model)) ||
+          !Number.isInteger(left) ||
+          !Number.isInteger(right) ||
+          Number(left) < 0 ||
+          Number(right) < 0 ||
+          Number(left) > 9999 ||
+          Number(right) > 9999 ||
+          (itemEmoji !== undefined && (typeof itemEmoji !== 'string' || itemEmoji.length > 8))
+        ) {
+          issues.push({
+            path: `${path}.simulation`,
+            message: 'Simulation requires an approved model and addition or subtraction with non-negative integer operands.',
+          });
+        } else if (
+          (operation === 'addition' && Number(left) + Number(right) > 9999) ||
+          (operation === 'subtraction' && Number(left) < Number(right)) ||
+          (model === 'objects' && (Number(left) > 5 || Number(right) > 5 || (operation === 'addition' ? Number(left) + Number(right) : Number(left) - Number(right)) > 5)) ||
+          (model === 'ten-frame' && (Number(left) > 20 || Number(right) > 20 || (operation === 'addition' ? Number(left) + Number(right) : Number(left) - Number(right)) > 20)) ||
+          (model === 'number-line' && (Number(left) > 100 || Number(right) > 100 || (operation === 'addition' ? Number(left) + Number(right) : Number(left) - Number(right)) > 100))
+        ) {
+          issues.push({
+            path: `${path}.simulation`,
+            message: 'Simulation operands and result must fit the selected model.',
+          });
+        }
       }
     }
   }

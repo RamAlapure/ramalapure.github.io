@@ -20,6 +20,7 @@ interface HomeScreenProps {
   lastSubject?: SubjectId;
   onSelectSubject: (subjectId: SubjectId) => void;
   onLevelChange: (level: LevelId) => void;
+  onOpenConcepts: () => void;
   onOpenWorksheets: () => void;
   onOpenGames: () => void;
   onOpenParentHub: () => void;
@@ -40,6 +41,7 @@ export function HomeScreen({
   lastSubject,
   onSelectSubject,
   onLevelChange,
+  onOpenConcepts,
   onOpenWorksheets,
   onOpenGames,
   onOpenParentHub,
@@ -165,6 +167,14 @@ export function HomeScreen({
         })}
       </div>
 
+      <button type="button" className="learn-worksheets-home learn-concepts-home" onClick={onOpenConcepts}>
+        <span className="learn-worksheets-home-emoji" aria-hidden="true">🧠</span>
+        <span className="learn-worksheets-home-copy">
+          <strong>{tUi('concepts.homeTitle')}</strong>
+          <small>{tUi('concepts.homeHint')}</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </button>
       <button type="button" className="learn-worksheets-home" onClick={onOpenWorksheets}>
         <span className="learn-worksheets-home-emoji" aria-hidden="true">🖍️</span>
         <span className="learn-worksheets-home-copy">

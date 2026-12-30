@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import type {
   Activity,
+  ColorSelectionContent,
+  ImageChoiceContent,
+  MatchingContent,
+  MultipleChoiceContent,
+  NumberLineContent,
   PatternCompleteContent,
   ShapeSelectionContent,
 } from '../app/types';
@@ -67,10 +72,56 @@ interface FinishPatternTask extends GameTaskBase {
   content: PatternCompleteContent;
 }
 
-type GameTask = PackOrderTask | FinishOrderTask | BuildWordTask | ShapeHuntTask | FinishPatternTask;
+interface NumberChallengeTask extends GameTaskBase {
+  kind: 'math';
+  source: Activity & { type: 'MULTIPLE_CHOICE' };
+  content: MultipleChoiceContent;
+}
+
+interface NumberLineTask extends GameTaskBase {
+  kind: 'number-line';
+  source: Activity & { type: 'NUMBER_LINE' };
+  content: NumberLineContent;
+}
+
+interface ColorMatchTask extends GameTaskBase {
+  kind: 'color';
+  source: Activity & { type: 'COLOR_SELECTION' };
+  content: ColorSelectionContent;
+}
+
+interface PairMatchTask extends GameTaskBase {
+  kind: 'pairs';
+  source: Activity & { type: 'MATCHING' };
+  content: MatchingContent;
+}
+
+interface PictureChoiceTask extends GameTaskBase {
+  kind: 'picture';
+  source: Activity & { type: 'IMAGE_CHOICE' };
+  content: ImageChoiceContent;
+}
+
+type GameTask =
+  | PackOrderTask
+  | FinishOrderTask
+  | BuildWordTask
+  | ShapeHuntTask
+  | FinishPatternTask
+  | NumberChallengeTask
+  | NumberLineTask
+  | ColorMatchTask
+  | PairMatchTask
+  | PictureChoiceTask;
 
 const GAME_EMOJI: Record<ShortGameId, string> = {
   'pack-order': '🧺',
+  'number-challenge': '🔢',
+  'number-line': '➖',
+  'color-match': '🎨',
+  'pair-match': '🧩',
+  'animal-spotter': '🐾',
+  'quantity-compare': '⚖️',
   'finish-order': '🥤',
   'build-word': '🔤',
   'shape-hunt': '🔺',
@@ -108,6 +159,34 @@ function gameTaskId(game: ShortGameId, revision: number, stage: GameStage, varia
   return `game-${game}-v${revision}-${stage}-${variant}`;
 }
 
+function selectGameRoundSources<T extends Activity>(
+  gameId: ShortGameId,
+  level: LevelId,
+  sources: T[],
+  results: ActivityResult[],
+): T[] {
+  if (sources.length < GAME_ROUND_COUNT) {
+    throw new Error(`${gameId} requires at least ${GAME_ROUND_COUNT} authored activities for ${level}.`);
+  }
+  const variantFor = (sourceId: string) => `level-${level}-${sourceId}`;
+  const freshVariants = selectFreshSourceIds(
+    gameId,
+    sources.slice(2).map((source) => variantFor(source.id)),
+    results,
+    FRESH_ROUND_COUNT,
+  );
+  const sourceByVariant = new Map(sources.map((source) => [variantFor(source.id), source]));
+  return [
+    sources[0],
+    sources[1],
+    ...freshVariants.map((variant) => {
+      const source = sourceByVariant.get(variant);
+      if (!source) throw new Error(`${gameId} source activity not found: ${variant}`);
+      return source;
+    }),
+  ];
+}
+
 export function buildGameTasks(
   gameId: ShortGameId,
   revision: number,
@@ -118,8 +197,167 @@ export function buildGameTasks(
   const preset = SHORT_GAME_PRESETS.find((candidate) => candidate.id === gameId);
   if (!preset) throw new Error(`Unknown short game: ${gameId}`);
   const makeGameTask = (source: Activity, stage: GameStage, variant: string) =>
-    makeTask(gameTaskId(gameId, revision, stage, variant), source, level, stage, preset.skill);
+    makeTask(
+      gameTaskId(gameId, revision, stage, variant),
+      source,
+      level,
+      stage,
+      preset.skill ?? source.skill,
+    );
   const variantFor = (sourceId: string) => `level-${level}-${sourceId}`;
+
+  if (gameId === 'number-challenge') {
+    const sourceGroups = new Map<string, Array<Activity & { type: 'MULTIPLE_CHOICE' }>>();
+    for (const activity of activities) {
+      if (activity.type !== 'MULTIPLE_CHOICE' || activity.subjectId !== 'numeracy') continue;
+      const group = sourceGroups.get(activity.skill) ?? [];
+      group.push(activity);
+      sourceGroups.set(activity.skill, group);
+    }
+    for (const group of sourceGroups.values()) {
+      group.sort((left, right) => left.id.localeCompare(right.id));
+    }
+    const skills = [...sourceGroups.keys()].sort();
+    const sources: Array<Activity & { type: 'MULTIPLE_CHOICE' }> = [];
+    for (let index = 0; ; index += 1) {
+      let foundSource = false;
+      for (const skill of skills) {
+        const source = sourceGroups.get(skill)?.[index];
+        if (source) {
+          sources.push(source);
+          foundSource = true;
+        }
+      }
+      if (!foundSource) break;
+    }
+    if (sources.length < GAME_ROUND_COUNT) {
+      throw new Error(`Number-challenge requires at least ${GAME_ROUND_COUNT} numeracy choices for ${level}.`);
+    }
+    const freshSources = selectFreshSourceIds(
+      gameId,
+      sources.slice(2).map((source) => variantFor(source.id)),
+      results,
+      FRESH_ROUND_COUNT,
+    );
+    const sourceByVariant = new Map(sources.map((source) => [variantFor(source.id), source]));
+    const challengeTask = (source: Activity & { type: 'MULTIPLE_CHOICE' }, stage: GameStage): NumberChallengeTask => ({
+      ...makeGameTask(source, stage, variantFor(source.id)),
+      kind: 'math',
+      source,
+      content: source.content,
+    });
+    const worked = sources[0];
+    const practice = sources[1];
+    if (!worked || !practice) throw new Error(`Number-challenge sources are incomplete for ${level}.`);
+    return [
+      challengeTask(worked, 'worked'),
+      challengeTask(practice, 'practice'),
+      ...freshSources.map((variant) => {
+        const source = sourceByVariant.get(variant);
+        if (!source) throw new Error(`Number-challenge source activity not found: ${variant}`);
+        return challengeTask(source, 'fresh');
+      }),
+    ];
+  }
+
+  if (gameId === 'number-line') {
+    const sources = activities
+      .filter(
+        (activity): activity is Activity & { type: 'NUMBER_LINE' } =>
+          activity.type === 'NUMBER_LINE' && activity.subjectId === 'numeracy',
+      )
+      .sort((left, right) =>
+        left.content.target - right.content.target || left.id.localeCompare(right.id),
+      );
+    if (sources.length < GAME_ROUND_COUNT) {
+      throw new Error(`Number-line requires at least ${GAME_ROUND_COUNT} number-line activities for ${level}.`);
+    }
+    const freshSources = selectFreshSourceIds(
+      gameId,
+      sources.slice(2).map((source) => variantFor(source.id)),
+      results,
+      FRESH_ROUND_COUNT,
+    );
+    const sourceByVariant = new Map(sources.map((source) => [variantFor(source.id), source]));
+    const numberLineTask = (
+      source: Activity & { type: 'NUMBER_LINE' },
+      stage: GameStage,
+    ): NumberLineTask => ({
+      ...makeGameTask(source, stage, variantFor(source.id)),
+      kind: 'number-line',
+      source,
+      content: source.content,
+    });
+    const worked = sources[0];
+    const practice = sources[1];
+    if (!worked || !practice) throw new Error(`Number-line sources are incomplete for ${level}.`);
+    return [
+      numberLineTask(worked, 'worked'),
+      numberLineTask(practice, 'practice'),
+      ...freshSources.map((variant) => {
+        const source = sourceByVariant.get(variant);
+        if (!source) throw new Error(`Number-line source activity not found: ${variant}`);
+        return numberLineTask(source, 'fresh');
+      }),
+    ];
+  }
+
+  if (gameId === 'color-match') {
+    const sources = activities
+      .filter(
+        (activity): activity is Activity & { type: 'COLOR_SELECTION' } =>
+          activity.type === 'COLOR_SELECTION' && activity.skill === preset.skill,
+      )
+      .sort((left, right) => left.id.localeCompare(right.id));
+    return selectGameRoundSources(gameId, level, sources, results).map((source, index) => ({
+      ...makeGameTask(
+        source,
+        index === 0 ? 'worked' : index === 1 ? 'practice' : 'fresh',
+        variantFor(source.id),
+      ),
+      kind: 'color',
+      source,
+      content: source.content,
+    }));
+  }
+
+  if (gameId === 'pair-match') {
+    const sources = activities
+      .filter(
+        (activity): activity is Activity & { type: 'MATCHING' } =>
+          activity.type === 'MATCHING' && activity.skill === preset.skill,
+      )
+      .sort((left, right) => left.id.localeCompare(right.id));
+    return selectGameRoundSources(gameId, level, sources, results).map((source, index) => ({
+      ...makeGameTask(
+        source,
+        index === 0 ? 'worked' : index === 1 ? 'practice' : 'fresh',
+        variantFor(source.id),
+      ),
+      kind: 'pairs',
+      source,
+      content: source.content,
+    }));
+  }
+
+  if (gameId === 'animal-spotter' || gameId === 'quantity-compare') {
+    const sources = activities
+      .filter(
+        (activity): activity is Activity & { type: 'IMAGE_CHOICE' } =>
+          activity.type === 'IMAGE_CHOICE' && activity.skill === preset.skill,
+      )
+      .sort((left, right) => left.id.localeCompare(right.id));
+    return selectGameRoundSources(gameId, level, sources, results).map((source, index) => ({
+      ...makeGameTask(
+        source,
+        index === 0 ? 'worked' : index === 1 ? 'practice' : 'fresh',
+        variantFor(source.id),
+      ),
+      kind: 'picture',
+      source,
+      content: source.content,
+    }));
+  }
 
   if (gameId === 'pack-order') {
     const sources = activities
@@ -396,7 +634,9 @@ export function ShortGamesScreen({
       results,
       learnerLevel,
     );
-    if (nextTasks.some((task) => task.level !== learnerLevel || task.skill !== preset.skill)) {
+    if (nextTasks.some(
+      (task) => task.level !== learnerLevel || task.skill !== (preset.skill ?? task.source.skill),
+    )) {
       throw new Error(`Short-game preset ${gameId} does not match the learner's class and skill.`);
     }
     setSelectedGame(gameId);
@@ -586,6 +826,25 @@ function getSpokenTaskInstruction(
   if (task.kind === 'word') {
     return `${prompt} ${tUiDigits('games.word.worked', { word: task.word })}`;
   }
+  if (task.kind === 'math') return `${prompt} ${tUi('games.math.worked')}`;
+  if (task.kind === 'number-line') {
+    return `${prompt} ${tUiDigits('games.number-line.worked', { answer: task.content.target })}`;
+  }
+  if (task.kind === 'color') {
+    const target = task.content.swatches.find((swatch) => swatch.id === task.content.targetId);
+    if (!target) throw new Error(`Color source has no target: ${task.source.id}`);
+    return `${prompt} ${tUi('games.color.worked', { color: target.label })}`;
+  }
+  if (task.kind === 'pairs') {
+    const pair = task.content.pairs[0];
+    if (!pair) throw new Error(`Pair-match source has no pairs: ${task.source.id}`);
+    return `${prompt} ${tUi('games.pairs.worked', { left: pair.left, right: pair.right })}`;
+  }
+  if (task.kind === 'picture') {
+    const answer = task.content.choices.find((choice) => choice.correct);
+    if (!answer) throw new Error(`Picture-choice source has no correct choice: ${task.source.id}`);
+    return `${prompt} ${tUi('games.picture.worked', { answer: answer.label })}`;
+  }
   return `${prompt} ${tUi(task.kind === 'shape' ? 'games.shape.worked' : 'games.pattern.worked')}`;
 }
 
@@ -596,7 +855,6 @@ interface WorkedExampleProps {
 
 function WorkedExample({ task, onContinue }: WorkedExampleProps) {
   const { tUi, tUiDigits } = useLearnI18n();
-  const { speakInstruction } = useLearnAudio();
   if (task.kind === 'pack') {
     return (
       <div className="learn-game-example">
@@ -663,7 +921,126 @@ function WorkedExample({ task, onContinue }: WorkedExampleProps) {
       </div>
     );
   }
+  if (task.kind === 'math') {
+    const answer = task.content.choices.find((choice) => choice.correct);
+    if (!answer) throw new Error(`Number-challenge source has no correct choice: ${task.source.id}`);
+    return (
+      <div className="learn-game-example">
+        <p>{tUi('games.math.worked')}</p>
+        <p className="learn-choice is-correct">{answer.label}</p>
+        <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
+      </div>
+    );
+  }
+  if (task.kind === 'number-line') {
+    return (
+      <div className="learn-game-example">
+        <p>{tUiDigits('games.number-line.worked', { answer: task.content.target })}</p>
+        <div className="learn-number-line-scroll">
+          <div
+            className="learn-number-line learn-number-answer-line"
+            role="group"
+            aria-label={tUiDigits('games.number-line.range', {
+              min: task.content.min,
+              max: task.content.max,
+            })}
+          >
+            {Array.from(
+              { length: task.content.max - task.content.min + 1 },
+              (_, index) => task.content.min + index,
+            ).map((value) => (
+              <span
+                key={value}
+                className={`learn-number-line-tick ${value === task.content.target ? 'is-correct' : ''}`.trim()}
+              >
+                {tUiDigits('games.number-line.value', { value })}
+              </span>
+            ))}
+          </div>
+        </div>
+        <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
+      </div>
+    );
+  }
+  if (task.kind === 'color') {
+    const target = task.content.swatches.find((swatch) => swatch.id === task.content.targetId);
+    if (!target) throw new Error(`Color source has no target: ${task.source.id}`);
+    return (
+      <div className="learn-game-example">
+        <p>{tUi('games.color.worked', { color: target.label })}</p>
+        <div className="learn-color-grid" role="img" aria-label={target.label}>
+          <span className="learn-color-swatch is-correct" style={{ backgroundColor: target.color }} />
+        </div>
+        <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
+      </div>
+    );
+  }
+  if (task.kind === 'pairs') {
+    const pair = task.content.pairs[0];
+    if (!pair) throw new Error(`Pair-match source has no pairs: ${task.source.id}`);
+    return (
+      <div className="learn-game-example">
+        <p>{tUi('games.pairs.worked', { left: pair.left, right: pair.right })}</p>
+        <div className="learn-match-board" role="group" aria-label={tUi('games.pairs.board')}>
+          <div className="learn-match-column"><span className="learn-match-item is-correct">{pair.left}</span></div>
+          <div className="learn-match-column"><span className="learn-match-item is-correct">{pair.right}</span></div>
+        </div>
+        <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
+      </div>
+    );
+  }
+  if (task.kind === 'picture') {
+    const answer = task.content.choices.find((choice) => choice.correct);
+    if (!answer) throw new Error(`Picture-choice source has no correct choice: ${task.source.id}`);
+    return (
+      <div className="learn-game-example">
+        <p>{tUi('games.picture.worked', { answer: answer.label })}</p>
+        <div className="learn-image-grid" role="group" aria-label={tUi('games.picture.choices')}>
+          <div className="learn-image-choice is-correct">
+            <GamePicture choice={answer} />
+            {task.content.showChoiceLabels ? (
+              <span className="learn-image-choice-label">{answer.label}</span>
+            ) : null}
+          </div>
+        </div>
+        <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
+      </div>
+    );
+  }
   throw new Error('Unsupported worked-example task.');
+}
+
+function GamePicture({ choice }: { choice: ImageChoiceContent['choices'][number] }) {
+  return (
+    <span className={`learn-image-choice-symbol ${choice.layout ? 'has-layout' : ''}`.trim()} aria-hidden="true">
+      {choice.layout ? (
+        <span className="learn-image-choice-layout">
+          {choice.layout.items.map((item, index) => (
+            <span
+              key={`${choice.id}-${index}`}
+              className="learn-image-choice-layout-item"
+              style={{
+                left: `${item.x}%`,
+                top: `${item.y}%`,
+                transform: `translate(-50%, -50%) scale(${item.scale ?? 1})`,
+              }}
+            >
+              {item.symbol}
+            </span>
+          ))}
+        </span>
+      ) : choice.image}
+    </span>
+  );
+}
+
+function shuffleGameItems<T>(items: readonly T[]): T[] {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
 }
 
 function WorkedWordExample({
@@ -815,6 +1192,21 @@ function InteractiveTask({ task, tUi, tUiDigits, onSuccess, onContinue }: Intera
   }
   if (task.kind === 'pattern') {
     return <FinishPatternInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
+  }
+  if (task.kind === 'math') {
+    return <NumberChallengeInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
+  }
+  if (task.kind === 'number-line') {
+    return <NumberLineInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
+  }
+  if (task.kind === 'color') {
+    return <ColorMatchInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
+  }
+  if (task.kind === 'pairs') {
+    return <PairMatchInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
+  }
+  if (task.kind === 'picture') {
+    return <PictureChoiceInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
   }
   return <BuildWordInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
 }
@@ -1022,7 +1414,8 @@ function ShapeHuntInteraction({
   startedAt,
 }: InteractionProps<ShapeHuntTask>) {
   const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
-  const target = task.content.shapes.find((shape) => shape.id === task.content.targetId);
+  const targetId = task.content.targetId;
+  const target = task.content.shapes.find((shape) => shape.id === targetId);
   if (!target) throw new Error(`Shape source has no target: ${task.source.id}`);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [attempts, setAttempts] = useState(0);
@@ -1034,7 +1427,7 @@ function ShapeHuntInteraction({
     if (solved) return;
     setSelectedId(shapeId);
     setMessage('');
-    if (shapeId === target.id) {
+    if (shapeId === targetId) {
       setSolved(true);
       speakSuccess();
       onSuccess(attempts + 1, startedAt);
@@ -1050,7 +1443,7 @@ function ShapeHuntInteraction({
       <div className="learn-shape-grid" role="group" aria-label={tUi('games.shape.choices')}>
         {task.content.shapes.map((shape) => {
           const stateClass = selectedId === shape.id
-            ? shape.id === target.id ? 'is-correct' : 'is-wrong'
+            ? shape.id === targetId ? 'is-correct' : 'is-wrong'
             : '';
           return (
             <button
@@ -1170,6 +1563,383 @@ function FinishPatternInteraction({
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+function NumberChallengeInteraction({
+  task,
+  tUi,
+  onSuccess,
+  onContinue,
+  startedAt,
+}: InteractionProps<NumberChallengeTask>) {
+  const { speakSuccess, speakTryAgain } = useLearnAudio();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  const [message, setMessage] = useState('');
+  const [solved, setSolved] = useState(false);
+
+  function chooseOption(choiceId: string, correct: boolean) {
+    if (solved) return;
+    setSelectedId(choiceId);
+    setMessage('');
+    if (correct) {
+      setSolved(true);
+      speakSuccess();
+      onSuccess(attempts + 1, startedAt);
+      return;
+    }
+    setAttempts((count) => count + 1);
+    setMessage(tUi('games.math.tryAgain'));
+    speakTryAgain();
+  }
+
+  return (
+    <div className="learn-game-interaction">
+      <div className="learn-choices" role="group" aria-label={tUi('games.math.choices')}>
+        {task.content.choices.map((choice) => (
+          <button
+            key={choice.id}
+            type="button"
+            className={`learn-choice ${selectedId === choice.id ? choice.correct ? 'is-correct' : 'is-wrong' : ''}`.trim()}
+            aria-pressed={selectedId === choice.id}
+            disabled={solved}
+            onClick={() => chooseOption(choice.id, choice.correct)}
+          >
+            {choice.label}
+          </button>
+        ))}
+      </div>
+      {message ? <p className="learn-game-message" role="status">{message}</p> : null}
+      {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : null}
+    </div>
+  );
+}
+
+function NumberLineInteraction({
+  task,
+  tUi,
+  tUiDigits,
+  onSuccess,
+  onContinue,
+  startedAt,
+}: InteractionProps<NumberLineTask>) {
+  const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
+  const [selectedValue, setSelectedValue] = useState<number | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  const [hintVisible, setHintVisible] = useState(false);
+  const [message, setMessage] = useState('');
+  const [solved, setSolved] = useState(false);
+  const numbers = Array.from(
+    { length: task.content.max - task.content.min + 1 },
+    (_, index) => task.content.min + index,
+  );
+
+  function chooseNumber(value: number) {
+    if (solved) return;
+    setSelectedValue(value);
+    setMessage('');
+    if (value === task.content.target) {
+      setSolved(true);
+      speakSuccess();
+      onSuccess(attempts + 1, startedAt);
+      return;
+    }
+    setAttempts((count) => count + 1);
+    setMessage(tUi('games.number-line.tryAgain'));
+    speakTryAgain();
+  }
+
+  return (
+    <div className="learn-game-interaction">
+      <div className="learn-number-line-scroll">
+        <div
+          className="learn-number-line learn-number-answer-line"
+          role="group"
+          aria-label={tUiDigits('games.number-line.range', {
+            min: task.content.min,
+            max: task.content.max,
+          })}
+        >
+          {numbers.map((value) => (
+            <button
+              key={value}
+              type="button"
+              className={`learn-number-line-tick ${
+                selectedValue === value ? value === task.content.target ? 'is-correct' : 'is-wrong' : ''
+              }`.trim()}
+              aria-label={tUiDigits('games.number-line.number', { value })}
+              aria-pressed={selectedValue === value}
+              disabled={solved}
+              onClick={() => chooseNumber(value)}
+            >
+              {tUiDigits('games.number-line.value', { value })}
+            </button>
+          ))}
+        </div>
+      </div>
+      {hintVisible ? <p className="learn-game-hint" role="status">{tUi('games.number-line.hint')}</p> : null}
+      {message ? <p className="learn-game-message" role="status">{message}</p> : null}
+      {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
+        <div className="learn-activity-actions">
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            onClick={() => {
+              setHintVisible(true);
+              speakInstruction(tUi('games.number-line.hint'));
+            }}
+          >
+            {tUi('games.hint')}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ColorMatchInteraction({
+  task,
+  tUi,
+  onSuccess,
+  onContinue,
+  startedAt,
+}: InteractionProps<ColorMatchTask>) {
+  const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  const [hintVisible, setHintVisible] = useState(false);
+  const [message, setMessage] = useState('');
+  const [solved, setSolved] = useState(false);
+  const targetId = task.content.targetId;
+  const target = task.content.swatches.find((swatch) => swatch.id === targetId);
+  if (!target) throw new Error(`Color source has no target: ${task.source.id}`);
+
+  function chooseColor(swatchId: string) {
+    if (solved) return;
+    setSelectedId(swatchId);
+    setMessage('');
+    if (swatchId === targetId) {
+      setSolved(true);
+      speakSuccess();
+      onSuccess(attempts + 1, startedAt);
+      return;
+    }
+    setAttempts((count) => count + 1);
+    setMessage(tUi('games.color.tryAgain'));
+    speakTryAgain();
+  }
+
+  return (
+    <div className="learn-game-interaction">
+      <div className="learn-color-grid" role="group" aria-label={tUi('games.color.choices')}>
+        {task.content.swatches.map((swatch) => {
+          const stateClass = selectedId === swatch.id
+            ? swatch.id === target.id ? 'is-correct' : 'is-wrong'
+            : '';
+          return (
+            <button
+              key={swatch.id}
+              type="button"
+              className={`learn-color-swatch ${stateClass}`.trim()}
+              style={{ backgroundColor: swatch.color }}
+              aria-label={swatch.label}
+              aria-pressed={selectedId === swatch.id}
+              disabled={solved}
+              onClick={() => chooseColor(swatch.id)}
+            />
+          );
+        })}
+      </div>
+      {hintVisible ? <p className="learn-game-hint" role="status">{tUi('games.color.hint')}</p> : null}
+      {message ? <p className="learn-game-message" role="status">{message}</p> : null}
+      {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
+        <div className="learn-activity-actions">
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            onClick={() => {
+              setHintVisible(true);
+              speakInstruction(tUi('games.color.hint'));
+            }}
+          >
+            {tUi('games.hint')}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PairMatchInteraction({
+  task,
+  tUi,
+  onSuccess,
+  onContinue,
+  startedAt,
+}: InteractionProps<PairMatchTask>) {
+  const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
+  const [selection, setSelection] = useState<{ side: 'left' | 'right'; value: string } | null>(null);
+  const [matchedLefts, setMatchedLefts] = useState<string[]>([]);
+  const [matchedRights, setMatchedRights] = useState<string[]>([]);
+  const [attempts, setAttempts] = useState(0);
+  const [hintVisible, setHintVisible] = useState(false);
+  const [message, setMessage] = useState('');
+  const [solved, setSolved] = useState(false);
+  const rightItems = useMemo(
+    () => shuffleGameItems(task.content.pairs.map((pair) => pair.right)),
+    [task.id, task.content.pairs],
+  );
+
+  function choosePairItem(side: 'left' | 'right', value: string) {
+    if (solved) return;
+    setMessage('');
+    if (side === 'left' && matchedLefts.includes(value)) return;
+    if (side === 'right' && matchedRights.includes(value)) return;
+    if (!selection || selection.side === side) {
+      setSelection({ side, value });
+      return;
+    }
+
+    const left = selection.side === 'left' ? selection.value : value;
+    const right = selection.side === 'right' ? selection.value : value;
+    const pair = task.content.pairs.find((candidate) => candidate.left === left);
+    if (pair?.right === right) {
+      const nextMatchedRights = [...matchedRights, right];
+      setMatchedLefts((current) => [...current, left]);
+      setMatchedRights(nextMatchedRights);
+      setSelection(null);
+      if (nextMatchedRights.length === task.content.pairs.length) {
+        setSolved(true);
+        speakSuccess();
+        onSuccess(attempts + 1, startedAt);
+      }
+      return;
+    }
+
+    setSelection(null);
+    setAttempts((count) => count + 1);
+    setMessage(tUi('games.pairs.tryAgain'));
+    speakTryAgain();
+  }
+
+  function itemClass(side: 'left' | 'right', value: string) {
+    const matched = side === 'left' ? matchedLefts.includes(value) : matchedRights.includes(value);
+    const selected = selection?.side === side && selection.value === value;
+    return `learn-match-item ${matched ? 'is-correct' : selected ? 'is-selected' : ''}`.trim();
+  }
+
+  return (
+    <div className="learn-game-interaction">
+      <p className="learn-match-hint">{tUi('games.pairs.hint')}</p>
+      <div className="learn-match-board" role="group" aria-label={tUi('games.pairs.board')}>
+        <div className="learn-match-column">
+          {task.content.pairs.map((pair) => (
+            <button
+              key={`left-${pair.id}`}
+              type="button"
+              className={itemClass('left', pair.left)}
+              aria-label={tUi('matching.item', { value: pair.left })}
+              aria-pressed={selection?.side === 'left' && selection.value === pair.left}
+              onClick={() => choosePairItem('left', pair.left)}
+              disabled={solved || matchedLefts.includes(pair.left)}
+            >
+              {pair.left}
+            </button>
+          ))}
+        </div>
+        <div className="learn-match-column">
+          {rightItems.map((value) => (
+            <button
+              key={`right-${value}`}
+              type="button"
+              className={itemClass('right', value)}
+              aria-label={tUi('matching.option', { value })}
+              aria-pressed={selection?.side === 'right' && selection.value === value}
+              onClick={() => choosePairItem('right', value)}
+              disabled={solved || matchedRights.includes(value)}
+            >
+              {value}
+            </button>
+          ))}
+        </div>
+      </div>
+      {hintVisible ? <p className="learn-game-hint" role="status">{tUi('games.pairs.hint')}</p> : null}
+      {message ? <p className="learn-game-message" role="status">{message}</p> : null}
+      {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
+        <div className="learn-activity-actions">
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            onClick={() => {
+              setHintVisible(true);
+              speakInstruction(tUi('games.pairs.hint'));
+            }}
+          >
+            {tUi('games.hint')}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PictureChoiceInteraction({
+  task,
+  tUi,
+  onSuccess,
+  onContinue,
+  startedAt,
+}: InteractionProps<PictureChoiceTask>) {
+  const { speakSuccess, speakTryAgain } = useLearnAudio();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  const [message, setMessage] = useState('');
+  const [solved, setSolved] = useState(false);
+
+  function choosePicture(choiceId: string, correct: boolean) {
+    if (solved) return;
+    setSelectedId(choiceId);
+    setMessage('');
+    if (correct) {
+      setSolved(true);
+      speakSuccess();
+      onSuccess(attempts + 1, startedAt);
+      return;
+    }
+    setAttempts((count) => count + 1);
+    setMessage(tUi('games.picture.tryAgain'));
+    speakTryAgain();
+  }
+
+  return (
+    <div className="learn-game-interaction">
+      <div className="learn-image-grid" role="group" aria-label={tUi('games.picture.choices')}>
+        {task.content.choices.map((choice) => {
+          const stateClass = selectedId === choice.id
+            ? choice.correct ? 'is-correct' : 'is-wrong'
+            : '';
+          return (
+            <button
+              key={choice.id}
+              type="button"
+              className={`learn-image-choice ${stateClass}`.trim()}
+              aria-label={choice.label}
+              aria-pressed={selectedId === choice.id}
+              disabled={solved}
+              onClick={() => choosePicture(choice.id, choice.correct)}
+            >
+              <GamePicture choice={choice} />
+              {task.content.showChoiceLabels ? (
+                <span className="learn-image-choice-label">{choice.label}</span>
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+      {message ? <p className="learn-game-message" role="status">{message}</p> : null}
+      {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : null}
     </div>
   );
 }

@@ -2,6 +2,18 @@
   "ageGroup": "skg",
   "activities": [
     {
+      "id": "skg-take-away-through-ten-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "subtraction-within-20",
+      "ageGroup": "skg",
+      "instructionKey": "skg-take-away-through-ten-instruction",
+      "titleKey": "skg-take-away-through-ten-title",
+      "explanationKey": "skg-take-away-through-ten-explanation",
+      "workedExampleKey": "skg-take-away-through-ten-example",
+      "simulation": { "operation": "subtraction", "left": 13, "right": 5, "model": "ten-frame" }
+    },
+    {
       "id": "skg-math-add-1",
       "type": "ADDITION",
       "subjectId": "math",

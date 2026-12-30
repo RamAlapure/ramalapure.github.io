@@ -129,7 +129,11 @@ function buildActivityPool(
     }
   }
 
-  return filterByPrerequisites(pool, store, level);
+  return filterByPrerequisites(
+    pool.filter((activity) => activity.type !== 'CONCEPT_LESSON'),
+    store,
+    level,
+  );
 }
 
 function scoreActivities(
@@ -193,13 +197,6 @@ function pickActivities(
   const ranked = shuffle([...uniqueById.values()]).sort(
     (left, right) => left.priority - right.priority,
   );
-  const lesson = ranked.find(
-    ({ activity, freshness }) => activity.type === 'CONCEPT_LESSON' && freshness === 0,
-  );
-  if (lesson) {
-    ranked.splice(ranked.indexOf(lesson), 1);
-    ranked.unshift(lesson);
-  }
   const availableTypes = new Set(ranked.map(({ activity }) => activity.type));
   const targetTypeCount = Math.min(4, size, availableTypes.size);
   const focusCount = focusSkills.length > 0 ? Math.min(Math.ceil(size * 0.5), size) : 0;

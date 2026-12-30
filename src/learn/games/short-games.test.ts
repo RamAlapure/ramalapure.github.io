@@ -5,6 +5,7 @@ import type { ActivityResult } from '../storage/types';
 import { buildGameTasks } from './ShortGamesScreen';
 import {
   getAvailableShortGamePresets,
+  getShortGameContentLevel,
   getShortGameProgress,
   nextPackOrderTarget,
   selectFreshSourceIds,
@@ -53,10 +54,18 @@ describe('short-game progression', () => {
   it('includes shape and pattern games', () => {
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('shape-hunt');
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('finish-pattern');
+    expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('number-challenge');
+    expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('number-line');
+    expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toEqual(expect.arrayContaining([
+      'color-match',
+      'pair-match',
+      'animal-spotter',
+      'quantity-compare',
+    ]));
   });
 
-  it('offers age-appropriate games and builds seven rounds through Grade 1', async () => {
-    const levels: LevelId[] = ['nursery', 'jkg', 'skg', 'grade1'];
+  it('offers current-grade games and builds seven distinct number rounds through Grade 3', async () => {
+    const levels: LevelId[] = ['nursery', 'jkg', 'skg', 'grade1', 'grade2', 'grade3'];
     const activitiesByLevel = new Map(
       await Promise.all(
         levels.map(async (level) => [
@@ -68,10 +77,19 @@ describe('short-game progression', () => {
 
     expect(getAvailableShortGamePresets('nursery').map((preset) => preset.id)).toEqual([
       'pack-order',
+      'number-challenge',
+      'color-match',
+      'pair-match',
+      'animal-spotter',
+      'quantity-compare',
       'shape-hunt',
     ]);
-    for (const level of levels.slice(1)) {
-      expect(getAvailableShortGamePresets(level)).toHaveLength(5);
+    for (const level of levels.slice(1, 4)) {
+      expect(getAvailableShortGamePresets(level)).toHaveLength(7);
+    }
+    for (const level of levels.slice(4)) {
+      expect(getAvailableShortGamePresets(level).map((preset) => preset.id)).toEqual(['number-challenge']);
+      expect(getShortGameContentLevel(level)).toBe(level);
     }
 
     for (const level of levels) {
@@ -99,7 +117,24 @@ describe('short-game progression', () => {
           'fresh',
         ]);
         expect(new Set(tasks.map((task) => task.id)).size).toBe(7);
-        expect(tasks.every((task) => task.level === level && task.skill === preset.skill)).toBe(true);
+        expect(tasks.every(
+          (task) => task.level === level &&
+            task.skill === (preset.skill ?? task.source.skill),
+        )).toBe(true);
+        if (preset.id === 'number-challenge') {
+          expect(new Set(tasks.map((task) => task.source.id)).size).toBe(7);
+          expect(tasks.every((task) => task.source.subjectId === 'numeracy')).toBe(true);
+        }
+        if (preset.id === 'number-line') {
+          expect(new Set(tasks.map((task) => task.source.id)).size).toBe(7);
+          expect(tasks.every((task) => task.kind === 'number-line')).toBe(true);
+          expect(tasks.every((task) => task.source.subjectId === 'numeracy')).toBe(true);
+        }
+        if (['color-match', 'pair-match', 'animal-spotter', 'quantity-compare'].includes(preset.id)) {
+          expect(new Set(tasks.map((task) => task.source.id)).size).toBe(7);
+          expect(tasks.every((task) => task.level === 'nursery')).toBe(true);
+          expect(tasks.every((task) => task.source.ageGroup === 'nursery')).toBe(true);
+        }
         if (preset.id === 'pack-order') {
           expect(tasks.every((task) => task.kind !== 'pack' || task.quantity <= 10)).toBe(true);
         }

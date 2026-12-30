@@ -1611,6 +1611,19 @@
     "domain": "Number Sense"
   },
   {
+    "id": "subtraction-within-10",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
     "id": "subtraction-within-100",
     "levels": [
       "grade1"

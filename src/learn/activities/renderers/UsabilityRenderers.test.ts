@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LearnAudioProvider } from '../../context/LearnAudioContext';
 import { LearnI18nProvider } from '../../context/LearnI18nContext';
 import type { Activity } from '../../app/types';
+import { AdditionRenderer } from './AdditionRenderer';
 import { ImageChoiceRenderer } from './ImageChoiceRenderer';
 import { PlaceValueRenderer } from './PlaceValueRenderer';
 
@@ -82,5 +83,57 @@ describe('activity renderer accessibility', () => {
     expect(markup).toContain('इकाइयाँ');
     expect(markup).toContain('role="img"');
     expect(markup).toContain('aria-label="स्थानिक मान: २ दहाइयाँ और ३ इकाइयाँ।"');
+  });
+
+  it('exposes an equation description in the selected language', () => {
+    const activity: Extract<Activity, { type: 'ADDITION' }> = {
+      id: 'addition-subtraction-test',
+      type: 'ADDITION',
+      subjectId: 'math',
+      skill: 'subtraction-within-10',
+      ageGroup: 'jkg',
+      difficulty: 1,
+      instruction: 'How many are left?',
+      content: {
+        mode: 'subtraction',
+        itemEmoji: '🍎',
+        choices: [2, 4, 5],
+        totalCount: 8,
+        subtractCount: 3,
+      },
+    };
+    const markup = renderWithLanguage(
+      createElement(AdditionRenderer, { activity, onComplete: () => {} }),
+      'hi',
+    );
+
+    expect(markup).toContain('role="img"');
+    expect(markup).toContain('aria-label="८ में से ३ घटाने पर कितना बचेगा?"');
+  });
+
+  it('groups larger visual counts into tens and leftover ones', () => {
+    const activity: Extract<Activity, { type: 'ADDITION' }> = {
+      id: 'addition-tens-test',
+      type: 'ADDITION',
+      subjectId: 'math',
+      skill: 'addition-within-100',
+      ageGroup: 'grade1',
+      difficulty: 4,
+      instruction: 'Add 35 and 27.',
+      content: {
+        mode: 'addition',
+        itemEmoji: '🍎',
+        choices: [62, 61, 63],
+        leftCount: 35,
+        rightCount: 27,
+      },
+    };
+    const markup = renderWithLanguage(
+      createElement(AdditionRenderer, { activity, onComplete: () => {} }),
+    );
+
+    expect(markup.match(/learn-addition-ten-bundle/g)).toHaveLength(5);
+    expect(markup).toContain('10 × 🍎');
+    expect(markup).toContain('aria-label="35 plus 27 equals unknown."');
   });
 });

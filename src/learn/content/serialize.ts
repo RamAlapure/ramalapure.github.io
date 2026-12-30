@@ -104,6 +104,7 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         explanationKey: activity.content.explanationKey,
         workedExampleKey: activity.content.workedExampleKey,
         worksheetId: activity.content.worksheetId,
+        simulation: activity.content.simulation,
       };
     case 'COLOR_SELECTION':
       return {

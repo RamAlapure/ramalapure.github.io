@@ -5,13 +5,62 @@ export const SHORT_GAME_PRESETS = [
   {
     id: 'pack-order',
     minLevel: 'nursery',
+    maxLevel: 'grade1',
     skill: 'count-objects',
     contentLanguage: 'selected',
     revision: 2,
   },
   {
+    id: 'number-challenge',
+    minLevel: 'nursery',
+    skill: null,
+    contentLanguage: 'selected',
+    revision: 1,
+  },
+  {
+    id: 'number-line',
+    minLevel: 'jkg',
+    maxLevel: 'grade1',
+    skill: null,
+    contentLanguage: 'selected',
+    revision: 1,
+  },
+  {
+    id: 'color-match',
+    minLevel: 'nursery',
+    maxLevel: 'nursery',
+    skill: 'color-recognition',
+    contentLanguage: 'selected',
+    revision: 1,
+  },
+  {
+    id: 'pair-match',
+    minLevel: 'nursery',
+    maxLevel: 'nursery',
+    skill: 'matching-pairs',
+    contentLanguage: 'selected',
+    revision: 1,
+  },
+  {
+    id: 'animal-spotter',
+    minLevel: 'nursery',
+    maxLevel: 'nursery',
+    skill: 'animal-recognition',
+    contentLanguage: 'selected',
+    revision: 1,
+  },
+  {
+    id: 'quantity-compare',
+    minLevel: 'nursery',
+    maxLevel: 'nursery',
+    skill: 'compare-quantity',
+    contentLanguage: 'selected',
+    revision: 1,
+  },
+  {
     id: 'finish-order',
     minLevel: 'jkg',
+    maxLevel: 'grade1',
     skill: 'missing-addend',
     contentLanguage: 'selected',
     revision: 2,
@@ -19,6 +68,7 @@ export const SHORT_GAME_PRESETS = [
   {
     id: 'build-word',
     minLevel: 'jkg',
+    maxLevel: 'grade1',
     skill: 'word-building',
     contentLanguage: 'en',
     revision: 2,
@@ -26,6 +76,7 @@ export const SHORT_GAME_PRESETS = [
   {
     id: 'shape-hunt',
     minLevel: 'nursery',
+    maxLevel: 'grade1',
     skill: 'shape-recognition',
     contentLanguage: 'selected',
     revision: 2,
@@ -33,6 +84,7 @@ export const SHORT_GAME_PRESETS = [
   {
     id: 'finish-pattern',
     minLevel: 'jkg',
+    maxLevel: 'grade1',
     skill: 'pattern-complete',
     contentLanguage: 'selected',
     revision: 2,
@@ -40,7 +92,8 @@ export const SHORT_GAME_PRESETS = [
 ] as const satisfies readonly {
   id: string;
   minLevel: LevelId;
-  skill: string;
+  maxLevel?: LevelId;
+  skill: string | null;
   contentLanguage: 'selected' | 'en';
   revision: number;
 }[];
@@ -48,13 +101,14 @@ export const SHORT_GAME_PRESETS = [
 export type ShortGameId = (typeof SHORT_GAME_PRESETS)[number]['id'];
 
 export function getShortGameContentLevel(level: LevelId): LevelId {
-  return LEVEL_ORDER[level] > LEVEL_ORDER.grade1 ? 'grade1' : level;
+  return level;
 }
 
 export function getAvailableShortGamePresets(level: LevelId) {
-  const contentLevel = getShortGameContentLevel(level);
   return SHORT_GAME_PRESETS.filter(
-    (preset) => LEVEL_ORDER[contentLevel] >= LEVEL_ORDER[preset.minLevel],
+    (preset) =>
+      LEVEL_ORDER[level] >= LEVEL_ORDER[preset.minLevel] &&
+      (!('maxLevel' in preset) || LEVEL_ORDER[level] <= LEVEL_ORDER[preset.maxLevel]),
   );
 }
 

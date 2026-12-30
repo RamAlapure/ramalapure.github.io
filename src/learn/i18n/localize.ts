@@ -118,6 +118,21 @@ function localizeMultipleChoice(
     };
   }
 
+  if (
+    usesIndicScript(language) &&
+    ['math', 'numbers', 'numeracy'].includes(definition.subjectId) &&
+    definition.options.every((option) => /^\d[\d,]*$/.test(option.label))
+  ) {
+    return {
+      ...definition,
+      instruction,
+      options: definition.options.map((option) => ({
+        ...option,
+        label: digitLabel(option.label, language),
+      })),
+    };
+  }
+
   if (definition.subjectId === 'colors' && usesIndicScript(language)) {
     return {
       ...definition,

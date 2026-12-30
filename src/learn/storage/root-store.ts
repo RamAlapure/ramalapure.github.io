@@ -26,6 +26,7 @@ export type AgeGroup = LevelId;
 
 export interface ProfileData {
   profile: ChildProfile;
+  conceptLessonsViewed?: string[];
   activityResults: ActivityResult[];
   skills: Record<string, SkillRecord>;
   rewards: LearnRewards;
@@ -83,6 +84,7 @@ export function emptyProfileData(
       language,
       createdAt: new Date().toISOString(),
     },
+    conceptLessonsViewed: [],
     activityResults: [],
     skills: {},
     rewards: {
@@ -218,6 +220,9 @@ function normalizeProfileData(parsed: Partial<ProfileData>, fallbackName: string
       avatar: normalizeLearnerAvatar(profile.avatar),
       language: profile.language,
     },
+    conceptLessonsViewed: Array.isArray(parsed.conceptLessonsViewed)
+      ? [...new Set(parsed.conceptLessonsViewed.filter((id): id is string => typeof id === 'string'))]
+      : [],
     activityResults: normalizeActivityResults(parsed.activityResults, normalizeLevel(profile.ageGroup)),
     skills: normalizeSkills(parsed.skills),
     rewards: {
@@ -501,7 +506,7 @@ export function resetProfileData(root: LearnRootStore, profileId: string): Learn
   });
 }
 
-export function resetAllProfiles(root: LearnRootStore): LearnRootStore {
+export function resetAllProfiles(): LearnRootStore {
   return writeRootStore(emptyRootStore());
 }
 

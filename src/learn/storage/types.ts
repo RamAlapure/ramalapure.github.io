@@ -72,6 +72,7 @@ export interface LearnSessions {
 
 export interface LearnStore {
   profile: ChildProfile | null;
+  conceptLessonsViewed?: string[];
   activityResults: ActivityResult[];
   skills: Record<string, SkillRecord>;
   rewards: LearnRewards;

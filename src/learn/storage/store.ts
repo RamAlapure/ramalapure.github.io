@@ -166,6 +166,16 @@ export function recordActivityAttempt(input: ActivityAttemptInput): LearnStore {
   return readStoreFromRoot(updated);
 }
 
+export function recordConceptLessonViewed(activityId: string): LearnStore {
+  if (!activityId.trim()) throw new Error('Concept lesson id must not be empty.');
+  const updated = updateActiveProfile(readRootStore(), (profile) => {
+    const viewed = profile.conceptLessonsViewed ?? [];
+    if (viewed.includes(activityId)) return profile;
+    return { ...profile, conceptLessonsViewed: [...viewed, activityId] };
+  });
+  return readStoreFromRoot(updated);
+}
+
 export function recordSubjectSession(
   subjectId: SubjectId,
   correctCount: number,
@@ -373,7 +383,7 @@ export function resetProfile(): LearnStore {
 }
 
 export function resetAll(): LearnStore {
-  return readStoreFromRoot(resetAllProfiles(readRootStore()));
+  return readStoreFromRoot(resetAllProfiles());
 }
 
 function readStoreFromRoot(root: LearnRootStore): LearnStore {

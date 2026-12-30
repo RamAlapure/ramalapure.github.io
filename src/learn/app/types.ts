@@ -4,7 +4,15 @@ export type { SubjectId } from '../curriculum/subjects';
 export type { Subject } from '../curriculum/subjects';
 export type { TracePatternId };
 
-export type LearnScreen = 'welcome' | 'home' | 'worksheets' | 'games' | 'activity' | 'result' | 'parent';
+export type LearnScreen =
+  | 'welcome'
+  | 'home'
+  | 'concepts'
+  | 'worksheets'
+  | 'games'
+  | 'activity'
+  | 'result'
+  | 'parent';
 
 export type ActivityType =
   | 'MULTIPLE_CHOICE'
@@ -206,6 +214,15 @@ export interface ConceptLessonContent {
   explanationKey: string;
   workedExampleKey: string;
   worksheetId?: string;
+  simulation?: PlaceValueSimulation;
+}
+
+export interface PlaceValueSimulation {
+  operation: 'addition' | 'subtraction';
+  left: number;
+  right: number;
+  model: 'objects' | 'number-line' | 'ten-frame' | 'place-value';
+  itemEmoji?: string;
 }
 
 export interface PatternCompleteContent {

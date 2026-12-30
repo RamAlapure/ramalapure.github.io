@@ -13,7 +13,8 @@
       "titleKey": "grade1-make-ten-title",
       "explanationKey": "grade1-make-ten-explanation",
       "workedExampleKey": "grade1-make-ten-example",
-      "worksheetId": "grade1-make-ten"
+      "worksheetId": "grade1-make-ten",
+      "simulation": { "operation": "addition", "left": 8, "right": 5, "model": "ten-frame" }
     },
     {
       "id": "grade1-make-ten-practice-1",

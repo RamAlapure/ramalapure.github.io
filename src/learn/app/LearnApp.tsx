@@ -1,5 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {ActivityScreen} from '../components/ActivityScreen';
+import {ConceptsScreen} from '../components/ConceptsScreen';
 import {HomeScreen} from '../components/HomeScreen';
 import {LearnErrorBoundary} from '../components/LearnErrorBoundary';
 import {OfflineIndicator} from '../components/OfflineIndicator';
@@ -36,6 +37,7 @@ import {
   profileNeedsName,
   readStore,
   recordActivityAttempt,
+  recordConceptLessonViewed,
   recordSubjectSession,
   resetAll,
   resetProfile,
@@ -402,6 +404,14 @@ export default function LearnApp() {
     setScreen('worksheets');
   }
 
+  function openConcepts() {
+    setScreen('concepts');
+  }
+
+  function markConceptLessonViewed(activityId: string) {
+    setStore(recordConceptLessonViewed(activityId));
+  }
+
   function leaveWorksheets() {
     setScreen(worksheetReturn);
   }
@@ -487,6 +497,7 @@ export default function LearnApp() {
             onSelectSubject={beginSession}
             onLevelChange={handleLevelChange}
             onOpenWorksheets={openWorksheets}
+            onOpenConcepts={openConcepts}
             onOpenGames={openGames}
             onOpenParentHub={() => openParentHub()}
             onSelectLearner={(profileId) => {
@@ -510,6 +521,16 @@ export default function LearnApp() {
           />
         );
       }
+      case 'concepts':
+        return (
+          <ConceptsScreen
+            level={learnerLevel}
+            language={language}
+            viewedLessonIds={store.conceptLessonsViewed ?? []}
+            onMarkViewed={markConceptLessonViewed}
+            onBack={() => setScreen('home')}
+          />
+        );
       case 'games':
         return (
           <ShortGamesScreen

@@ -12,7 +12,8 @@
       "titleKey": "skg-make-ten-title",
       "explanationKey": "skg-make-ten-explanation",
       "workedExampleKey": "skg-make-ten-example",
-      "worksheetId": "skg-make-ten"
+      "worksheetId": "skg-make-ten",
+      "simulation": { "operation": "addition", "left": 8, "right": 2, "model": "ten-frame" }
     }
   ]
 }

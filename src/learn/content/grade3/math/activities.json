@@ -21,9 +21,18 @@
       "difficulty": 2,
       "instructionKey": "grade3-place-value-practice",
       "options": [
-        { "id": "3482", "label": "3,482" },
-        { "id": "3842", "label": "3,842" },
-        { "id": "4382", "label": "4,382" }
+        {
+          "id": "3482",
+          "label": "3,482"
+        },
+        {
+          "id": "3842",
+          "label": "3,842"
+        },
+        {
+          "id": "4382",
+          "label": "4,382"
+        }
       ],
       "answer": "3482"
     },
@@ -35,9 +44,18 @@
       "difficulty": 2,
       "instructionKey": "grade3-place-value-practice-2",
       "options": [
-        { "id": "5639", "label": "5,639" },
-        { "id": "5369", "label": "5,369" },
-        { "id": "6539", "label": "6,539" }
+        {
+          "id": "5639",
+          "label": "5,639"
+        },
+        {
+          "id": "5369",
+          "label": "5,369"
+        },
+        {
+          "id": "6539",
+          "label": "6,539"
+        }
       ],
       "answer": "5639"
     },
@@ -50,7 +68,13 @@
       "titleKey": "grade3-addition-title",
       "explanationKey": "grade3-addition-explanation",
       "workedExampleKey": "grade3-addition-example",
-      "worksheetId": "grade3-number-strand"
+      "worksheetId": "grade3-number-strand",
+      "simulation": {
+        "operation": "addition",
+        "left": 2748,
+        "right": 1536,
+        "model": "place-value"
+      }
     },
     {
       "id": "grade3-addition-practice-1",
@@ -60,11 +84,20 @@
       "difficulty": 2,
       "instructionKey": "grade3-addition-practice",
       "options": [
-        { "id": "4284", "label": "4,284" },
-        { "id": "4384", "label": "4,384" },
-        { "id": "4184", "label": "4,184" }
+        {
+          "id": "6139",
+          "label": "6,139"
+        },
+        {
+          "id": "6039",
+          "label": "6,039"
+        },
+        {
+          "id": "6239",
+          "label": "6,239"
+        }
       ],
-      "answer": "4284"
+      "answer": "6139"
     },
     {
       "id": "grade3-addition-practice-2",
@@ -74,9 +107,18 @@
       "difficulty": 3,
       "instructionKey": "grade3-addition-practice-2",
       "options": [
-        { "id": "6764", "label": "6,764" },
-        { "id": "6664", "label": "6,664" },
-        { "id": "6864", "label": "6,864" }
+        {
+          "id": "6764",
+          "label": "6,764"
+        },
+        {
+          "id": "6664",
+          "label": "6,664"
+        },
+        {
+          "id": "6864",
+          "label": "6,864"
+        }
       ],
       "answer": "6764"
     },
@@ -89,7 +131,13 @@
       "titleKey": "grade3-subtraction-title",
       "explanationKey": "grade3-subtraction-explanation",
       "workedExampleKey": "grade3-subtraction-example",
-      "worksheetId": "grade3-number-strand"
+      "worksheetId": "grade3-number-strand",
+      "simulation": {
+        "operation": "subtraction",
+        "left": 6302,
+        "right": 2458,
+        "model": "place-value"
+      }
     },
     {
       "id": "grade3-subtraction-practice-1",
@@ -99,9 +147,18 @@
       "difficulty": 2,
       "instructionKey": "grade3-subtraction-practice",
       "options": [
-        { "id": "3844", "label": "3,844" },
-        { "id": "3944", "label": "3,944" },
-        { "id": "3744", "label": "3,744" }
+        {
+          "id": "3844",
+          "label": "3,844"
+        },
+        {
+          "id": "3944",
+          "label": "3,944"
+        },
+        {
+          "id": "3744",
+          "label": "3,744"
+        }
       ],
       "answer": "3844"
     },
@@ -113,11 +170,296 @@
       "difficulty": 3,
       "instructionKey": "grade3-subtraction-practice-2",
       "options": [
-        { "id": "4325", "label": "4,325" },
-        { "id": "4425", "label": "4,425" },
-        { "id": "4225", "label": "4,225" }
+        {
+          "id": "4325",
+          "label": "4,325"
+        },
+        {
+          "id": "4425",
+          "label": "4,425"
+        },
+        {
+          "id": "4225",
+          "label": "4,225"
+        }
       ],
       "answer": "4325"
+    },
+    {
+      "id": "grade3-place-value-practice-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "place-value-to-10000",
+      "difficulty": 2,
+      "instructionKey": "grade3-place-value-practice-3",
+      "options": [
+        {
+          "id": "8000",
+          "label": "8,000"
+        },
+        {
+          "id": "800",
+          "label": "800"
+        },
+        {
+          "id": "80",
+          "label": "80"
+        }
+      ],
+      "answer": "800"
+    },
+    {
+      "id": "grade3-place-value-practice-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "place-value-to-10000",
+      "difficulty": 2,
+      "instructionKey": "grade3-place-value-practice-4",
+      "options": [
+        {
+          "id": "6000",
+          "label": "6,000"
+        },
+        {
+          "id": "600",
+          "label": "600"
+        },
+        {
+          "id": "60",
+          "label": "60"
+        }
+      ],
+      "answer": "600"
+    },
+    {
+      "id": "grade3-place-value-practice-5",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "place-value-to-10000",
+      "difficulty": 2,
+      "instructionKey": "grade3-place-value-practice-5",
+      "options": [
+        {
+          "id": "900",
+          "label": "900"
+        },
+        {
+          "id": "9000",
+          "label": "9,000"
+        },
+        {
+          "id": "9",
+          "label": "9"
+        }
+      ],
+      "answer": "9000"
+    },
+    {
+      "id": "grade3-place-value-practice-6",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "place-value-to-10000",
+      "difficulty": 2,
+      "instructionKey": "grade3-place-value-practice-6",
+      "options": [
+        {
+          "id": "2000",
+          "label": "2,000"
+        },
+        {
+          "id": "200",
+          "label": "200"
+        },
+        {
+          "id": "20",
+          "label": "20"
+        }
+      ],
+      "answer": "200"
+    },
+    {
+      "id": "grade3-addition-practice-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "addition-within-10000",
+      "difficulty": 3,
+      "instructionKey": "grade3-addition-practice-3",
+      "options": [
+        {
+          "id": "8625",
+          "label": "8,625"
+        },
+        {
+          "id": "8725",
+          "label": "8,725"
+        },
+        {
+          "id": "9825",
+          "label": "9,825"
+        }
+      ],
+      "answer": "8725"
+    },
+    {
+      "id": "grade3-addition-practice-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "addition-within-10000",
+      "difficulty": 3,
+      "instructionKey": "grade3-addition-practice-4",
+      "options": [
+        {
+          "id": "7835",
+          "label": "7,835"
+        },
+        {
+          "id": "7735",
+          "label": "7,735"
+        },
+        {
+          "id": "8835",
+          "label": "8,835"
+        }
+      ],
+      "answer": "7835"
+    },
+    {
+      "id": "grade3-addition-practice-5",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "addition-within-10000",
+      "difficulty": 3,
+      "instructionKey": "grade3-addition-practice-5",
+      "options": [
+        {
+          "id": "8341",
+          "label": "8,341"
+        },
+        {
+          "id": "8241",
+          "label": "8,241"
+        },
+        {
+          "id": "9341",
+          "label": "9,341"
+        }
+      ],
+      "answer": "8341"
+    },
+    {
+      "id": "grade3-addition-practice-6",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "addition-within-10000",
+      "difficulty": 3,
+      "instructionKey": "grade3-addition-practice-6",
+      "options": [
+        {
+          "id": "7713",
+          "label": "7,713"
+        },
+        {
+          "id": "7613",
+          "label": "7,613"
+        },
+        {
+          "id": "8713",
+          "label": "8,713"
+        }
+      ],
+      "answer": "7713"
+    },
+    {
+      "id": "grade3-subtraction-practice-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "subtraction-within-10000",
+      "difficulty": 3,
+      "instructionKey": "grade3-subtraction-practice-3",
+      "options": [
+        {
+          "id": "4324",
+          "label": "4,324"
+        },
+        {
+          "id": "4424",
+          "label": "4,424"
+        },
+        {
+          "id": "5424",
+          "label": "5,424"
+        }
+      ],
+      "answer": "4424"
+    },
+    {
+      "id": "grade3-subtraction-practice-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "subtraction-within-10000",
+      "difficulty": 3,
+      "instructionKey": "grade3-subtraction-practice-4",
+      "options": [
+        {
+          "id": "2717",
+          "label": "2,717"
+        },
+        {
+          "id": "2617",
+          "label": "2,617"
+        },
+        {
+          "id": "3617",
+          "label": "3,617"
+        }
+      ],
+      "answer": "2617"
+    },
+    {
+      "id": "grade3-subtraction-practice-5",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "subtraction-within-10000",
+      "difficulty": 3,
+      "instructionKey": "grade3-subtraction-practice-5",
+      "options": [
+        {
+          "id": "3732",
+          "label": "3,732"
+        },
+        {
+          "id": "3832",
+          "label": "3,832"
+        },
+        {
+          "id": "4832",
+          "label": "4,832"
+        }
+      ],
+      "answer": "3832"
+    },
+    {
+      "id": "grade3-subtraction-practice-6",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "subtraction-within-10000",
+      "difficulty": 3,
+      "instructionKey": "grade3-subtraction-practice-6",
+      "options": [
+        {
+          "id": "4265",
+          "label": "4,265"
+        },
+        {
+          "id": "4165",
+          "label": "4,165"
+        },
+        {
+          "id": "5265",
+          "label": "5,265"
+        }
+      ],
+      "answer": "4265"
     }
   ]
 }

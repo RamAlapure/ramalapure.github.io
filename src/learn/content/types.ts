@@ -3,6 +3,7 @@ import type {
   ImageChoiceLayout,
   MathMode,
   PlaceValueMode,
+  PlaceValueSimulation,
   ShapeKind,
 } from '../app/types';
 import type { SubjectId } from '../curriculum/subjects';
@@ -196,6 +197,7 @@ export interface ConceptLessonAuthoring extends ActivityAuthoringBase {
   explanationKey: string;
   workedExampleKey: string;
   worksheetId?: string;
+  simulation?: PlaceValueSimulation;
   /** Resolved by the localizer before compile. */
   title?: string;
   explanation?: string;

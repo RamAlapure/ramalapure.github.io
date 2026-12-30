@@ -10,28 +10,56 @@ interface AdditionRendererProps {
   onComplete: OnActivityComplete;
 }
 
-function renderGroup(emoji: string, count: number): string {
-  return Array.from({ length: count }, () => emoji).join(' ');
+function renderGroup(
+  emoji: string,
+  count: number,
+  formatCount: (value: number | string) => string,
+): ReactNode {
+  if (count <= 10) {
+    return Array.from({ length: count }, () => emoji).join(' ');
+  }
+
+  const tens = Math.floor(count / 10);
+  const ones = count % 10;
+  return (
+    <>
+      {Array.from({ length: tens }, (_, index) => (
+        <span className="learn-addition-ten-bundle" key={index}>
+          {formatCount(10)} × {emoji}
+        </span>
+      ))}
+      {ones > 0 && (
+        <span className="learn-addition-ones">
+          {renderGroup(emoji, ones, formatCount)}
+        </span>
+      )}
+    </>
+  );
 }
 
 export function AdditionRenderer({ activity, onComplete }: AdditionRendererProps) {
-  const { formatCount } = useLearnI18n();
+  const { formatCount, tUi } = useLearnI18n();
   const { mode, itemEmoji, choices } = activity.content;
   const [selected, setSelected] = useState<number | null>(null);
   const answered = selected !== null;
 
   let answer = 0;
   let equation: ReactNode;
+  let equationLabel: string;
 
   if (mode === 'subtraction') {
     const totalCount = activity.content.totalCount ?? 0;
     const subtractCount = activity.content.subtractCount ?? 0;
     answer = totalCount - subtractCount;
+    equationLabel = tUi('math.equation.subtraction', {
+      total: formatCount(totalCount),
+      subtract: formatCount(subtractCount),
+    });
     equation = (
       <>
-        <span className="learn-addition-group">{renderGroup(itemEmoji, totalCount)}</span>
+        <span className="learn-addition-group">{renderGroup(itemEmoji, totalCount, formatCount)}</span>
         <span className="learn-addition-op">−</span>
-        <span className="learn-addition-group">{renderGroup(itemEmoji, subtractCount)}</span>
+        <span className="learn-addition-group">{renderGroup(itemEmoji, subtractCount, formatCount)}</span>
         <span className="learn-addition-op">=</span>
         <span className="learn-addition-op">?</span>
       </>
@@ -40,9 +68,13 @@ export function AdditionRenderer({ activity, onComplete }: AdditionRendererProps
     const leftCount = activity.content.leftCount ?? 0;
     const sum = activity.content.sum ?? 0;
     answer = sum - leftCount;
+    equationLabel = tUi('math.equation.missingAddend', {
+      left: formatCount(leftCount),
+      sum: formatCount(sum),
+    });
     equation = (
       <>
-        <span className="learn-addition-group">{renderGroup(itemEmoji, leftCount)}</span>
+        <span className="learn-addition-group">{renderGroup(itemEmoji, leftCount, formatCount)}</span>
         <span className="learn-addition-op">+</span>
         <span className="learn-addition-op">?</span>
         <span className="learn-addition-op">=</span>
@@ -53,11 +85,15 @@ export function AdditionRenderer({ activity, onComplete }: AdditionRendererProps
     const leftCount = activity.content.leftCount ?? 0;
     const rightCount = activity.content.rightCount ?? 0;
     answer = leftCount + rightCount;
+    equationLabel = tUi('math.equation.addition', {
+      left: formatCount(leftCount),
+      right: formatCount(rightCount),
+    });
     equation = (
       <>
-        <span className="learn-addition-group">{renderGroup(itemEmoji, leftCount)}</span>
+        <span className="learn-addition-group">{renderGroup(itemEmoji, leftCount, formatCount)}</span>
         <span className="learn-addition-op">+</span>
-        <span className="learn-addition-group">{renderGroup(itemEmoji, rightCount)}</span>
+        <span className="learn-addition-group">{renderGroup(itemEmoji, rightCount, formatCount)}</span>
         <span className="learn-addition-op">=</span>
         <span className="learn-addition-op">?</span>
       </>
@@ -74,7 +110,7 @@ export function AdditionRenderer({ activity, onComplete }: AdditionRendererProps
 
   return (
     <>
-      <div className="learn-addition-groups" aria-hidden="true">{equation}</div>
+      <div className="learn-addition-groups" role="img" aria-label={equationLabel}>{equation}</div>
       <div className="learn-choices">
         {choices.map((value) => (
           <button

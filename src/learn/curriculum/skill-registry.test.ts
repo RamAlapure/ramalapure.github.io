@@ -62,6 +62,11 @@ describe('skill registry', () => {
     expect(getSkillPrerequisites('grade1', 'coin-count')).toEqual(['addition-within-100']);
   });
 
+  it('introduces JKG subtraction after addition within ten', () => {
+    expect(getSkillRegistryEntry('subtraction-within-10')?.levels).toEqual(['jkg']);
+    expect(getSkillPrerequisites('jkg', 'subtraction-within-10')).toEqual(['addition-within-10']);
+  });
+
   it('connects make-ten review and primary place-value, addition, and subtraction progressions', () => {
     expect(getSkillRegistryEntry('make-ten')?.levels).toEqual(['skg', 'grade1']);
     expect(getSkillPrerequisites('skg', 'make-ten')).toEqual(['addition-within-10']);

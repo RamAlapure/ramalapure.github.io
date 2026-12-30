@@ -28,6 +28,7 @@ const LEVEL_SKILL_PREREQUISITES: Partial<Record<LevelId, Record<string, string[]
   },
   jkg: {
     safety: [],
+    'subtraction-within-10': ['addition-within-10'],
   },
   skg: {
     safety: [],

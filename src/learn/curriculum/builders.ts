@@ -566,6 +566,7 @@ export function conceptLesson(
   explanationKey: string,
   workedExampleKey: string,
   worksheetId?: string,
+  simulation?: ConceptLessonContent['simulation'],
   difficulty = 1,
   level: LevelId = 'nursery',
 ): Activity {
@@ -577,6 +578,7 @@ export function conceptLesson(
     explanationKey,
     workedExampleKey,
     worksheetId,
+    simulation,
   };
   return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'CONCEPT_LESSON', content };
 }

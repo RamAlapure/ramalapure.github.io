@@ -464,6 +464,7 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.explanationKey,
       def.workedExampleKey,
       def.worksheetId,
+      def.simulation,
       def.difficulty ?? 1,
       level,
     );
