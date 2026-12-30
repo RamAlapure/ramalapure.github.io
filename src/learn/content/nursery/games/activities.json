@@ -1439,21 +1439,22 @@
       "instructionKey": "nursery-movement-sequence",
       "items": [
         {
+          "id": "ready",
+          "label": "Get comfortable",
+          "image": "🧘"
+        },
+        {
           "id": "wave",
           "label": "Wave hello",
           "image": "👋"
-        },
-        {
-          "id": "clap",
-          "label": "Clap hands",
-          "image": "👏"
         },
         {
           "id": "rest",
           "label": "Rest your hands",
           "image": "👐"
         }
-      ]
+      ],
+      "showLabelsInSlots": true
     },
     {
       "id": "nursery-thinking-toy-steps",

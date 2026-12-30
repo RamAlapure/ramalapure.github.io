@@ -481,23 +481,23 @@
       "items": [
         {
           "id": "plan",
-          "label": "Plan",
+          "label": "Plan the house",
           "image": "📐"
         },
         {
           "id": "bricks",
-          "label": "Bricks",
+          "label": "Build the walls",
           "image": "🧱"
         },
         {
           "id": "roof",
-          "label": "Roof",
+          "label": "Add the roof",
           "image": "🏠"
         },
         {
-          "id": "door",
-          "label": "Door",
-          "image": "🚪"
+          "id": "move-in",
+          "label": "Move in",
+          "image": "📦"
         }
       ]
     },
@@ -876,22 +876,22 @@
       "items": [
         {
           "id": "eraser",
-          "label": "Eraser",
+          "label": "Eraser (4 cm)",
           "image": "🧽"
         },
         {
           "id": "pencil",
-          "label": "Pencil",
+          "label": "Pencil (15 cm)",
           "image": "✏️"
         },
         {
           "id": "ruler",
-          "label": "Ruler",
+          "label": "Ruler (30 cm)",
           "image": "📏"
         },
         {
           "id": "broom",
-          "label": "Broom",
+          "label": "Broom (120 cm)",
           "image": "🧹"
         }
       ]
@@ -1595,7 +1595,8 @@
           "label": "Pause and rest",
           "image": "🧘"
         }
-      ]
+      ],
+      "showLabelsInSlots": true
     },
     {
       "id": "skg-thinking-plant-steps",

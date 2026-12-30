@@ -1995,7 +1995,8 @@
           "label": "Relax and rest",
           "image": "🧘"
         }
-      ]
+      ],
+      "showLabelsInSlots": true
     },
     {
       "id": "grade1-thinking-recipe-order",

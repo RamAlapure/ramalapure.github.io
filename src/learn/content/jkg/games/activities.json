@@ -1055,21 +1055,22 @@
       "instructionKey": "jkg-movement-space-sequence",
       "items": [
         {
+          "id": "ready",
+          "label": "Get comfy",
+          "image": "🧘"
+        },
+        {
           "id": "reach",
           "label": "Reach up gently",
           "image": "🙆"
         },
         {
-          "id": "clap",
-          "label": "Clap two times",
-          "image": "👏"
-        },
-        {
-          "id": "rest",
-          "label": "Stand or sit and rest",
-          "image": "🧘"
+          "id": "relax",
+          "label": "Relax your arms",
+          "image": "😌"
         }
-      ]
+      ],
+      "showLabelsInSlots": true
     },
     {
       "id": "jkg-thinking-garden-route",
