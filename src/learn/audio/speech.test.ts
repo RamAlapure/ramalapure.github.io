@@ -1,0 +1,65 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { speak, SPEECH_ERROR_EVENT } from './speech';
+
+class MockSpeechSynthesisUtterance {
+  lang = '';
+  rate = 1;
+  onerror: ((event: SpeechSynthesisErrorEvent) => void) | null = null;
+
+  constructor(readonly text: string) {}
+}
+
+describe('speech playback', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('reports when browser speech synthesis is unavailable', () => {
+    const dispatchEvent = vi.fn();
+    vi.stubGlobal('window', { dispatchEvent });
+
+    speak('मांजर दूध पिते.', { enabled: true, slow: false, language: 'mr' });
+
+    expect(dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: SPEECH_ERROR_EVENT }));
+  });
+
+  it('uses the requested language and reports voice playback errors', () => {
+    let spoken: SpeechSynthesisUtterance | undefined;
+    const dispatchEvent = vi.fn();
+    const speechSynthesis = {
+      cancel: vi.fn(),
+      speak: vi.fn((utterance: SpeechSynthesisUtterance) => {
+        spoken = utterance;
+      }),
+    };
+    vi.stubGlobal('window', { dispatchEvent, speechSynthesis });
+    vi.stubGlobal('SpeechSynthesisUtterance', MockSpeechSynthesisUtterance);
+
+    speak('मांजर दूध पिते.', { enabled: true, slow: true, language: 'mr' });
+
+    expect(spoken?.lang).toBe('mr-IN');
+    expect(spoken?.rate).toBe(0.72);
+    spoken?.onerror?.({ error: 'voice-unavailable' } as SpeechSynthesisErrorEvent);
+    expect(dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: SPEECH_ERROR_EVENT }));
+  });
+
+  it('does not report intentional speech cancellation as a playback error', () => {
+    let spoken: SpeechSynthesisUtterance | undefined;
+    const dispatchEvent = vi.fn();
+    vi.stubGlobal('window', {
+      dispatchEvent,
+      speechSynthesis: {
+        cancel: vi.fn(),
+        speak: (utterance: SpeechSynthesisUtterance) => {
+          spoken = utterance;
+        },
+      },
+    });
+    vi.stubGlobal('SpeechSynthesisUtterance', MockSpeechSynthesisUtterance);
+
+    speak('test', { enabled: true, slow: false });
+    spoken?.onerror?.({ error: 'canceled' } as SpeechSynthesisErrorEvent);
+
+    expect(dispatchEvent).not.toHaveBeenCalled();
+  });
+});

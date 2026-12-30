@@ -13,7 +13,7 @@ interface SentenceReadRendererProps {
 
 export function SentenceReadRenderer({ activity, onComplete }: SentenceReadRendererProps) {
   const { speakInstruction } = useLearnAudio();
-  const { tUi } = useLearnI18n();
+  const { language, tUi } = useLearnI18n();
   const { sentence, choices } = activity.content;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const answered = selectedId !== null;
@@ -21,8 +21,8 @@ export function SentenceReadRenderer({ activity, onComplete }: SentenceReadRende
   const correct = selected?.correct ?? false;
 
   useEffect(() => {
-    speakInstruction(sentence);
-  }, [sentence, speakInstruction]);
+    speakInstruction(sentence, language);
+  }, [language, sentence, speakInstruction]);
 
   function handleSelect(choiceId: string, isCorrect: boolean) {
     if (answered) return;
@@ -37,7 +37,7 @@ export function SentenceReadRenderer({ activity, onComplete }: SentenceReadRende
         type="button"
         className="learn-sound-prompt"
         aria-label={tUi('activity.replaySound')}
-        onClick={() => speakInstruction(sentence)}
+        onClick={() => speakInstruction(sentence, language)}
       >
         🔊 {tUi('activity.replaySound')}
       </button>

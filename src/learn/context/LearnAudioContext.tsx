@@ -5,9 +5,10 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ReactNode,
 } from 'react';
-import { speak, stopSpeech } from '../audio/speech';
+import { speak, SPEECH_ERROR_EVENT, stopSpeech } from '../audio/speech';
 import { localizeUiParams } from '../i18n/digits';
 import { translateAudio } from '../i18n/translate';
 import type { LearnLanguage } from '../i18n/types';
@@ -16,6 +17,7 @@ import type { LearnSettings } from '../storage/types';
 interface LearnAudioContextValue {
   soundEnabled: boolean;
   slowSpeech: boolean;
+  speechError: boolean;
   toggleSound: () => void;
   toggleSlowSpeech: () => void;
   speakInstruction: (text: string, language?: LearnLanguage) => void;
@@ -39,6 +41,13 @@ export function LearnAudioProvider({
   children,
 }: LearnAudioProviderProps) {
   const lastSpokenRef = useRef({ text: '', language: 'en' as LearnLanguage });
+  const [speechError, setSpeechError] = useState(false);
+
+  useEffect(() => {
+    const handleSpeechError = () => setSpeechError(true);
+    window.addEventListener(SPEECH_ERROR_EVENT, handleSpeechError);
+    return () => window.removeEventListener(SPEECH_ERROR_EVENT, handleSpeechError);
+  }, []);
 
   useEffect(() => {
     document.body.dataset.highContrast = settings.highContrast ? 'true' : 'false';
@@ -54,6 +63,7 @@ export function LearnAudioProvider({
   const speakText = useCallback(
     (text: string, spokenLanguage: LearnLanguage = language) => {
       lastSpokenRef.current = { text, language: spokenLanguage };
+      setSpeechError(false);
       speak(text, {
         enabled: settings.soundEnabled,
         slow: settings.slowSpeech,
@@ -67,6 +77,7 @@ export function LearnAudioProvider({
     () => ({
       soundEnabled: settings.soundEnabled,
       slowSpeech: settings.slowSpeech,
+      speechError,
       toggleSound: () => {
         const nextEnabled = !settings.soundEnabled;
         if (!nextEnabled) stopSpeech();
@@ -93,7 +104,7 @@ export function LearnAudioProvider({
         });
       },
     }),
-    [language, onSettingsChange, settings.highContrast, settings.soundEnabled, settings.slowSpeech, speakText],
+    [language, onSettingsChange, settings.highContrast, settings.soundEnabled, settings.slowSpeech, speakText, speechError],
   );
 
   return <LearnAudioContext.Provider value={value}>{children}</LearnAudioContext.Provider>;

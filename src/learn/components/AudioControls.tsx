@@ -6,6 +6,7 @@ export function AudioControls() {
   const {
     soundEnabled,
     slowSpeech,
+    speechError,
     toggleSound,
     toggleSlowSpeech,
     repeatLast,
@@ -39,6 +40,9 @@ export function AudioControls() {
       >
         🐢 {tUi('audio.slow')}
       </button>
+      {speechError ? (
+        <p className="learn-audio-error" role="alert">{tUi('audio.playbackError')}</p>
+      ) : null}
     </div>
   );
 }

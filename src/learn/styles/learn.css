@@ -1627,6 +1627,13 @@ html:not([data-theme]) .learn-language-select {
   margin-bottom: 0.85rem;
 }
 
+.learn-audio-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--learn-danger);
+  font-size: 0.9rem;
+}
+
 .learn-audio-btn {
   min-height: 2.75rem;
   padding: 0.5rem 0.85rem;

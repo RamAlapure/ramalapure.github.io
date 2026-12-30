@@ -782,18 +782,18 @@
       "options": [
         {
           "id": "cat",
-          "label": "बिल्ली",
-          "image": "🐱"
+          "label": "बिल्ली दूध पीती है",
+          "image": "🐱🥛"
         },
         {
           "id": "dog",
-          "label": "कुत्ता",
-          "image": "🐶"
+          "label": "कुत्ता हड्डी चबाता है",
+          "image": "🐶🦴"
         },
         {
           "id": "cow",
-          "label": "गाय",
-          "image": "🐄"
+          "label": "गाय घास खाती है",
+          "image": "🐄🌿"
         }
       ],
       "answer": "cat"

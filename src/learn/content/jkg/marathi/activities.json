@@ -782,18 +782,18 @@
       "options": [
         {
           "id": "cat",
-          "label": "मांजर",
-          "image": "🐱"
+          "label": "मांजर दूध पिते",
+          "image": "🐱🥛"
         },
         {
           "id": "dog",
-          "label": "कुत्रा",
-          "image": "🐶"
+          "label": "कुत्रा हाड चावतो",
+          "image": "🐶🦴"
         },
         {
           "id": "cow",
-          "label": "गाय",
-          "image": "🐄"
+          "label": "गाय गवत खाते",
+          "image": "🐄🌿"
         }
       ],
       "answer": "cat"
