@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import type { Activity } from '../../app/types';
-import type { OnActivityComplete } from '../../progress/activity-completion';
-import { useLearnI18n } from '../../context/LearnI18nContext';
-import { ActivityFeedback } from '../ActivityFeedback';
-import { completeWithFeedback } from '../complete-with-feedback';
+import {useState} from 'react';
+import type {Activity} from '../../app/types';
+import type {OnActivityComplete} from '../../progress/activity-completion';
+import {useLearnI18n} from '../../context/LearnI18nContext';
+import {ActivityFeedback} from '../ActivityFeedback';
+import {completeWithFeedback} from '../complete-with-feedback';
 
 interface PlaceValueRendererProps {
   activity: Activity & { type: 'PLACE_VALUE' };
@@ -11,7 +11,7 @@ interface PlaceValueRendererProps {
 }
 
 export function PlaceValueRenderer({ activity, onComplete }: PlaceValueRendererProps) {
-  const { formatCount } = useLearnI18n();
+  const { formatCount, tUi } = useLearnI18n();
   const { tens, ones, mode, choices } = activity.content;
   const [selected, setSelected] = useState<number | null>(null);
   const answered = selected !== null;
@@ -28,8 +28,7 @@ export function PlaceValueRenderer({ activity, onComplete }: PlaceValueRendererP
       answer = tens * 10 + ones;
       break;
     default: {
-      const unexpected: never = mode;
-      answer = unexpected;
+      answer = mode;
     }
   }
 
@@ -43,9 +42,16 @@ export function PlaceValueRenderer({ activity, onComplete }: PlaceValueRendererP
 
   return (
     <>
-      <div className="learn-place-value" aria-hidden="true">
+      <div
+        className="learn-place-value"
+        role="img"
+        aria-label={tUi('placeValue.display', {
+          tens: formatCount(tens),
+          ones: formatCount(ones),
+        })}
+      >
         <div className="learn-place-value-group">
-          <span className="learn-place-value-label">Tens</span>
+          <span className="learn-place-value-label">{tUi('placeValue.tens')}</span>
           <span className="learn-place-value-blocks">
             {Array.from({ length: tens }, (_, index) => (
               <span key={index} className="learn-place-value-ten">🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦</span>
@@ -53,7 +59,7 @@ export function PlaceValueRenderer({ activity, onComplete }: PlaceValueRendererP
           </span>
         </div>
         <div className="learn-place-value-group">
-          <span className="learn-place-value-label">Ones</span>
+          <span className="learn-place-value-label">{tUi('placeValue.ones')}</span>
           <span className="learn-place-value-blocks">
             {Array.from({ length: ones }, (_, index) => (
               <span key={index} className="learn-place-value-one">🟩</span>

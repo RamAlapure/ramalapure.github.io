@@ -30,13 +30,18 @@ export function ActivityScreen({
   const { language, tUi, tUiDigits } = useLearnI18n();
   const [confirmExit, setConfirmExit] = useState(false);
   const [showSkip, setShowSkip] = useState(activity.type !== 'TRACING');
+  const spokenContent = activity.type === 'CONCEPT_LESSON'
+    ? [activity.instruction, activity.content.title, activity.content.explanation, activity.content.workedExample].join('. ')
+    : activity.type === 'READ_COMPREHEND'
+      ? [activity.instruction, ...activity.content.passage].join('. ')
+      : activity.instruction;
 
   useEffect(() => {
     speakInstruction(
-      activity.instruction,
+      spokenContent,
       contentLanguageForSubject(activity.subjectId, activity.skill, language),
     );
-  }, [activity.instruction, activity.skill, activity.subjectId, language, speakInstruction]);
+  }, [activity.id, activity.skill, activity.subjectId, language, speakInstruction, spokenContent]);
 
   useEffect(() => {
     if (activity.type !== 'TRACING') {

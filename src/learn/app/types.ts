@@ -59,6 +59,7 @@ export interface ImageChoiceLayout {
 }
 
 export interface ImageChoiceContent {
+  showChoiceLabels?: boolean;
   choices: Array<{
     id: string;
     label: string;
@@ -125,6 +126,7 @@ export interface WordSortContent {
 
 export interface SentenceReadContent {
   sentence: string;
+  showChoiceLabels?: boolean;
   choices: Array<{ id: string; label: string; image: string; correct: boolean }>;
 }
 
@@ -154,6 +156,7 @@ export interface CoinCountContent {
 }
 
 export interface OddOneOutContent {
+  showChoiceLabels?: boolean;
   items: Array<{ id: string; label: string; image: string }>;
   answerId: string;
 }
@@ -183,6 +186,7 @@ export interface SpatialPuzzleContent {
   tiles: string[];
   columns: number;
   missingIndex: number;
+  showChoiceLabels?: boolean;
   choices: Array<{ id: string; label: string; image: string; correct: boolean }>;
 }
 

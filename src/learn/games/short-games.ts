@@ -29,6 +29,36 @@ export const SHORT_GAME_PRESETS = [
     sourceActivityIds: ['jkg-words-build-map', 'jkg-words-build-mat', 'jkg-words-build-tap'],
     templateLimits: { maxLetters: 3, soundPattern: 'consonant-vowel-consonant' },
   },
+  {
+    id: 'shape-hunt',
+    level: 'nursery',
+    skill: 'shape-recognition',
+    contentLanguage: 'selected',
+    revision: 1,
+    sourceActivityIds: [
+      'shapes-find-circle',
+      'shapes-find-square',
+      'shapes-find-triangle',
+      'shapes-find-rectangle',
+      'shapes-find-oval',
+    ],
+    templateLimits: { choices: 5 },
+  },
+  {
+    id: 'finish-pattern',
+    level: 'jkg',
+    skill: 'pattern-complete',
+    contentLanguage: 'selected',
+    revision: 1,
+    sourceActivityIds: [
+      'jkg-patterns-ab-red-blue-1',
+      'jkg-patterns-ab-circle-square-2',
+      'jkg-patterns-aab-star-3',
+      'jkg-patterns-abc-colors-4',
+      'jkg-patterns-grow-plant-5',
+    ],
+    templateLimits: { choices: 3 },
+  },
 ] as const satisfies readonly {
   id: string;
   level: LevelId;
@@ -85,6 +115,25 @@ export function selectFreshWordId(
   const mostRecent = latestGameResult(results, (id) => /^game-build-word-v\d+-fresh-/.test(id));
   const lastId = mostRecent?.activityId.replace(/^game-build-word-v\d+-fresh-/, '');
   return freshCandidates.find((id) => id !== lastId) ?? freshCandidates[0] ?? '';
+}
+
+export function selectFreshSourceId(
+  gameId: string,
+  sourceActivityIds: string[],
+  results: ActivityResult[],
+): string {
+  const freshPrefix = new RegExp(`^game-${gameId}-v\\d+-fresh-`);
+  const used = new Set(
+    results
+      .filter((result) => freshPrefix.test(result.activityId))
+      .map((result) => result.activityId.replace(freshPrefix, '')),
+  );
+  const next = sourceActivityIds.find((id) => !used.has(id));
+  if (next) return next;
+
+  const latest = latestGameResult(results, (id) => freshPrefix.test(id));
+  const lastId = latest?.activityId.replace(freshPrefix, '');
+  return sourceActivityIds.find((id) => id !== lastId) ?? sourceActivityIds[0] ?? '';
 }
 
 export function getShortGameProgress(results: ActivityResult[], gameId: ShortGameId) {

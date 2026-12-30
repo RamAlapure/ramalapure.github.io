@@ -15,7 +15,7 @@ export function WordBuildRenderer({ activity, onComplete }: WordBuildRendererPro
   const target = activity.content.word.toUpperCase();
   const [filled, setFilled] = useState<string[]>([]);
   const [usedTileIds, setUsedTileIds] = useState<string[]>([]);
-  const answered = filled.length === target.length;
+  const [answered, setAnswered] = useState(false);
   const built = filled.join('');
   const correct = answered && built === target;
 
@@ -30,10 +30,12 @@ export function WordBuildRenderer({ activity, onComplete }: WordBuildRendererPro
     const nextUsed = [...usedTileIds, tileId];
     setFilled(nextFilled);
     setUsedTileIds(nextUsed);
-    if (nextFilled.length === target.length) {
-      const isCorrect = nextFilled.join('') === target;
-      completeWithFeedback(isCorrect, onComplete);
-    }
+  }
+
+  function handleRemoveTile(index: number) {
+    if (answered) return;
+    setFilled((current) => current.filter((_, tileIndex) => tileIndex !== index));
+    setUsedTileIds((current) => current.filter((_, tileIndex) => tileIndex !== index));
   }
 
   function handleClear() {
@@ -42,13 +44,30 @@ export function WordBuildRenderer({ activity, onComplete }: WordBuildRendererPro
     setUsedTileIds([]);
   }
 
+  function checkWord() {
+    if (answered || filled.length !== target.length) return;
+    setAnswered(true);
+    completeWithFeedback(built === target, onComplete);
+  }
+
   return (
     <>
       <div className="learn-word-slots" aria-label={target}>
         {Array.from({ length: target.length }, (_, index) => (
-          <span key={index} className="learn-word-slot">
-            {filled[index] ?? '·'}
-          </span>
+          filled[index] ? (
+            <button
+              key={index}
+              type="button"
+              className="learn-word-slot"
+              aria-label={tUi('games.word.removeLetter', { slot: index + 1, letter: filled[index] })}
+              onClick={() => handleRemoveTile(index)}
+              disabled={answered}
+            >
+              {filled[index]}
+            </button>
+          ) : (
+            <span key={index} className="learn-word-slot">·</span>
+          )
         ))}
       </div>
       <div className="learn-word-tiles">
@@ -65,9 +84,24 @@ export function WordBuildRenderer({ activity, onComplete }: WordBuildRendererPro
         ))}
       </div>
       {!answered ? (
-        <button type="button" className="learn-btn learn-btn-secondary learn-word-clear" onClick={handleClear}>
-          {tUi('activity.wordClear')}
-        </button>
+        <div className="learn-actions">
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary learn-word-clear"
+            onClick={handleClear}
+            disabled={filled.length === 0}
+          >
+            {tUi('activity.clear')}
+          </button>
+          <button
+            type="button"
+            className="learn-btn"
+            onClick={checkWord}
+            disabled={filled.length !== target.length}
+          >
+            {tUi('games.check')}
+          </button>
+        </div>
       ) : null}
       <ActivityFeedback answered={answered} correct={correct} />
     </>

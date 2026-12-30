@@ -63,7 +63,9 @@ export function ImageChoiceRenderer({ activity, onComplete }: ImageChoiceRendere
                   </span>
                 ) : choice.image}
               </span>
-              <span className="learn-image-choice-label">{choice.label}</span>
+              {activity.content.showChoiceLabels ? (
+                <span className="learn-image-choice-label">{choice.label}</span>
+              ) : null}
             </button>
           );
         })}

@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { ensureAuthoredActivitiesLoaded } from '../content/load';
 import type { ActivityResult } from '../storage/types';
+import { buildGameTasks } from './ShortGamesScreen';
 import {
   getShortGameProgress,
   nextFinishOrderTarget,
   nextPackOrderTarget,
+  selectFreshSourceId,
   selectFreshWordId,
+  SHORT_GAME_PRESETS,
 } from './short-games';
 
 function result(activityId: string, firstAttemptCorrect: boolean): ActivityResult {
@@ -44,5 +48,33 @@ describe('short-game progression', () => {
       result('game-pack-order-v1-practice-4-apples', true),
       result('game-pack-order-v1-fresh-3-spoons', false),
     ], 'pack-order')).toEqual({ attempts: 2, correctFirstTry: 1 });
+  });
+
+  it('includes shape and pattern games and rotates their fresh source tasks', () => {
+    expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('shape-hunt');
+    expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('finish-pattern');
+    const candidates = ['shapes-find-triangle', 'shapes-find-rectangle'];
+    expect(selectFreshSourceId('shape-hunt', candidates, [])).toBe(candidates[0]);
+    expect(selectFreshSourceId(
+      'shape-hunt',
+      candidates,
+      [result('game-shape-hunt-v1-fresh-shapes-find-triangle', true)],
+    )).toBe(candidates[1]);
+  });
+
+  it('builds three stages for shape and pattern games from authored activities', async () => {
+    const localizedLevels = await Promise.all((['en', 'hi', 'mr'] as const).map(async (language) => ({
+      nursery: await ensureAuthoredActivitiesLoaded('nursery', language),
+      jkg: await ensureAuthoredActivitiesLoaded('jkg', language),
+    })));
+
+    for (const { nursery, jkg } of localizedLevels) {
+      const shapeTasks = buildGameTasks('shape-hunt', 1, nursery, []);
+      const patternTasks = buildGameTasks('finish-pattern', 1, jkg, []);
+      expect(shapeTasks.map((task) => task.stage)).toEqual(['worked', 'practice', 'fresh']);
+      expect(shapeTasks.map((task) => task.kind)).toEqual(['shape', 'shape', 'shape']);
+      expect(patternTasks.map((task) => task.stage)).toEqual(['worked', 'practice', 'fresh']);
+      expect(patternTasks.map((task) => task.kind)).toEqual(['pattern', 'pattern', 'pattern']);
+    }
   });
 });

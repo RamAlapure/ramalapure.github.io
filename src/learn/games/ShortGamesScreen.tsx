@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Activity, AdditionContent, WordBuildContent } from '../app/types';
+import type {
+  Activity,
+  AdditionContent,
+  PatternCompleteContent,
+  ShapeSelectionContent,
+  WordBuildContent,
+} from '../app/types';
 import { useLearnAudio } from '../context/LearnAudioContext';
 import { useLearnI18n } from '../context/LearnI18nContext';
 import { AudioControls } from '../components/AudioControls';
@@ -11,6 +17,7 @@ import {
   getShortGameProgress,
   nextFinishOrderTarget,
   nextPackOrderTarget,
+  selectFreshSourceId,
   selectFreshWordId,
   SHORT_GAME_PRESETS,
   type ShortGameId,
@@ -50,7 +57,25 @@ interface BuildWordTask extends GameTaskBase {
   startLetters?: string[];
 }
 
-type GameTask = PackOrderTask | FinishOrderTask | BuildWordTask;
+interface ShapeHuntTask extends GameTaskBase {
+  kind: 'shape';
+  content: ShapeSelectionContent;
+}
+
+interface FinishPatternTask extends GameTaskBase {
+  kind: 'pattern';
+  content: PatternCompleteContent;
+}
+
+type GameTask = PackOrderTask | FinishOrderTask | BuildWordTask | ShapeHuntTask | FinishPatternTask;
+
+const GAME_EMOJI: Record<ShortGameId, string> = {
+  'pack-order': '🧺',
+  'finish-order': '🥤',
+  'build-word': '🔤',
+  'shape-hunt': '🔺',
+  'finish-pattern': '🧩',
+};
 
 interface ShortGamesScreenProps {
   language: LearnLanguage;
@@ -80,6 +105,22 @@ function findCountingActivity(activities: Activity[], quantity: number): Activit
   );
   if (!activity || activity.type !== 'COUNTING') {
     throw new Error(`Short-game counting source not found for quantity ${quantity}`);
+  }
+  return activity;
+}
+
+function findShapeActivity(activities: Activity[], id: string): Activity & { type: 'SHAPE_SELECTION' } {
+  const activity = findActivity(activities, id);
+  if (activity.type !== 'SHAPE_SELECTION') {
+    throw new Error(`Short-game source must select a shape: ${id}`);
+  }
+  return activity;
+}
+
+function findPatternActivity(activities: Activity[], id: string): Activity & { type: 'PATTERN_COMPLETE' } {
+  const activity = findActivity(activities, id);
+  if (activity.type !== 'PATTERN_COMPLETE') {
+    throw new Error(`Short-game source must complete a pattern: ${id}`);
   }
   return activity;
 }
@@ -123,7 +164,7 @@ function gameTaskId(game: ShortGameId, revision: number, stage: GameStage, varia
   return `game-${game}-v${revision}-${stage}-${variant}`;
 }
 
-function buildGameTasks(
+export function buildGameTasks(
   gameId: ShortGameId,
   revision: number,
   activities: Activity[],
@@ -191,6 +232,70 @@ function buildGameTasks(
         itemLabelKey: 'games.item.brushes',
       },
     ];
+  }
+
+  if (gameId === 'shape-hunt') {
+    const sampleSource = findShapeActivity(activities, 'shapes-find-circle');
+    const practiceSource = findShapeActivity(activities, 'shapes-find-square');
+    const freshSourceId = selectFreshSourceId(
+      gameId,
+      ['shapes-find-triangle', 'shapes-find-rectangle', 'shapes-find-oval'],
+      results,
+    );
+    const freshSource = findShapeActivity(activities, freshSourceId);
+    return [
+      {
+        ...makeTask(gameTaskId(gameId, revision, 'worked', 'circle'), sampleSource, 'nursery', 'worked'),
+        kind: 'shape',
+        content: sampleSource.content,
+      },
+      {
+        ...makeTask(gameTaskId(gameId, revision, 'practice', 'square'), practiceSource, 'nursery', 'practice'),
+        kind: 'shape',
+        content: practiceSource.content,
+      },
+      {
+        ...makeTask(gameTaskId(gameId, revision, 'fresh', freshSource.id), freshSource, 'nursery', 'fresh'),
+        kind: 'shape',
+        content: freshSource.content,
+      },
+    ];
+  }
+
+  if (gameId === 'finish-pattern') {
+    const sampleSource = findPatternActivity(activities, 'jkg-patterns-ab-red-blue-1');
+    const practiceSource = findPatternActivity(activities, 'jkg-patterns-ab-circle-square-2');
+    const freshSourceId = selectFreshSourceId(
+      gameId,
+      [
+        'jkg-patterns-aab-star-3',
+        'jkg-patterns-abc-colors-4',
+        'jkg-patterns-grow-plant-5',
+      ],
+      results,
+    );
+    const freshSource = findPatternActivity(activities, freshSourceId);
+    return [
+      {
+        ...makeTask(gameTaskId(gameId, revision, 'worked', 'red-blue'), sampleSource, 'jkg', 'worked'),
+        kind: 'pattern',
+        content: sampleSource.content,
+      },
+      {
+        ...makeTask(gameTaskId(gameId, revision, 'practice', 'circle-square'), practiceSource, 'jkg', 'practice'),
+        kind: 'pattern',
+        content: practiceSource.content,
+      },
+      {
+        ...makeTask(gameTaskId(gameId, revision, 'fresh', freshSource.id), freshSource, 'jkg', 'fresh'),
+        kind: 'pattern',
+        content: freshSource.content,
+      },
+    ];
+  }
+
+  if (gameId !== 'build-word') {
+    throw new Error(`Unsupported short game: ${gameId}`);
   }
 
   const mapSource = findWordActivity(activities, 'jkg-words-build-map');
@@ -346,7 +451,7 @@ export function ShortGamesScreen({
                 onClick={() => void startGame(preset.id)}
               >
                 <span className="learn-card-emoji" aria-hidden="true">
-                  {preset.id === 'pack-order' ? '🧺' : preset.id === 'finish-order' ? '🥤' : '🔤'}
+                  {GAME_EMOJI[preset.id]}
                 </span>
                 <span className="learn-card-label">{tUi(`games.${preset.id}.title`)}</span>
                 <span className="learn-subtitle">{tUi(levelLabelKey(preset.level))}</span>
@@ -445,7 +550,8 @@ function getTaskInstruction(
       ready: task.ready,
     });
   }
-  return tUi('games.word.instruction', { word: task.word });
+  if (task.kind === 'word') return tUi('games.word.instruction', { word: task.word });
+  return task.source.instruction;
 }
 
 function getSpokenTaskInstruction(
@@ -468,7 +574,8 @@ function getSpokenTaskInstruction(
       total: task.total,
     })}`;
   }
-  return `${prompt} ${tUi('games.word.worked')}`;
+  if (task.kind === 'word') return `${prompt} ${tUi('games.word.worked')}`;
+  return `${prompt} ${tUi(task.kind === 'shape' ? 'games.shape.worked' : 'games.pattern.worked')}`;
 }
 
 interface WorkedExampleProps {
@@ -504,6 +611,42 @@ function WorkedExample({ task, onContinue }: WorkedExampleProps) {
         <div className="learn-game-items" aria-hidden="true">
           {Array.from({ length: task.total }, (_, index) => (
             <span key={index} className={index >= task.ready ? 'is-added' : ''}>{task.itemEmoji}</span>
+          ))}
+        </div>
+        <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
+      </div>
+    );
+  }
+  if (task.kind === 'shape') {
+    return (
+      <div className="learn-game-example">
+        <p>{tUi('games.shape.worked')}</p>
+        <div className="learn-shape-grid" role="group" aria-label={tUi('games.shape.choices')}>
+          {task.content.shapes.map((shape) => (
+            <div
+              key={shape.id}
+              className={`learn-shape-choice ${shape.id === task.content.targetId ? 'is-correct' : ''}`.trim()}
+            >
+              <span className={`learn-shape learn-shape-${shape.kind}`} aria-hidden="true" />
+              <span className="learn-shape-label">{shape.label}</span>
+            </div>
+          ))}
+        </div>
+        <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
+      </div>
+    );
+  }
+  if (task.kind === 'pattern') {
+    const answer = task.content.choices.find((choice) => choice.correct);
+    if (!answer) throw new Error(`Pattern source has no correct choice: ${task.source.id}`);
+    return (
+      <div className="learn-game-example">
+        <p>{tUi('games.pattern.worked')}</p>
+        <div className="learn-game-pattern" role="img" aria-label={task.source.instruction}>
+          {task.content.items.map((item, index) => (
+            <span key={index} className="learn-game-pattern-item">
+              {item === '?' ? answer.label : item}
+            </span>
           ))}
         </div>
         <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
@@ -558,6 +701,12 @@ function InteractiveTask({ task, tUi, tUiDigits, onSuccess, onContinue }: Intera
   }
   if (task.kind === 'finish') {
     return <FinishOrderInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
+  }
+  if (task.kind === 'shape') {
+    return <ShapeHuntInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
+  }
+  if (task.kind === 'pattern') {
+    return <FinishPatternInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
   }
   return <BuildWordInteraction task={task} tUi={tUi} tUiDigits={tUiDigits} onSuccess={onSuccess} onContinue={onContinue} startedAt={startedAt} />;
 }
@@ -751,6 +900,161 @@ function FinishOrderInteraction({
             {tUi('games.hint')}
           </button>
           <button type="button" className="learn-btn" onClick={checkOrder}>{tUi('games.check')}</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ShapeHuntInteraction({
+  task,
+  tUi,
+  onSuccess,
+  onContinue,
+  startedAt,
+}: InteractionProps<ShapeHuntTask>) {
+  const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
+  const target = task.content.shapes.find((shape) => shape.id === task.content.targetId);
+  if (!target) throw new Error(`Shape source has no target: ${task.source.id}`);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  const [hintVisible, setHintVisible] = useState(false);
+  const [message, setMessage] = useState('');
+  const [solved, setSolved] = useState(false);
+
+  function chooseShape(shapeId: string) {
+    if (solved) return;
+    setSelectedId(shapeId);
+    setMessage('');
+    if (shapeId === target.id) {
+      setSolved(true);
+      speakSuccess();
+      onSuccess(attempts + 1, startedAt);
+      return;
+    }
+    setAttempts((count) => count + 1);
+    setMessage(tUi('games.shape.tryAgain'));
+    speakTryAgain();
+  }
+
+  return (
+    <div className="learn-game-interaction">
+      <div className="learn-shape-grid" role="group" aria-label={tUi('games.shape.choices')}>
+        {task.content.shapes.map((shape) => {
+          const stateClass = selectedId === shape.id
+            ? shape.id === target.id ? 'is-correct' : 'is-wrong'
+            : '';
+          return (
+            <button
+              key={shape.id}
+              type="button"
+              className={`learn-shape-choice ${stateClass}`.trim()}
+              aria-label={shape.label}
+              aria-pressed={selectedId === shape.id}
+              disabled={solved}
+              onClick={() => chooseShape(shape.id)}
+            >
+              <span className={`learn-shape learn-shape-${shape.kind}`} aria-hidden="true" />
+              <span className="learn-shape-label">{shape.label}</span>
+            </button>
+          );
+        })}
+      </div>
+      {hintVisible ? <p className="learn-game-hint" role="status">{tUi('games.shape.hint')}</p> : null}
+      {message ? <p className="learn-game-message" role="status">{message}</p> : null}
+      {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
+        <div className="learn-activity-actions">
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            onClick={() => {
+              setHintVisible(true);
+              speakInstruction(tUi('games.shape.hint'));
+            }}
+          >
+            {tUi('games.hint')}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FinishPatternInteraction({
+  task,
+  tUi,
+  onSuccess,
+  onContinue,
+  startedAt,
+}: InteractionProps<FinishPatternTask>) {
+  const { speakInstruction, speakSuccess, speakTryAgain } = useLearnAudio();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  const [hintVisible, setHintVisible] = useState(false);
+  const [message, setMessage] = useState('');
+  const [solved, setSolved] = useState(false);
+
+  function chooseOption(choiceId: string, correct: boolean) {
+    if (solved) return;
+    setSelectedId(choiceId);
+    setMessage('');
+    if (correct) {
+      setSolved(true);
+      speakSuccess();
+      onSuccess(attempts + 1, startedAt);
+      return;
+    }
+    setAttempts((count) => count + 1);
+    setMessage(tUi('games.pattern.tryAgain'));
+    speakTryAgain();
+  }
+
+  return (
+    <div className="learn-game-interaction">
+      <div className="learn-game-pattern" role="img" aria-label={task.source.instruction}>
+        {task.content.items.map((item, index) => (
+          <span
+            key={index}
+            className={`learn-game-pattern-item ${item === '?' ? 'is-missing' : ''}`.trim()}
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+      <div className="learn-choices">
+        {task.content.choices.map((choice) => {
+          const stateClass = selectedId === choice.id
+            ? choice.correct ? 'is-correct' : 'is-wrong'
+            : '';
+          return (
+            <button
+              key={choice.id}
+              type="button"
+              className={`learn-choice ${stateClass}`.trim()}
+              aria-label={choice.label}
+              aria-pressed={selectedId === choice.id}
+              disabled={solved}
+              onClick={() => chooseOption(choice.id, choice.correct)}
+            >
+              {choice.label}
+            </button>
+          );
+        })}
+      </div>
+      {hintVisible ? <p className="learn-game-hint" role="status">{tUi('games.pattern.hint')}</p> : null}
+      {message ? <p className="learn-game-message" role="status">{message}</p> : null}
+      {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
+        <div className="learn-activity-actions">
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            onClick={() => {
+              setHintVisible(true);
+              speakInstruction(tUi('games.pattern.hint'));
+            }}
+          >
+            {tUi('games.hint')}
+          </button>
         </div>
       )}
     </div>

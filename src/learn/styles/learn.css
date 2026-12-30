@@ -340,6 +340,12 @@ html:not([data-theme]) .learn-language-select {
   background: var(--learn-accent-hover);
 }
 
+.learn-choice.is-selected,
+.learn-image-choice.is-selected {
+  outline: 3px solid var(--learn-accent);
+  outline-offset: 2px;
+}
+
 .learn-choice.is-correct {
   color: var(--learn-correct-text);
   background: var(--learn-success-soft);
@@ -2136,6 +2142,15 @@ html:not([data-theme]) .learn-language-select {
   font-weight: 700;
 }
 
+button.learn-word-slot {
+  color: inherit;
+  background: var(--learn-surface);
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .learn-word-tiles {
   display: flex;
   flex-wrap: wrap;
@@ -2279,6 +2294,13 @@ html:not([data-theme]) .learn-language-select {
 
 .learn-sort-category-items {
   font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.learn-sort-assignment {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
   opacity: 0.85;
 }
 
@@ -3668,13 +3690,35 @@ html:not([data-theme]) .learn-language-select {
 .learn-game-items,
 .learn-game-tray,
 .learn-game-basket,
-.learn-game-sounds {
+.learn-game-sounds,
+.learn-game-pattern {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
   width: 100%;
+}
+
+.learn-game-pattern {
+  max-width: 36rem;
+}
+
+.learn-game-pattern-item {
+  display: inline-grid;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  place-items: center;
+  padding: 0.25rem;
+  border: 1px solid var(--learn-border);
+  border-radius: 0.65rem;
+  background: var(--learn-surface);
+  font-size: 2rem;
+}
+
+.learn-game-pattern-item.is-missing {
+  border: 2px dashed var(--learn-accent);
+  background: var(--learn-accent-soft);
 }
 
 .learn-game-items > span {

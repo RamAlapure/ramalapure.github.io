@@ -41,7 +41,9 @@ export function OddOneOutRenderer({ activity, onComplete }: OddOneOutRendererPro
               disabled={answered}
             >
               <span className="learn-image-choice-symbol" aria-hidden="true">{item.image}</span>
-              <span className="learn-image-choice-label">{item.label}</span>
+              {activity.content.showChoiceLabels ? (
+                <span className="learn-image-choice-label">{item.label}</span>
+              ) : null}
             </button>
           );
         })}

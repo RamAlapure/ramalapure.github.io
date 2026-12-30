@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Activity } from '../../app/types';
 import type { OnActivityComplete } from '../../progress/activity-completion';
+import { useLearnI18n } from '../../context/LearnI18nContext';
 import { ActivityFeedback } from '../ActivityFeedback';
 import { completeWithFeedback } from '../complete-with-feedback';
 
@@ -10,26 +11,31 @@ interface WordSortRendererProps {
 }
 
 export function WordSortRenderer({ activity, onComplete }: WordSortRendererProps) {
+  const { tUi } = useLearnI18n();
   const { categories, items } = activity.content;
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [assignments, setAssignments] = useState<Record<string, string>>({});
-  const answered = Object.keys(assignments).length === items.length;
+  const [answered, setAnswered] = useState(false);
+  const allAssigned = Object.keys(assignments).length === items.length;
   const correct = answered && items.every((item) => assignments[item.id] === item.categoryId);
 
   function handleItem(itemId: string) {
-    if (answered || assignments[itemId]) return;
-    setSelectedItemId(itemId);
+    if (answered) return;
+    setSelectedItemId((current) => current === itemId ? null : itemId);
   }
 
   function handleCategory(categoryId: string) {
-    if (!selectedItemId || answered || assignments[selectedItemId]) return;
+    if (!selectedItemId || answered) return;
     const next = { ...assignments, [selectedItemId]: categoryId };
     setAssignments(next);
     setSelectedItemId(null);
-    if (Object.keys(next).length === items.length) {
-      const isCorrect = items.every((item) => next[item.id] === item.categoryId);
-      completeWithFeedback(isCorrect, onComplete);
-    }
+  }
+
+  function checkAssignments() {
+    if (answered || !allAssigned || selectedItemId) return;
+    const isCorrect = items.every((item) => assignments[item.id] === item.categoryId);
+    setAnswered(true);
+    completeWithFeedback(isCorrect, onComplete);
   }
 
   return (
@@ -44,41 +50,43 @@ export function WordSortRenderer({ activity, onComplete }: WordSortRendererProps
             disabled={answered || !selectedItemId}
           >
             <span className="learn-sort-category-label">{category.label}</span>
-            <span className="learn-sort-category-items">
-              {items
-                .filter((item) => assignments[item.id] === category.id)
-                .map((item) => item.label)
-                .join(', ')}
-            </span>
           </button>
         ))}
       </div>
       <div className="learn-word-tiles">
         {items.map((item) => {
           const assigned = assignments[item.id];
-          const stateClass = assigned
-            ? assignments[item.id] === item.categoryId
-              ? answered
-                ? 'is-correct'
-                : ''
-              : answered
-                ? 'is-wrong'
-                : ''
-            : item.id === selectedItemId
-              ? 'is-selected'
-              : '';
+          const stateClass = answered && assigned
+            ? assignments[item.id] === item.categoryId ? 'is-correct' : 'is-wrong'
+            : item.id === selectedItemId ? 'is-selected' : '';
           return (
             <button
               key={item.id}
               type="button"
               className={`learn-choice ${stateClass}`.trim()}
+              aria-pressed={item.id === selectedItemId}
               onClick={() => handleItem(item.id)}
-              disabled={answered || Boolean(assigned)}
+              disabled={answered}
             >
               {item.label}
+              {assigned ? (
+                <span className="learn-sort-assignment">
+                  {categories.find((category) => category.id === assigned)?.label}
+                </span>
+              ) : null}
             </button>
           );
         })}
+      </div>
+      <div className="learn-actions">
+        <button
+          type="button"
+          className="learn-btn"
+          onClick={checkAssignments}
+          disabled={answered || !allAssigned || Boolean(selectedItemId)}
+        >
+          {tUi('games.check')}
+        </button>
       </div>
       <ActivityFeedback answered={answered} correct={correct} />
     </>

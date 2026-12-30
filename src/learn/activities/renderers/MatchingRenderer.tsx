@@ -40,6 +40,7 @@ export function MatchingRenderer({ activity, onComplete }: MatchingRendererProps
   );
 
   const [selection, setSelection] = useState<MatchSelection | null>(null);
+  const [matchedLefts, setMatchedLefts] = useState<string[]>([]);
   const [matchedRights, setMatchedRights] = useState<string[]>([]);
   const [wrongPair, setWrongPair] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -54,6 +55,7 @@ export function MatchingRenderer({ activity, onComplete }: MatchingRendererProps
 
   function handleSelect(side: MatchSide, value: string) {
     if (finished || wrongPair) return;
+    if (side === 'left' && matchedLefts.includes(value)) return;
     if (side === 'right' && matchedRights.includes(value)) return;
 
     if (!selection) {
@@ -72,6 +74,7 @@ export function MatchingRenderer({ activity, onComplete }: MatchingRendererProps
     const isMatch = pair?.right === rightValue;
 
     if (isMatch) {
+      setMatchedLefts((current) => [...current, leftValue]);
       const nextMatched = [...matchedRights, rightValue];
       setMatchedRights(nextMatched);
       setSelection(null);
@@ -98,7 +101,9 @@ export function MatchingRenderer({ activity, onComplete }: MatchingRendererProps
 
   function itemClass(side: MatchSide, value: string) {
     const isSelected = selection?.side === side && selection.value === value;
-    const isMatched = side === 'right' && matchedRights.includes(value);
+    const isMatched = side === 'left'
+      ? matchedLefts.includes(value)
+      : matchedRights.includes(value);
     const isWrong = wrongPair && isSelected;
 
     return [
@@ -123,7 +128,7 @@ export function MatchingRenderer({ activity, onComplete }: MatchingRendererProps
               className={itemClass('left', value)}
               aria-label={tUi('matching.item', { value })}
               onClick={() => handleSelect('left', value)}
-              disabled={finished}
+              disabled={finished || matchedLefts.includes(value)}
             >
               {value}
             </button>

@@ -59,7 +59,9 @@ export function SentenceReadRenderer({ activity, onComplete }: SentenceReadRende
               disabled={answered}
             >
               <span className="learn-image-choice-symbol" aria-hidden="true">{choice.image}</span>
-              <span className="learn-image-choice-label">{choice.label}</span>
+              {activity.content.showChoiceLabels ? (
+                <span className="learn-image-choice-label">{choice.label}</span>
+              ) : null}
             </button>
           );
         })}
