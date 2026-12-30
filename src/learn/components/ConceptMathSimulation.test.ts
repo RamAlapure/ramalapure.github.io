@@ -1,7 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { buildNumberLineSteps, buildTenFrameSteps } from './ConceptMathSimulation';
+import { getAllCatalogs } from '../i18n/catalog';
 
 describe('grade-appropriate concept simulation steps', () => {
+  it('shows number-line symbols with their spoken meanings in every language', () => {
+    const catalogs = getAllCatalogs();
+
+    expect(catalogs.en.ui['concepts.sim.numberLineAddComplete']).toContain('plus sign (+)');
+    expect(catalogs.en.ui['concepts.sim.numberLineAddComplete']).toContain('equals sign (=)');
+    expect(catalogs.en.ui['concepts.sim.numberLineSubtractComplete']).toContain('minus sign (−)');
+    expect(catalogs.hi.ui['concepts.sim.numberLineAddComplete']).toContain('(+)');
+    expect(catalogs.hi.ui['concepts.sim.numberLineSubtractComplete']).toContain('(−)');
+    expect(catalogs.mr.ui['concepts.sim.numberLineAddComplete']).toContain('(+)');
+    expect(catalogs.mr.ui['concepts.sim.numberLineSubtractComplete']).toContain('(−)');
+    for (const language of ['hi', 'mr'] as const) {
+      expect(catalogs[language].ui['concepts.sim.numberLineAddComplete']).toContain('(=)');
+      expect(catalogs[language].ui['concepts.sim.numberLineSubtractComplete']).toContain('(=)');
+    }
+  });
+
   it('splits a two-digit number-line jump into tens and ones', () => {
     expect(buildNumberLineSteps({
       operation: 'addition',
