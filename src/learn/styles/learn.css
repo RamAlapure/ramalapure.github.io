@@ -4157,6 +4157,83 @@ button.learn-word-slot {
   min-height: 2.4rem;
 }
 
+.worksheet-nursery-letter-document .worksheet-trace-list {
+  gap: 0.35rem;
+}
+
+.worksheet-nursery-letter-document .worksheet-trace-word {
+  font-size: 1.5rem;
+}
+
+.worksheet-nursery-letter-document .worksheet-trace-list .worksheet-write-line {
+  min-height: 1.5rem;
+}
+
+.worksheet-nursery-count-document .worksheet-count-list > div {
+  gap: 0.2rem;
+}
+
+.worksheet-nursery-count-document .worksheet-count-list .worksheet-write-line {
+  min-height: 1.5rem;
+}
+
+.worksheet-nursery-count-document .worksheet-dots {
+  gap: 0.25rem;
+}
+
+.worksheet-nursery-count-document .worksheet-dots i {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.worksheet-skg-consonant-document .worksheet-choice-row {
+  gap: 0.35rem;
+}
+
+.worksheet-skg-consonant-document .worksheet-choice-row span:not(.worksheet-write-line) {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+}
+
+.worksheet-skg-consonant-document .worksheet-choice-row .worksheet-write-line {
+  min-height: 1.5rem;
+}
+
+.worksheet-grade1-language-document .worksheet-copy-list > div {
+  gap: 0.15rem;
+}
+
+.worksheet-grade1-language-document .worksheet-copy-list .worksheet-write-line {
+  min-height: 1.6rem;
+}
+
+.worksheet-sentences-document .worksheet-copy-list,
+.worksheet-sentences-document .worksheet-choice-list {
+  flex: 0 0 auto;
+}
+
+.worksheet-sentences-document .worksheet-choice-list {
+  margin-top: 0.75rem;
+}
+
+.worksheet-sentences-document .worksheet-copy-list > div {
+  gap: 0.25rem;
+}
+
+.worksheet-sentences-document .worksheet-copy-list .worksheet-write-line {
+  min-height: 2.8rem;
+}
+
+.worksheet-sentences-document .worksheet-choice-row {
+  grid-template-columns: minmax(7rem, 1.2fr) 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.worksheet-sentences-document .worksheet-choice-row span:not(.worksheet-write-line) {
+  min-height: 2.75rem;
+}
+
 .worksheet-sound-row .worksheet-write-line,
 .worksheet-choice-row .worksheet-write-line {
   grid-column: 1 / -1;

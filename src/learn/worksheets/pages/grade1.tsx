@@ -10,13 +10,8 @@ const SENTENCES = [
   'A bird can fly.',
   'I like to read.',
   'The cat is soft.',
-  'I can run fast.',
-  'We play a game.',
   'The moon is bright.',
   'A fish can swim.',
-  'The dog can bark.',
-  'I see a star.',
-  'She has a pen.',
 ] as const;
 
 const HINDI_SENTENCES = [
@@ -68,7 +63,7 @@ function CopySentences({
 
 export function GradeOneSentencesWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-sentences-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.sentences.instruction')}</p>
       <CopySentences sentences={SENTENCES} />
@@ -80,9 +75,18 @@ export function GradeOneSentencesWorksheet(props: WorksheetDocumentProps) {
             worksheetText(props.language, 'grade1.sentences.fish'),
           ],
         },
-      ]} />
+        {
+          prompt: worksheetText(props.language, 'grade1.sentences.swimmingQuestion'),
+          choices: [
+            worksheetText(props.language, 'grade1.sentences.fish'),
+            worksheetText(props.language, 'grade1.sentences.bird'),
+          ],
+        },
+      ]} writeLine={false} />
       <div className="worksheet-mini-practice">
         <p>{worksheetText(props.language, 'grade1.sentences.ownSentence')}</p>
+        <span className="worksheet-write-line" />
+        <span className="worksheet-write-line" />
         <span className="worksheet-write-line" />
       </div>
     </article>
@@ -133,7 +137,7 @@ export function GradeOnePlantWorksheet(props: WorksheetDocumentProps) {
 
 export function GradeOneHindiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-grade1-language-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.hindi.instruction')}</p>
       <CopySentences sentences={HINDI_SENTENCES} devanagari />
@@ -151,7 +155,7 @@ export function GradeOneHindiWorksheet(props: WorksheetDocumentProps) {
 
 export function GradeOneMarathiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-grade1-language-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.marathi.instruction')}</p>
       <CopySentences sentences={MARATHI_SENTENCES} devanagari />

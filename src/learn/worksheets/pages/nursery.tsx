@@ -17,7 +17,7 @@ export function NurseryLettersWorksheet(props: WorksheetDocumentProps) {
     choices: [letter, LETTERS[(index + 2) % LETTERS.length]!],
   }));
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-nursery-letter-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'nursery.letters.instruction')}</p>
       <WorksheetTraceList items={[...LETTERS, ...LETTERS]} />
@@ -28,7 +28,7 @@ export function NurseryLettersWorksheet(props: WorksheetDocumentProps) {
 
 export function NurseryCountWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-nursery-count-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'nursery.count.instruction')}</p>
       <div className="worksheet-count-list">
@@ -75,7 +75,7 @@ export function NurseryHindiWorksheet(props: WorksheetDocumentProps) {
     choices: [letter, HINDI_LETTERS[(index + 2) % HINDI_LETTERS.length]!],
   }));
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-nursery-letter-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'nursery.hindi.instruction')}</p>
       <WorksheetTraceList items={[...HINDI_LETTERS, ...HINDI_LETTERS]} devanagari />
@@ -90,7 +90,7 @@ export function NurseryMarathiWorksheet(props: WorksheetDocumentProps) {
     choices: [letter, MARATHI_LETTERS[(index + 2) % MARATHI_LETTERS.length]!],
   }));
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-nursery-letter-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'nursery.marathi.instruction')}</p>
       <WorksheetTraceList items={[...MARATHI_LETTERS, ...MARATHI_LETTERS]} devanagari />

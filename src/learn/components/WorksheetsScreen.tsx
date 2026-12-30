@@ -4,6 +4,7 @@ import { useLearnI18n } from '../context/LearnI18nContext';
 import { getWorksheetsForLevel, type WorksheetId } from '../worksheets/registry';
 import {
   buildReviewPackHref,
+  parseReviewQuarter,
   parseSavedReviewWorksheets,
   REVIEW_QUARTERS,
   reviewPackStorageKey,
@@ -36,6 +37,16 @@ export function WorksheetsScreen({
   const [quarter, setQuarter] = useState<ReviewQuarter>('q1');
   const [selectedIds, setSelectedIds] = useState<WorksheetId[]>([]);
   const [reviewError, setReviewError] = useState<'invalid' | 'storage' | null>(null);
+  useEffect(() => {
+    const requestedQuarter = new URLSearchParams(window.location.search).get('reviewQuarter');
+    if (requestedQuarter === null) return;
+    const validQuarter = parseReviewQuarter(requestedQuarter);
+    if (!validQuarter) {
+      setReviewError('invalid');
+      return;
+    }
+    setQuarter(validQuarter);
+  }, []);
   useEffect(() => {
     try {
       const saved = localStorage.getItem(reviewPackStorageKey(level, quarter));

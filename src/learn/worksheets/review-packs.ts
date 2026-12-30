@@ -23,6 +23,14 @@ export function reviewPackStorageKey(level: LevelId, quarter: ReviewQuarter): st
   return `learn.worksheet-review.${level}.${quarter}`;
 }
 
+export function parseReviewQuarter(value: string | null): ReviewQuarter | undefined {
+  return REVIEW_QUARTERS.find((quarter) => quarter === value);
+}
+
+export function reviewPackBackHref(quarter: ReviewQuarter): string {
+  return `/learn/?worksheets=1&reviewQuarter=${quarter}`;
+}
+
 export function parseSavedReviewWorksheets(level: LevelId, value: string | null): SavedReviewWorksheets {
   if (value === null) return { ok: true, worksheetIds: [] };
 
@@ -56,13 +64,9 @@ export function parseSavedReviewWorksheets(level: LevelId, value: string | null)
   return { ok: true, worksheetIds: validWorksheets.map(({ id }) => id) };
 }
 
-function isReviewQuarter(value: string | null): value is ReviewQuarter {
-  return REVIEW_QUARTERS.some((quarter) => quarter === value);
-}
-
 export function parseReviewPackSelection(level: LevelId, params: URLSearchParams): ReviewPackSelection {
-  const quarter = params.get('quarter');
-  if (!isReviewQuarter(quarter)) return { ok: false, reason: 'invalid-quarter' };
+  const quarter = parseReviewQuarter(params.get('quarter'));
+  if (!quarter) return { ok: false, reason: 'invalid-quarter' };
 
   const requestedIds = params.getAll('worksheet');
   if (requestedIds.length === 0 || requestedIds.every((id) => !id.trim())) {

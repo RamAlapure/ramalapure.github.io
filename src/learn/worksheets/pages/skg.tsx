@@ -67,7 +67,7 @@ export function SeniorKgLivingWorksheet(props: WorksheetDocumentProps) {
 
 export function SeniorKgHindiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-skg-consonant-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'skg.hindi.instruction')}</p>
       <WorksheetTraceList items={TRACE_CONSONANTS} devanagari />
@@ -78,7 +78,7 @@ export function SeniorKgHindiWorksheet(props: WorksheetDocumentProps) {
 
 export function SeniorKgMarathiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document" lang={props.language}>
+    <article className="worksheet-document worksheet-skg-consonant-document" lang={props.language}>
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, 'skg.marathi.instruction')}</p>
       <WorksheetTraceList items={TRACE_CONSONANTS} devanagari />

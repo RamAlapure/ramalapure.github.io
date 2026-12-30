@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   buildReviewPackHref,
   parseReviewPackSelection,
+  parseReviewQuarter,
   parseSavedReviewWorksheets,
+  reviewPackBackHref,
   reviewPackStorageKey,
 } from './review-packs';
 
@@ -62,5 +64,11 @@ describe('worksheet review packs', () => {
       ok: false,
       reason: 'invalid-worksheet',
     });
+  });
+
+  it('returns to the same quarter selection after printing', () => {
+    expect(parseReviewQuarter('q4')).toBe('q4');
+    expect(parseReviewQuarter('q0')).toBeUndefined();
+    expect(reviewPackBackHref('q3')).toBe('/learn/?worksheets=1&reviewQuarter=q3');
   });
 });

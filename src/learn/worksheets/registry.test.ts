@@ -111,4 +111,19 @@ describe('worksheet registry', () => {
       expect(markup.match(/class="worksheet-work-lines"/g) ?? []).toHaveLength(workspaces);
     }
   });
+
+  it('keeps Grade 1 sentence-copying practice compact with no extra answer line on the choice row', () => {
+    const worksheet = getWorksheet('grade1-sentences');
+    if (!worksheet) throw new Error('Missing Grade 1 sentence worksheet.');
+    const markup = renderToStaticMarkup(createElement(worksheet.Renderer, {
+      documentTitle: 'Copy the sentences',
+      language: 'en',
+      classLabel: 'Grade 1',
+    }));
+
+    expect(markup.match(/class="worksheet-write-line"/g)).toHaveLength(9);
+    expect(markup).toContain('Which one can fly?');
+    expect(markup).toContain('Which one can swim?');
+    expect(markup).not.toContain('I can run fast.');
+  });
 });

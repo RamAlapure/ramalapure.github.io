@@ -3,7 +3,7 @@ import { levelLabelKey, type LevelId } from '../curriculum/levels';
 import { translateUi } from '../i18n/translate';
 import type { LearnLanguage } from '../i18n/types';
 import { readLearnerPrintDetails } from '../worksheets/print-details';
-import { parseReviewPackSelection } from '../worksheets/review-packs';
+import { parseReviewPackSelection, reviewPackBackHref } from '../worksheets/review-packs';
 
 export function WorksheetReviewPackPage({ level }: { level: LevelId }) {
   const [query, setQuery] = useState<string | null>(null);
@@ -69,8 +69,11 @@ export function WorksheetReviewPackPage({ level }: { level: LevelId }) {
   return (
     <main className="worksheet-print-shell worksheet-review-pack-shell">
       <div className="worksheet-print-controls">
-        <a className="learn-back-btn" href="/learn/?worksheets=1">
-          ← {translateUi(language, 'worksheets.printBack')}
+        <a
+          className="learn-back-btn"
+          href={reviewPackBackHref(selection.quarter)}
+        >
+          ← {translateUi(language, 'worksheets.review.back')}
         </a>
         <button type="button" onClick={() => window.print()}>
           {translateUi(language, 'worksheets.review.printAction')}
