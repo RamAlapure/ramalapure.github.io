@@ -23,6 +23,7 @@ interface WelcomeScreenProps {
   onCreateProfile: (name: string, avatar: LearnerAvatar) => void;
   onRequestNewLearner: () => void;
   onOpenParentHub: () => void;
+  onOpenGames: () => void;
   onComplete: () => void;
 }
 
@@ -35,6 +36,7 @@ export function WelcomeScreen({
   onCreateProfile,
   onRequestNewLearner,
   onOpenParentHub,
+  onOpenGames,
   onComplete,
 }: WelcomeScreenProps) {
   const { tUi, tUiDigits, formatCount } = useLearnI18n();
@@ -234,6 +236,13 @@ export function WelcomeScreen({
             </form>
           </>
         )}
+        <button
+          type="button"
+          className="learn-btn learn-btn-secondary learn-welcome-btn"
+          onClick={onOpenGames}
+        >
+          🎲 {tUi('games.guestAction')}
+        </button>
       </section>
     </>
   );

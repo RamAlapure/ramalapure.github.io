@@ -3590,3 +3590,142 @@ html:not([data-theme]) .learn-language-select {
     transform: none;
   }
 }
+
+.learn-game-grid {
+  align-items: stretch;
+}
+
+.learn-game-card {
+  align-content: start;
+  justify-items: start;
+  text-align: left;
+}
+
+.learn-game-progress {
+  color: var(--learn-muted);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  margin-top: auto;
+  padding-top: 0.65rem;
+}
+
+.learn-game-panel,
+.learn-game-interaction,
+.learn-game-example {
+  display: grid;
+  gap: 1rem;
+}
+
+.learn-game-example {
+  justify-items: center;
+  text-align: center;
+}
+
+.learn-game-interaction {
+  justify-items: center;
+}
+
+.learn-game-items,
+.learn-game-tray,
+.learn-game-basket,
+.learn-game-sounds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.learn-game-items > span {
+  display: inline-grid;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  place-items: center;
+  font-size: 1.7rem;
+}
+
+.learn-game-items > span.is-added {
+  border-radius: 0.6rem;
+  background: var(--learn-accent-soft);
+  outline: 2px solid var(--learn-accent);
+}
+
+.learn-game-basket,
+.learn-game-tray {
+  min-height: 4rem;
+  border: 2px dashed var(--learn-border);
+  border-radius: var(--learn-radius);
+  padding: 0.75rem;
+}
+
+.learn-game-object {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3rem;
+  min-height: 3rem;
+  border: 1px solid var(--learn-border);
+  border-radius: 0.75rem;
+  background: var(--learn-surface);
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.65rem;
+}
+
+.learn-game-object:focus-visible,
+.learn-game-word-slot:focus-visible {
+  outline: 3px solid var(--learn-accent);
+  outline-offset: 2px;
+}
+
+.learn-game-object.is-in-basket,
+.learn-game-object.is-added {
+  background: var(--learn-accent-soft);
+}
+
+.learn-game-object.is-ready {
+  cursor: default;
+}
+
+.learn-game-hint,
+.learn-game-message {
+  width: 100%;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--learn-accent-soft);
+  text-align: center;
+}
+
+.learn-game-message {
+  background: var(--learn-warning-soft, #fff4d6);
+}
+
+.learn-game-result {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.learn-game-result-emoji {
+  font-size: 3rem;
+}
+
+.learn-game-success {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.learn-game-word-slot {
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .learn-game-object {
+    min-width: 2.7rem;
+    min-height: 2.7rem;
+  }
+}

@@ -21,6 +21,7 @@ interface HomeScreenProps {
   onSelectSubject: (subjectId: SubjectId) => void;
   onLevelChange: (level: LevelId) => void;
   onOpenWorksheets: () => void;
+  onOpenGames: () => void;
   onOpenParentHub: () => void;
   onSelectLearner: (profileId: string) => void;
 }
@@ -40,6 +41,7 @@ export function HomeScreen({
   onSelectSubject,
   onLevelChange,
   onOpenWorksheets,
+  onOpenGames,
   onOpenParentHub,
   onSelectLearner,
 }: HomeScreenProps) {
@@ -168,6 +170,14 @@ export function HomeScreen({
         <span className="learn-worksheets-home-copy">
           <strong>{tUi('worksheets.homeTitle')}</strong>
           <small>{tUi('worksheets.homeHint')}</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <button type="button" className="learn-worksheets-home learn-games-home" onClick={onOpenGames}>
+        <span className="learn-worksheets-home-emoji" aria-hidden="true">🎲</span>
+        <span className="learn-worksheets-home-copy">
+          <strong>{tUi('games.title')}</strong>
+          <small>{tUi('games.homeHint')}</small>
         </span>
         <span aria-hidden="true">→</span>
       </button>

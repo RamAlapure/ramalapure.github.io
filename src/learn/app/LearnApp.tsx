@@ -10,6 +10,7 @@ import {ResultScreen} from '../components/ResultScreen';
 import {StorageErrorBanner} from '../components/StorageErrorBanner';
 import {WelcomeScreen} from '../components/WelcomeScreen';
 import {WorksheetsScreen} from '../components/WorksheetsScreen';
+import {ShortGamesScreen} from '../games/ShortGamesScreen';
 import {LearnAudioProvider} from '../context/LearnAudioContext';
 import {LearnI18nProvider} from '../context/LearnI18nContext';
 import {translateSubject, translateUi} from '../i18n/translate';
@@ -46,6 +47,7 @@ import {
   updateSettings,
 } from '../storage/store';
 import type {LearnStore} from '../storage/types';
+import type {ActivityAttemptInput} from '../storage/types';
 import type {Activity, LearnScreen, SubjectId} from './types';
 
 type ParentHubState = {
@@ -109,6 +111,7 @@ export default function LearnApp() {
   const [parentReturnScreen, setParentReturnScreen] = useState<LearnScreen>('welcome');
   const [bannerMessage, setBannerMessage] = useState<string | null>(null);
   const [worksheetReturn, setWorksheetReturn] = useState<WorksheetReturnScreen>('home');
+  const [gamesReturn, setGamesReturn] = useState<WorksheetReturnScreen>('welcome');
   const [contentReady, setContentReady] = useState(false);
   const activityStartedAt = useRef(Date.now());
   const learnerLevel = normalizeLevel(store.profile?.ageGroup);
@@ -403,6 +406,21 @@ export default function LearnApp() {
     setScreen(worksheetReturn);
   }
 
+  function openGames() {
+    const origin: WorksheetReturnScreen = screen === 'home' ? 'home' : 'welcome';
+    setGamesReturn(origin);
+    setScreen('games');
+  }
+
+  function leaveGames() {
+    setScreen(gamesReturn);
+  }
+
+  function recordGameAttempt(input: ActivityAttemptInput) {
+    if (gamesReturn !== 'home' || !store.profile) return;
+    setStore(recordActivityAttempt(input));
+  }
+
   function goHome() {
     setStore(readStore());
     setScreen('home');
@@ -451,6 +469,7 @@ export default function LearnApp() {
                 );
               }}
               onOpenParentHub={() => openParentHub(undefined, 'welcome')}
+              onOpenGames={openGames}
               onComplete={() => setScreen('home')}
             />
           </>
@@ -468,6 +487,7 @@ export default function LearnApp() {
             onSelectSubject={beginSession}
             onLevelChange={handleLevelChange}
             onOpenWorksheets={openWorksheets}
+            onOpenGames={openGames}
             onOpenParentHub={() => openParentHub()}
             onSelectLearner={(profileId) => {
               resetSessionState();
@@ -490,6 +510,16 @@ export default function LearnApp() {
           />
         );
       }
+      case 'games':
+        return (
+          <ShortGamesScreen
+            language={language}
+            results={gamesReturn === 'home' ? store.activityResults : []}
+            canRecordProgress={gamesReturn === 'home' && Boolean(store.profile)}
+            onRecordAttempt={recordGameAttempt}
+            onBack={leaveGames}
+          />
+        );
       case 'activity':
         if (!activity || !subject) return null;
         return (

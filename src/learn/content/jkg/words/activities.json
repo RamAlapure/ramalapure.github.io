@@ -155,6 +155,38 @@
       ]
     },
     {
+      "id": "jkg-words-build-mat",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-mat",
+      "word": "MAT",
+      "tiles": [
+        "M",
+        "A",
+        "T",
+        "P"
+      ]
+    },
+    {
+      "id": "jkg-words-build-tap",
+      "type": "WORD_BUILD",
+      "subjectId": "words",
+      "skill": "word-building",
+      "ageGroup": "jkg",
+      "difficulty": 2,
+      "instructionKey": "jkg-words-build-tap",
+      "word": "TAP",
+      "tiles": [
+        "T",
+        "A",
+        "P",
+        "M"
+      ]
+    },
+    {
       "id": "jkg-words-build-red",
       "type": "WORD_BUILD",
       "subjectId": "words",
