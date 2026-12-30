@@ -41,6 +41,8 @@ export function LearnAudioProvider({
   children,
 }: LearnAudioProviderProps) {
   const lastSpokenRef = useRef({ text: '', language: 'en' as LearnLanguage });
+  const settingsRef = useRef(settings);
+  settingsRef.current = settings;
   const [speechError, setSpeechError] = useState(false);
 
   useEffect(() => {
@@ -58,21 +60,22 @@ export function LearnAudioProvider({
 
   useEffect(() => () => stopSpeech(), []);
 
-  const language = settings.language;
-
   const speakText = useCallback(
-    (text: string, spokenLanguage: LearnLanguage = language) => {
+    (text: string, requestedLanguage?: LearnLanguage) => {
+      const currentSettings = settingsRef.current;
+      const spokenLanguage = requestedLanguage ?? currentSettings.language;
       lastSpokenRef.current = { text, language: spokenLanguage };
       setSpeechError(false);
       speak(text, {
-        enabled: settings.soundEnabled,
-        slow: settings.slowSpeech,
+        enabled: currentSettings.soundEnabled,
+        slow: currentSettings.slowSpeech,
         language: spokenLanguage,
       });
     },
-    [language, settings.soundEnabled, settings.slowSpeech],
+    [],
   );
 
+  const language = settings.language;
   const value = useMemo<LearnAudioContextValue>(
     () => ({
       soundEnabled: settings.soundEnabled,
@@ -97,11 +100,7 @@ export function LearnAudioProvider({
         ),
       repeatLast: () => {
         if (!lastSpokenRef.current.text) return;
-        speak(lastSpokenRef.current.text, {
-          enabled: settings.soundEnabled,
-          slow: settings.slowSpeech,
-          language: lastSpokenRef.current.language,
-        });
+        speakText(lastSpokenRef.current.text, lastSpokenRef.current.language);
       },
     }),
     [language, onSettingsChange, settings.highContrast, settings.soundEnabled, settings.slowSpeech, speakText, speechError],

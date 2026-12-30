@@ -28,6 +28,7 @@ describe('speech playback', () => {
     const dispatchEvent = vi.fn();
     const speechSynthesis = {
       cancel: vi.fn(),
+      resume: vi.fn(),
       speak: vi.fn((utterance: SpeechSynthesisUtterance) => {
         spoken = utterance;
       }),
@@ -50,6 +51,7 @@ describe('speech playback', () => {
       dispatchEvent,
       speechSynthesis: {
         cancel: vi.fn(),
+        resume: vi.fn(),
         speak: (utterance: SpeechSynthesisUtterance) => {
           spoken = utterance;
         },
@@ -61,5 +63,24 @@ describe('speech playback', () => {
     spoken?.onerror?.({ error: 'canceled' } as SpeechSynthesisErrorEvent);
 
     expect(dispatchEvent).not.toHaveBeenCalled();
+  });
+
+  it('clears a paused speech queue before speaking again', () => {
+    const speechSynthesis = {
+      speaking: true,
+      pending: true,
+      paused: true,
+      cancel: vi.fn(),
+      resume: vi.fn(),
+      speak: vi.fn(),
+    };
+    vi.stubGlobal('window', { dispatchEvent: vi.fn(), speechSynthesis });
+    vi.stubGlobal('SpeechSynthesisUtterance', MockSpeechSynthesisUtterance);
+
+    speak('Repeat this sentence.', { enabled: true, slow: false });
+
+    expect(speechSynthesis.cancel).toHaveBeenCalledOnce();
+    expect(speechSynthesis.resume).toHaveBeenCalledOnce();
+    expect(speechSynthesis.speak).toHaveBeenCalledOnce();
   });
 });

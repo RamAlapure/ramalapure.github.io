@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Activity } from '../../app/types';
 import type { OnActivityComplete } from '../../progress/activity-completion';
 import { useLearnAudio } from '../../context/LearnAudioContext';
 import { useLearnI18n } from '../../context/LearnI18nContext';
+import { contentLanguageForSubject } from '../../curriculum/content-policy';
 import { ActivityFeedback } from '../ActivityFeedback';
 import { completeWithFeedback } from '../complete-with-feedback';
 
@@ -15,14 +16,11 @@ export function SentenceReadRenderer({ activity, onComplete }: SentenceReadRende
   const { speakInstruction } = useLearnAudio();
   const { language, tUi } = useLearnI18n();
   const { sentence, choices } = activity.content;
+  const speechLanguage = contentLanguageForSubject(activity.subjectId, activity.skill, language);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const answered = selectedId !== null;
   const selected = choices.find((choice) => choice.id === selectedId);
   const correct = selected?.correct ?? false;
-
-  useEffect(() => {
-    speakInstruction(sentence, language);
-  }, [language, sentence, speakInstruction]);
 
   function handleSelect(choiceId: string, isCorrect: boolean) {
     if (answered) return;
@@ -37,7 +35,7 @@ export function SentenceReadRenderer({ activity, onComplete }: SentenceReadRende
         type="button"
         className="learn-sound-prompt"
         aria-label={tUi('activity.replaySound')}
-        onClick={() => speakInstruction(sentence, language)}
+        onClick={() => speakInstruction(sentence, speechLanguage)}
       >
         🔊 {tUi('activity.replaySound')}
       </button>

@@ -29,7 +29,6 @@ export function speak(text: string, options: SpeakOptions): void {
     return;
   }
 
-  stopSpeech();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = SPEECH_LOCALES[language];
   utterance.rate = options.slow ? SLOW_RATE : NORMAL_RATE;
@@ -38,7 +37,12 @@ export function speak(text: string, options: SpeakOptions): void {
     window.dispatchEvent(new CustomEvent(SPEECH_ERROR_EVENT));
   };
   try {
-    window.speechSynthesis.speak(utterance);
+    const synthesis = window.speechSynthesis;
+    if (synthesis.speaking || synthesis.pending || synthesis.paused) {
+      synthesis.cancel();
+    }
+    synthesis.resume();
+    synthesis.speak(utterance);
   } catch {
     window.dispatchEvent(new CustomEvent(SPEECH_ERROR_EVENT));
   }
