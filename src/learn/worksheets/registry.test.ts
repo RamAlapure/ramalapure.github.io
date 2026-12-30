@@ -1,6 +1,11 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { LEVELS } from '../curriculum/levels';
+import { levelLabelKey, LEVELS } from '../curriculum/levels';
 import { getSubjectsForLevel } from '../curriculum/subjects';
+import { getAllCatalogs } from '../i18n/catalog';
+import { LEARN_LANGUAGES } from '../i18n/types';
+import { translateUi } from '../i18n/translate';
 import { SOUND_ITEMS } from './WorksheetDocument';
 import { WORKSHEETS, getWorksheet, getWorksheetsForLevel } from './registry';
 
@@ -24,6 +29,66 @@ describe('worksheet registry', () => {
     for (const item of SOUND_ITEMS) {
       expect(item.letters).toContain(item.word[0]?.toUpperCase());
       expect(new Set(item.letters).size).toBe(item.letters.length);
+    }
+  });
+
+  it('renders every registered worksheet with complete English, Hindi, and Marathi copy', () => {
+    const catalogs = getAllCatalogs();
+    for (const worksheet of WORKSHEETS) {
+      for (const language of LEARN_LANGUAGES) {
+        expect(catalogs[language].ui[worksheet.titleKey]).toBeTruthy();
+        expect(catalogs[language].ui[worksheet.descriptionKey]).toBeTruthy();
+        const markup = renderToStaticMarkup(createElement(worksheet.Renderer, {
+          documentTitle: translateUi(language, worksheet.titleKey),
+          language,
+          classLabel: translateUi(language, levelLabelKey(worksheet.level)),
+        }));
+        expect(markup).toContain(`lang="${language}"`);
+        expect(markup).not.toContain('worksheets.print.');
+        expect(markup).not.toContain('undefined');
+      }
+    }
+  });
+
+  it('uses mixed colour choices and correct Marathi vowel and consonant targets', () => {
+    const props = {
+      documentTitle: 'worksheet',
+      classLabel: 'class',
+      language: 'mr' as const,
+    };
+    const nurseryMarathi = renderToStaticMarkup(createElement(
+      getWorksheet('nursery-marathi')!.Renderer,
+      props,
+    ));
+    const skgMarathi = renderToStaticMarkup(createElement(
+      getWorksheet('skg-marathi')!.Renderer,
+      props,
+    ));
+    const yellow = renderToStaticMarkup(createElement(
+      getWorksheet('nursery-yellow')!.Renderer,
+      { ...props, documentTitle: 'Colour yellow' },
+    ));
+
+    expect(nurseryMarathi).toContain('उ');
+    expect(nurseryMarathi).not.toContain('>ळ<');
+    expect(skgMarathi).toContain('चेंडू');
+    expect(skgMarathi).not.toContain('ङ');
+    expect(yellow.match(/<figure>/g)).toHaveLength(8);
+    expect(yellow).toContain('स्ट्रॉबेरी');
+    expect(yellow).toContain('केळे');
+  });
+
+  it('gives Grade 2 and Grade 3 every computation room to show work', () => {
+    for (const id of ['grade2-number-strand', 'grade3-number-strand']) {
+      const worksheet = getWorksheet(id);
+      if (!worksheet) throw new Error(`Missing worksheet ${id}.`);
+      const markup = renderToStaticMarkup(createElement(worksheet.Renderer, {
+        documentTitle: 'Number strand',
+        language: 'en',
+        classLabel: 'Grade',
+      }));
+      expect(markup.match(/<li/g)).toHaveLength(8);
+      expect(markup.match(/class="worksheet-work-lines"/g)).toHaveLength(4);
     }
   });
 });

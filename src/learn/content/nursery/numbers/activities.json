@@ -11,6 +11,7 @@
       "titleKey": "nursery-join-groups-title",
       "explanationKey": "nursery-join-groups-explanation",
       "workedExampleKey": "nursery-join-groups-example",
+      "worksheetId": "nursery-count",
       "simulation": { "operation": "addition", "left": 2, "right": 1, "model": "objects", "itemEmoji": "🍎" }
     },
     {
@@ -23,6 +24,7 @@
       "titleKey": "nursery-take-away-title",
       "explanationKey": "nursery-take-away-explanation",
       "workedExampleKey": "nursery-take-away-example",
+      "worksheetId": "nursery-count",
       "simulation": { "operation": "subtraction", "left": 4, "right": 1, "model": "objects", "itemEmoji": "🍎" }
     },
     {

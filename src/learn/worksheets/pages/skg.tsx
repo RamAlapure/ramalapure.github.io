@@ -3,6 +3,7 @@ import {
   WorksheetHeader,
   WorksheetTraceList,
   type WorksheetDocumentProps,
+  worksheetText,
 } from '../WorksheetDocument';
 
 const ENDING_SOUND_ROWS = [
@@ -25,45 +26,63 @@ const LIVING_ROWS = [
   { prompt: 'dog', choices: ['Living', 'Non-living'] },
 ] as const;
 
-const CONSONANTS = ['क', 'ख', 'ग', 'घ', 'ङ'] as const;
-const TRACE_CONSONANTS = [...CONSONANTS, ...CONSONANTS, ...CONSONANTS];
+const SKG_LETTERS = ['क', 'ख', 'ग', 'घ', 'च'] as const;
+const HINDI_WORDS = ['कमल', 'खरगोश', 'गमला', 'घर', 'चम्मच'] as const;
+const MARATHI_WORDS = ['कमळ', 'खडू', 'गवत', 'घर', 'चेंडू'] as const;
+const TRACE_CONSONANTS = SKG_LETTERS;
+
+function makeInitialSoundChecks(words: readonly string[]) {
+  return words.map((word, index) => ({
+    prompt: word,
+    choices: [SKG_LETTERS[index]!, SKG_LETTERS[(index + 2) % SKG_LETTERS.length]!],
+  }));
+}
 
 export function SeniorKgEndingSoundsWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Ending Sounds" {...props} />
-      <p className="worksheet-instruction">Say each word. Circle its last letter.</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'skg.ending.instruction')}</p>
       <WorksheetChoiceRows rows={ENDING_SOUND_ROWS} />
     </article>
   );
 }
 
 export function SeniorKgLivingWorksheet(props: WorksheetDocumentProps) {
+  const rows = LIVING_ROWS.map((row) => ({
+    prompt: worksheetText(props.language, `skg.living.object.${row.prompt}`),
+    choices: [
+      worksheetText(props.language, 'skg.living.living'),
+      worksheetText(props.language, 'skg.living.nonLiving'),
+    ],
+  }));
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Living or Non-living" {...props} />
-      <p className="worksheet-instruction">Circle living or non-living for each thing.</p>
-      <WorksheetChoiceRows rows={LIVING_ROWS} />
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'skg.living.instruction')}</p>
+      <WorksheetChoiceRows rows={rows} />
     </article>
   );
 }
 
 export function SeniorKgHindiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="क ख ग घ ङ" {...props} />
-      <p className="worksheet-instruction">हर अक्षर ट्रेस करो, फिर लाइन पर लिखो।</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'skg.hindi.instruction')}</p>
       <WorksheetTraceList items={TRACE_CONSONANTS} devanagari />
+      <WorksheetChoiceRows rows={makeInitialSoundChecks(HINDI_WORDS)} />
     </article>
   );
 }
 
 export function SeniorKgMarathiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="क ख ग घ ङ" {...props} />
-      <p className="worksheet-instruction">प्रत्येक अक्षर ट्रेस करा, नंतर ओळीवर लिहा.</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'skg.marathi.instruction')}</p>
       <WorksheetTraceList items={TRACE_CONSONANTS} devanagari />
+      <WorksheetChoiceRows rows={makeInitialSoundChecks(MARATHI_WORDS)} />
     </article>
   );
 }

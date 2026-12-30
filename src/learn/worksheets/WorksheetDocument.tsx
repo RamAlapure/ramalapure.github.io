@@ -1,68 +1,106 @@
+import {translateUi} from '../i18n/translate';
+import type {LearnLanguage} from '../i18n/types';
+
 export interface WorksheetDocumentProps {
   learnerName?: string;
   classLabel?: string;
+  documentTitle: string;
+  language: LearnLanguage;
 }
 
-type OutlineKind = 'sun' | 'flower' | 'lemon' | 'duck';
+export function worksheetText(
+  language: LearnLanguage,
+  key: string,
+  params?: Record<string, string | number>,
+): string {
+  return translateUi(language, `worksheets.print.${key}`, params);
+}
+
+type OutlineKind = 'sun' | 'lemon' | 'banana' | 'corn' | 'strawberry' | 'cucumber' | 'carrot' | 'blueberry';
 
 export function WorksheetHeader({
-  title,
+  documentTitle,
+  language,
   learnerName,
   classLabel,
-}: WorksheetDocumentProps & { title: string }) {
+}: WorksheetDocumentProps) {
   return (
     <header className="worksheet-document-head">
       <div>
-        <span className="worksheet-kicker">Learn Playground</span>
-        <h1>{title}</h1>
+        <span className="worksheet-kicker">{worksheetText(language, 'brand')}</span>
+        <h1>{documentTitle}</h1>
       </div>
       <div className="worksheet-details">
-        <span>Name: {learnerName ?? '__________________'}</span>
-        <span>Class: {classLabel ?? '__________________'}</span>
+        <span>{worksheetText(language, 'name')}: {learnerName ?? '__________________'}</span>
+        <span>{worksheetText(language, 'class')}: {classLabel ?? '__________________'}</span>
       </div>
     </header>
   );
 }
 
-function OutlineArt({ kind }: { kind: OutlineKind }) {
+function OutlineArt({ kind, language }: { kind: OutlineKind; language: WorksheetDocumentProps['language'] }) {
+  const label = worksheetText(language, `yellow.${kind}`);
   switch (kind) {
     case 'sun':
       return (
-        <svg viewBox="0 0 120 120" aria-label="Sun outline">
+        <svg viewBox="0 0 120 120" aria-label={label}>
           <circle cx="60" cy="60" r="25" />
           <path d="M60 8v20M60 92v20M8 60h20M92 60h20M23 23l14 14M83 83l14 14M23 97l14-14M83 37l14-14" />
         </svg>
       );
-    case 'flower':
-      return (
-        <svg viewBox="0 0 120 120" aria-label="Flower outline">
-          <circle cx="60" cy="44" r="12" />
-          <circle cx="60" cy="23" r="17" />
-          <circle cx="82" cy="38" r="17" />
-          <circle cx="74" cy="62" r="17" />
-          <circle cx="46" cy="62" r="17" />
-          <circle cx="38" cy="38" r="17" />
-          <path d="M60 73v39M60 94c-15-12-25-5-30 0M60 100c15-12 25-5 30 0" />
-        </svg>
-      );
     case 'lemon':
       return (
-        <svg viewBox="0 0 120 120" aria-label="Lemon outline">
+        <svg viewBox="0 0 120 120" aria-label={label}>
           <path d="M22 64C22 31 49 18 83 27c20 6 22 31 3 53-21 24-53 20-64-16Z" />
           <path d="M28 30c8-13 19-18 32-19" />
         </svg>
       );
-    case 'duck':
+    case 'banana':
       return (
-        <svg viewBox="0 0 120 120" aria-label="Duck outline">
-          <path d="M28 68c0-24 14-39 35-39 19 0 31 14 31 31 0 23-15 36-39 36-16 0-27-9-27-28Z" />
-          <path d="M29 59 8 49l5 20 16 4M82 42l13-8M46 96l-4 17M68 96l4 17" />
-          <circle cx="74" cy="49" r="2" />
+        <svg viewBox="0 0 120 120" aria-label={label}>
+          <path d="M18 45c23-19 57-21 83-6-4 30-28 53-62 46-13-3-22-17-21-40Z" />
+          <path d="M19 45 12 35M101 39l7-10" />
+        </svg>
+      );
+    case 'corn':
+      return (
+        <svg viewBox="0 0 120 120" aria-label={label}>
+          <path d="M40 20c-10 15-13 54 4 79 9 10 23 10 32 0 17-25 14-64 4-79-10-12-30-12-40 0Z" />
+          <path d="M40 35h40M36 49h48M36 63h48M39 77h42M47 91h27M24 91c15-8 22-18 23-30M96 91c-15-8-22-18-23-30" />
+        </svg>
+      );
+    case 'strawberry':
+      return (
+        <svg viewBox="0 0 120 120" aria-label={label}>
+          <path d="M60 31c-27-22-50 1-37 34 8 21 24 39 37 47 13-8 29-26 37-47 13-33-10-56-37-34Z" />
+          <path d="M60 31c-8-16-21-18-31-13M60 31c8-16 21-18 31-13M60 31V13" />
+          <circle cx="44" cy="47" r="2" /><circle cx="70" cy="49" r="2" /><circle cx="55" cy="65" r="2" />
+          <circle cx="77" cy="71" r="2" /><circle cx="43" cy="79" r="2" />
+        </svg>
+      );
+    case 'cucumber':
+      return (
+        <svg viewBox="0 0 120 120" aria-label={label}>
+          <path d="M22 69c-8-18 1-35 22-43l35-13c22-8 39 1 43 19 4 18-5 34-26 42l-35 13c-22 8-35 0-39-18Z" />
+          <path d="m43 27 5 10m18-18 5 10m17-10 5 10M32 58l5 10m22-22 5 10m20-20 5 10m8 18 5 10" />
+        </svg>
+      );
+    case 'carrot':
+      return (
+        <svg viewBox="0 0 120 120" aria-label={label}>
+          <path d="M29 39c22-13 49-10 62 4-10 29-27 53-48 69-12-17-18-44-14-73Z" />
+          <path d="M39 34c-6-14-2-24 5-30M54 31c1-15 9-23 18-25M69 32c8-12 18-14 27-11M41 59l15 4m-10 15 14 4m-8 14 11 4" />
+        </svg>
+      );
+    case 'blueberry':
+      return (
+        <svg viewBox="0 0 120 120" aria-label={label}>
+          <circle cx="45" cy="57" r="30" /><circle cx="79" cy="67" r="28" />
+          <path d="m36 28 9 8 9-9m16 44 9 7 9-7" />
         </svg>
       );
     default: {
-      const unexpected: never = kind;
-      throw new Error(`Unhandled outline art: ${unexpected}`);
+        throw new Error(`Unhandled outline art: ${kind}`);
     }
   }
 }
@@ -89,8 +127,10 @@ export function WorksheetTraceList({
 
 export function WorksheetChoiceRows({
   rows,
+  writeLine = true,
 }: {
   rows: readonly { prompt: string; choices: readonly string[] }[];
+  writeLine?: boolean;
 }) {
   return (
     <div className="worksheet-choice-list">
@@ -100,7 +140,7 @@ export function WorksheetChoiceRows({
           {row.choices.map((choice) => (
             <span key={choice}>{choice}</span>
           ))}
-          <span className="worksheet-write-line" />
+          {writeLine ? <span className="worksheet-write-line" /> : null}
         </div>
       ))}
     </div>
@@ -146,31 +186,42 @@ const MATH_FACTS = [
 ] as const;
 
 export function NurseryYellowWorksheet(props: WorksheetDocumentProps) {
+  const pictures: readonly OutlineKind[] = [
+    'sun',
+    'lemon',
+    'banana',
+    'corn',
+    'strawberry',
+    'cucumber',
+    'carrot',
+    'blueberry',
+  ];
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Colour Yellow" {...props} />
-      <p className="worksheet-instruction">
-        Colour the things that can be yellow. Say each picture aloud.
-      </p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'nursery.yellow.instruction')}</p>
       <div className="worksheet-colour-swatch" aria-hidden="true" />
       <div className="worksheet-art-grid">
-        {(['sun', 'flower', 'lemon', 'duck'] as const).map((kind) => (
+        {pictures.map((kind) => (
           <figure key={kind}>
-            <OutlineArt kind={kind} />
-            <figcaption>{kind}</figcaption>
+            <OutlineArt kind={kind} language={props.language} />
+            <figcaption>{worksheetText(props.language, `yellow.${kind}`)}</figcaption>
           </figure>
         ))}
       </div>
-      <p className="worksheet-footer">My yellow words: sun, flower, lemon, duck</p>
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'nursery.yellow.ownExample')}</p>
+        <span className="worksheet-write-line" />
+      </div>
     </article>
   );
 }
 
 export function JuniorKgSoundsWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Beginning Sounds" {...props} />
-      <p className="worksheet-instruction">Say each word. Circle the letter it begins with.</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'jkg.sounds.instruction')}</p>
       <div className="worksheet-sound-grid">
         {SOUND_ITEMS.map((item) => (
           <div className="worksheet-sound-row" key={item.word}>
@@ -182,16 +233,16 @@ export function JuniorKgSoundsWorksheet(props: WorksheetDocumentProps) {
           </div>
         ))}
       </div>
-      <p className="worksheet-footer">Try saying the first sound slowly before you circle a letter.</p>
+      <p className="worksheet-footer">{worksheetText(props.language, 'jkg.sounds.hint')}</p>
     </article>
   );
 }
 
 export function SeniorKgNumbersWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Number Words 1 to 10" {...props} />
-      <p className="worksheet-instruction">Trace each number word, then write it again on the line.</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'skg.numberWords.instruction')}</p>
       <div className="worksheet-trace-list">
         {NUMBER_WORDS.map((word, index) => (
           <div key={word}>
@@ -201,17 +252,22 @@ export function SeniorKgNumbersWorksheet(props: WorksheetDocumentProps) {
           </div>
         ))}
       </div>
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'skg.numberWords.matchPrompt')}</p>
+        <div className="worksheet-number-match">
+          <span>three = ______</span>
+          <span>eight = ______</span>
+        </div>
+      </div>
     </article>
   );
 }
 
 export function GradeOneMathWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Math Facts to 20" {...props} />
-      <p className="worksheet-instruction">
-        Solve each addition or subtraction fact. Show your thinking if you need to.
-      </p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.maths.instruction')}</p>
       <div className="worksheet-facts">
         {MATH_FACTS.map((fact, index) => (
           <div key={fact}>
@@ -219,7 +275,13 @@ export function GradeOneMathWorksheet(props: WorksheetDocumentProps) {
           </div>
         ))}
       </div>
-      <p className="worksheet-footer">Score: ____ / {MATH_FACTS.length} &nbsp; Great effort!</p>
+      <div className="worksheet-strategy-practice">
+        <p>{worksheetText(props.language, 'grade1.maths.strategyPrompt')}</p>
+        <span className="worksheet-work-area" />
+      </div>
+      <p className="worksheet-footer">
+        {worksheetText(props.language, 'grade1.maths.score', { total: MATH_FACTS.length })}
+      </p>
     </article>
   );
 }

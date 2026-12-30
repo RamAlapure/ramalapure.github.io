@@ -1,85 +1,131 @@
-import { WorksheetHeader, type WorksheetDocumentProps } from '../WorksheetDocument';
+import { WorksheetHeader, type WorksheetDocumentProps, worksheetText } from '../WorksheetDocument';
 
-const MAKE_TEN_ROWS = [
-  '8 + 5 = 10 + ___',
-  '7 + 6 = 10 + ___',
-  '9 + 4 = 10 + ___',
-  '6 + 8 = 10 + ___',
-  '10 + 3 = ___ + 5',
-  '10 + 7 = ___ + 4',
-] as const;
-
-const GRADE2_ROWS = [
-  '236 = ___ hundreds + ___ tens + ___ ones',
-  '4 hundreds + 2 tens + 8 ones = ___',
-  '368 + 247 = ___',
-  '485 + 326 = ___',
-  '632 - 218 = ___',
-  '704 - 356 = ___',
-] as const;
-
-const GRADE3_ROWS = [
-  '3,482 = ___ thousands + ___ hundreds + ___ tens + ___ ones',
-  '5 thousands + 6 hundreds + 3 tens + 9 ones = ___',
-  '2,748 + 1,536 = ___',
-  '4,085 + 2,679 = ___',
-  '6,302 - 2,458 = ___',
-  '8,000 - 3,675 = ___',
-] as const;
+interface WorksheetProblem {
+  prompt: string;
+  showWork?: boolean;
+}
 
 function PracticeSheet({
-  title,
-  instruction,
+  instructionKey,
   problems,
-  familyChallenge = false,
   ...props
 }: WorksheetDocumentProps & {
-  title: string;
-  instruction: string;
-  problems: readonly string[];
-  familyChallenge?: boolean;
+  instructionKey: string;
+  problems: readonly WorksheetProblem[];
 }) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title={title} {...props} />
-      <p className="worksheet-instruction">{instruction}</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, instructionKey)}</p>
       <ol className="worksheet-math-problems">
-        {problems.map((problem) => <li key={problem}>{problem}</li>)}
+        {problems.map(({ prompt, showWork }) => (
+          <li key={prompt} className={showWork ? 'has-workspace' : undefined}>
+            <span>{prompt}</span>
+            {showWork ? (
+              <span className="worksheet-work-lines" aria-hidden="true">
+                <span />
+                <span />
+              </span>
+            ) : null}
+          </li>
+        ))}
       </ol>
-      {familyChallenge ? (
-        <section className="worksheet-family-challenge">
-          <h2>Try it together</h2>
-          <p>
-            Put out 8 small objects, then add 5 more. Move 2 from the second group to fill the first
-            ten. Show that 8 + 5 and 10 + 3 have the same total, and tell why moving objects did not
-            change how many there are.
-          </p>
-        </section>
-      ) : null}
     </article>
   );
+}
+
+function makeTenProblems(): WorksheetProblem[] {
+  return [
+    '8 + ___ = 10',
+    '7 + ___ = 10',
+    '9 + ___ = 10',
+    '6 + ___ = 10',
+    '5 + ___ = 10',
+    '4 + ___ = 10',
+    '___ + 3 = 10',
+    '___ + 2 = 10',
+  ].map((prompt) => ({ prompt }));
+}
+
+function gradeTwoProblems(language: WorksheetDocumentProps['language']): WorksheetProblem[] {
+  return [
+    {
+      prompt: `236 = ___ ${worksheetText(language, 'math.hundreds')} + ___ ${worksheetText(language, 'math.tens')} + ___ ${worksheetText(language, 'math.ones')}`,
+    },
+    {
+      prompt: `4 ${worksheetText(language, 'math.hundreds')} + 2 ${worksheetText(language, 'math.tens')} + 8 ${worksheetText(language, 'math.ones')} = ___`,
+    },
+    {
+      prompt: `${worksheetText(language, 'math.expandedForm')} 531: ___ + ___ + ___`,
+    },
+    {
+      prompt: `${worksheetText(language, 'math.greaterNumber')} 482, 428: __________`,
+    },
+    { prompt: '368 + 247 = ___', showWork: true },
+    { prompt: '485 + 326 = ___', showWork: true },
+    { prompt: '632 - 218 = ___', showWork: true },
+    { prompt: '704 - 356 = ___', showWork: true },
+  ];
+}
+
+function gradeThreeProblems(language: WorksheetDocumentProps['language']): WorksheetProblem[] {
+  return [
+    {
+      prompt: `3,482 = ___ ${worksheetText(language, 'math.thousands')} + ___ ${worksheetText(language, 'math.hundreds')} + ___ ${worksheetText(language, 'math.tens')} + ___ ${worksheetText(language, 'math.ones')}`,
+    },
+    {
+      prompt: `5 ${worksheetText(language, 'math.thousands')} + 6 ${worksheetText(language, 'math.hundreds')} + 3 ${worksheetText(language, 'math.tens')} + 9 ${worksheetText(language, 'math.ones')} = ___`,
+    },
+    {
+      prompt: `${worksheetText(language, 'math.expandedForm')} 4,206: ___ + ___ + ___ + ___`,
+    },
+    {
+      prompt: `${worksheetText(language, 'math.greaterNumber')} 5,639, 5,369: __________`,
+    },
+    { prompt: '2,748 + 1,536 = ___', showWork: true },
+    { prompt: '4,085 + 2,679 = ___', showWork: true },
+    { prompt: '6,302 - 2,458 = ___', showWork: true },
+    { prompt: '8,000 - 3,675 = ___', showWork: true },
+  ];
 }
 
 export function SeniorKgMakeTenWorksheet(props: WorksheetDocumentProps) {
   return (
     <PracticeSheet
       {...props}
-      title="Make ten"
-      instruction="Complete each number bond. How many more make ten?"
-      problems={['8 + ___ = 10', '7 + ___ = 10', '9 + ___ = 10', '6 + ___ = 10']}
+      instructionKey="skg.makeTen.instruction"
+      problems={makeTenProblems()}
     />
   );
 }
 
 export function GradeOneMakeTenWorksheet(props: WorksheetDocumentProps) {
   return (
-    <PracticeSheet
-      {...props}
-      title="Make ten, keep the total"
-      instruction="Move some ones to make ten. Complete each equivalent sum."
-      problems={MAKE_TEN_ROWS}
-      familyChallenge
-    />
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.makeTen.instruction')}</p>
+      <ol className="worksheet-math-problems">
+        {[
+          '8 + 5 = 10 + ___',
+          '7 + 6 = 10 + ___',
+          '9 + 4 = 10 + ___',
+          '6 + 8 = 10 + ___',
+          '10 + 3 = ___ + 5',
+          '10 + 7 = ___ + 4',
+          '8 + 7 = 10 + ___',
+          '9 + 8 = 10 + ___',
+        ].map((problem) => <li key={problem}>{problem}</li>)}
+      </ol>
+      <section className="worksheet-family-challenge">
+        <h2>{worksheetText(props.language, 'family.heading')}</h2>
+        <p>{worksheetText(props.language, 'family.instruction')}</p>
+        <p className="worksheet-response-label">{worksheetText(props.language, 'family.drawLabel')}</p>
+        <span className="worksheet-drawing-area" />
+        <p className="worksheet-response-label">{worksheetText(props.language, 'family.explainLabel')}</p>
+        <span className="worksheet-write-line" />
+        <span className="worksheet-write-line" />
+      </section>
+    </article>
   );
 }
 
@@ -87,9 +133,8 @@ export function GradeTwoNumberWorksheet(props: WorksheetDocumentProps) {
   return (
     <PracticeSheet
       {...props}
-      title="Numbers to 1,000"
-      instruction="Use place value to solve. Show your regrouping."
-      problems={GRADE2_ROWS}
+      instructionKey="grade2.numberStrand.instruction"
+      problems={gradeTwoProblems(props.language)}
     />
   );
 }
@@ -98,9 +143,26 @@ export function GradeThreeNumberWorksheet(props: WorksheetDocumentProps) {
   return (
     <PracticeSheet
       {...props}
-      title="Numbers to 10,000"
-      instruction="Use place value to solve. Show your regrouping."
-      problems={GRADE3_ROWS}
+      instructionKey="grade3.numberStrand.instruction"
+      problems={gradeThreeProblems(props.language)}
+    />
+  );
+}
+
+export function SeniorKgSubtractionWorksheet(props: WorksheetDocumentProps) {
+  const problems: WorksheetProblem[] = [
+    { prompt: '12 - 5 = ___', showWork: true },
+    { prompt: '13 - 6 = ___', showWork: true },
+    { prompt: '14 - 7 = ___', showWork: true },
+    { prompt: '15 - 8 = ___', showWork: true },
+    { prompt: '16 - 9 = ___', showWork: true },
+    { prompt: '17 - 8 = ___', showWork: true },
+  ];
+  return (
+    <PracticeSheet
+      {...props}
+      instructionKey="skg.subtraction.instruction"
+      problems={problems}
     />
   );
 }

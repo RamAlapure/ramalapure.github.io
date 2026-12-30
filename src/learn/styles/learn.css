@@ -3763,7 +3763,7 @@ button.learn-word-slot {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  height: 250mm;
+  height: auto;
   min-height: 250mm;
   padding: 1.25rem;
   border: 2px solid #1c1f24;
@@ -3805,14 +3805,33 @@ button.learn-word-slot {
 .worksheet-math-problems {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 1 1 auto;
+  align-content: space-between;
   gap: 1.25rem 2rem;
   padding-left: 1.5rem;
   font-size: 1.25rem;
 }
 
 .worksheet-math-problems li {
-  min-height: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 3rem;
   padding-bottom: 0.5rem;
+  border-bottom: 1px solid #9aa3ad;
+}
+
+.worksheet-math-problems li.has-workspace {
+  min-height: 7rem;
+}
+
+.worksheet-work-lines {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(2, minmax(1.5rem, 1fr));
+}
+
+.worksheet-work-lines span {
   border-bottom: 1px solid #9aa3ad;
 }
 
@@ -3826,6 +3845,70 @@ button.learn-word-slot {
 .worksheet-family-challenge h2 {
   margin-top: 0;
   font-size: 1.15rem;
+}
+
+.worksheet-family-challenge .worksheet-drawing-area {
+  display: block;
+  min-height: 5rem;
+  border: 1px solid #9aa3ad;
+}
+
+.worksheet-family-challenge .worksheet-write-line {
+  display: block;
+}
+
+.worksheet-mini-practice,
+.worksheet-number-facts,
+.worksheet-strategy-practice {
+  margin-top: 0.75rem;
+}
+
+.worksheet-mini-practice p,
+.worksheet-number-facts p,
+.worksheet-strategy-practice p,
+.worksheet-response-label {
+  margin: 0 0 0.35rem;
+}
+
+.worksheet-mini-practice .worksheet-write-line {
+  display: block;
+}
+
+.worksheet-number-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.worksheet-number-facts p {
+  grid-column: 1 / -1;
+}
+
+.worksheet-number-match {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.worksheet-number-match span {
+  min-height: 2rem;
+  border-bottom: 1px solid #9aa3ad;
+}
+
+.worksheet-strategy-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+}
+
+.worksheet-work-area {
+  display: block;
+  min-height: 3.5rem;
+  border: 1px solid #9aa3ad;
+}
+
+.worksheet-number-facts .worksheet-write-line {
+  display: block;
 }
 
 .worksheet-colour-swatch {
@@ -3951,6 +4034,7 @@ button.learn-word-slot {
 .worksheet-art-grid {
   min-height: 0;
   align-content: stretch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: 1fr 1fr;
 }
 
@@ -4088,6 +4172,10 @@ button.learn-word-slot {
     grid-template-columns: 1fr;
   }
 
+  .worksheet-art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .worksheet-choice-row span:not(.worksheet-write-line),
   .worksheet-sound-row span:not(.worksheet-write-line) {
     width: auto;
@@ -4127,6 +4215,14 @@ button.learn-word-slot {
   .worksheet-document {
     border: none;
     padding: 0;
+  }
+
+  .worksheet-family-challenge,
+  .worksheet-math-problems li,
+  .worksheet-choice-row,
+  .worksheet-sound-row,
+  .worksheet-trace-list > div {
+    break-inside: avoid;
   }
 }
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { translateUi } from '../i18n/translate';
 import { LEARN_LANGUAGES, type LearnLanguage } from '../i18n/types';
+import { levelLabelKey } from '../curriculum/levels';
 import { profileNeedsName, readStore } from '../storage/store';
 import { getWorksheet, type WorksheetId } from '../worksheets/registry';
 
@@ -19,10 +20,8 @@ function readLearnerPrintDetails(): { name?: string; language: LearnLanguage } {
 
 export function WorksheetPrintPage({
   worksheetId,
-  classLabel,
 }: {
   worksheetId: WorksheetId;
-  classLabel: string;
 }) {
   const worksheet = getWorksheet(worksheetId);
   const [learnerName, setLearnerName] = useState<string | undefined>();
@@ -32,7 +31,11 @@ export function WorksheetPrintPage({
     const details = readLearnerPrintDetails();
     setLearnerName(details.name);
     setLanguage(details.language);
-    if (worksheet) document.title = worksheet.printTitle;
+  }, []);
+
+  useEffect(() => {
+    if (!worksheet) return undefined;
+    document.title = translateUi(language, worksheet.titleKey);
     if (new URLSearchParams(window.location.search).get('print') !== '1') return undefined;
     const timer = window.setTimeout(() => window.print(), 300);
     const removeFrame = () => {
@@ -44,7 +47,7 @@ export function WorksheetPrintPage({
       window.clearTimeout(timer);
       window.removeEventListener('afterprint', removeFrame);
     };
-  }, [worksheet]);
+  }, [language, worksheet]);
 
   if (!worksheet) return null;
 
@@ -66,7 +69,12 @@ export function WorksheetPrintPage({
           {translateUi(language, 'worksheets.printAction')}
         </button>
       </div>
-      <Document classLabel={classLabel} learnerName={learnerName} />
+      <Document
+        classLabel={translateUi(language, levelLabelKey(worksheet.level))}
+        documentTitle={translateUi(language, worksheet.titleKey)}
+        language={language}
+        learnerName={learnerName}
+      />
     </main>
   );
 }

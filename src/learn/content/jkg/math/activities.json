@@ -11,6 +11,7 @@
       "titleKey": "jkg-add-on-title",
       "explanationKey": "jkg-add-on-explanation",
       "workedExampleKey": "jkg-add-on-example",
+      "worksheetId": "jkg-numbers",
       "simulation": { "operation": "addition", "left": 6, "right": 2, "model": "number-line" }
     },
     {
@@ -23,6 +24,7 @@
       "titleKey": "jkg-take-away-title",
       "explanationKey": "jkg-take-away-explanation",
       "workedExampleKey": "jkg-take-away-example",
+      "worksheetId": "jkg-numbers",
       "simulation": { "operation": "subtraction", "left": 8, "right": 3, "model": "number-line" }
     },
     {

@@ -26,6 +26,7 @@ import {
   SeniorKgMarathiWorksheet,
 } from './pages/skg';
 import {
+  SeniorKgSubtractionWorksheet,
   GradeOneMakeTenWorksheet,
   GradeThreeNumberWorksheet,
   GradeTwoNumberWorksheet,
@@ -64,6 +65,7 @@ export const WORKSHEET_IDS = [
   'grade1-make-ten',
   'grade2-number-strand',
   'grade3-number-strand',
+  'skg-subtraction',
 ] as const;
 export type WorksheetId = (typeof WORKSHEET_IDS)[number];
 
@@ -120,7 +122,7 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     subjectId: 'marathi',
     titleKey: 'worksheets.nurseryMarathi.title',
     descriptionKey: 'worksheets.nurseryMarathi.description',
-    printTitle: 'अ आ इ ई ळ',
+    printTitle: 'अ आ इ ई उ',
     Renderer: NurseryMarathiWorksheet,
   },
   {
@@ -201,7 +203,7 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     subjectId: 'hindi',
     titleKey: 'worksheets.skgHindi.title',
     descriptionKey: 'worksheets.skgHindi.description',
-    printTitle: 'क ख ग घ ङ',
+    printTitle: 'क ख ग घ च',
     Renderer: SeniorKgHindiWorksheet,
   },
   {
@@ -210,7 +212,7 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     subjectId: 'marathi',
     titleKey: 'worksheets.skgMarathi.title',
     descriptionKey: 'worksheets.skgMarathi.description',
-    printTitle: 'क ख ग घ ङ',
+    printTitle: 'क ख ग घ च',
     Renderer: SeniorKgMarathiWorksheet,
   },
   {
@@ -293,6 +295,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     descriptionKey: 'worksheets.grade3NumberStrand.description',
     printTitle: 'Numbers to 10,000',
     Renderer: GradeThreeNumberWorksheet,
+  },
+  {
+    id: 'skg-subtraction',
+    level: 'skg',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.skgSubtraction.title',
+    descriptionKey: 'worksheets.skgSubtraction.description',
+    printTitle: 'Take away to 20',
+    Renderer: SeniorKgSubtractionWorksheet,
   },
 ];
 

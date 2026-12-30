@@ -10,16 +10,8 @@ export function getStaticPaths() {
 const worksheet = getWorksheet(Astro.params.id);
 if (!worksheet) return Astro.redirect('/learn/', 302);
 
-const levelLabels = {
-  nursery: 'Nursery',
-  jkg: 'Junior KG',
-  skg: 'Senior KG',
-  grade1: 'Grade 1',
-  grade2: 'Grade 2',
-  grade3: 'Grade 3',
-} as const;
 ---
 
 <LearnLayout title={worksheet.printTitle} description="A printable Learn Playground worksheet.">
-  <WorksheetPrintPage client:load worksheetId={worksheet.id} classLabel={levelLabels[worksheet.level]} />
+  <WorksheetPrintPage client:load worksheetId={worksheet.id} />
 </LearnLayout>

@@ -42,6 +42,44 @@ describe('localized authored content', () => {
       .toBe('10,000 तक की स्थानीय मान प्रणाली समझो।');
   });
 
+  it('links each current concept lesson to its matching printable practice', async () => {
+    const [nursery, jkg, skg, grade1, grade2, grade3] = await Promise.all([
+      ensureAuthoredActivitiesLoaded('nursery', 'en'),
+      ensureAuthoredActivitiesLoaded('jkg', 'en'),
+      ensureAuthoredActivitiesLoaded('skg', 'en'),
+      ensureAuthoredActivitiesLoaded('grade1', 'en'),
+      ensureAuthoredActivitiesLoaded('grade2', 'en'),
+      ensureAuthoredActivitiesLoaded('grade3', 'en'),
+    ]);
+    const activities = [...nursery, ...jkg, ...skg, ...grade1, ...grade2, ...grade3];
+    const expected = new Map([
+      ['nursery-join-groups-lesson', 'nursery-count'],
+      ['nursery-take-away-lesson', 'nursery-count'],
+      ['jkg-add-on-lesson', 'jkg-numbers'],
+      ['jkg-take-away-lesson', 'jkg-numbers'],
+      ['skg-take-away-through-ten-lesson', 'skg-subtraction'],
+      ['skg-make-ten-review-lesson', 'skg-make-ten'],
+      ['grade1-addition-within-100-lesson', 'grade1-maths'],
+      ['grade1-subtraction-within-100-lesson', 'grade1-maths'],
+      ['grade1-make-ten-lesson', 'grade1-make-ten'],
+      ['grade2-place-value-lesson', 'grade2-number-strand'],
+      ['grade2-addition-lesson', 'grade2-number-strand'],
+      ['grade2-subtraction-lesson', 'grade2-number-strand'],
+      ['grade3-place-value-lesson', 'grade3-number-strand'],
+      ['grade3-addition-lesson', 'grade3-number-strand'],
+      ['grade3-subtraction-lesson', 'grade3-number-strand'],
+    ]);
+
+    for (const [activityId, worksheetId] of expected) {
+      const lesson = activities.find((activity) => activity.id === activityId);
+      expect(lesson?.type).toBe('CONCEPT_LESSON');
+      if (lesson?.type !== 'CONCEPT_LESSON') {
+        throw new Error(`Expected concept lesson ${activityId}.`);
+      }
+      expect(lesson.content.worksheetId).toBe(worksheetId);
+    }
+  });
+
   it('teaches all regrouping steps before giving a different Grade 3 addition problem', async () => {
     const [english, hindi, marathi] = await Promise.all(
       (['en', 'hi', 'mr'] as const).map((language) =>

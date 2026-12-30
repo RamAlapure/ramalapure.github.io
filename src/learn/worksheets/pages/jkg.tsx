@@ -3,6 +3,7 @@ import {
   WorksheetHeader,
   WorksheetTraceList,
   type WorksheetDocumentProps,
+  worksheetText,
 } from '../WorksheetDocument';
 
 const ANIMAL_ROWS = [
@@ -37,29 +38,44 @@ const MARATHI_SOUND_ROWS = [
 
 export function JuniorKgNumbersWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Numbers 1 to 10" {...props} />
-      <p className="worksheet-instruction">Trace each number, then write it again on the line.</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'jkg.numbers.instruction')}</p>
       <WorksheetTraceList items={['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']} />
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'jkg.numbers.sequencePrompt')}</p>
+        <span>2, ______, 4, ______, 6</span>
+      </div>
+      <div className="worksheet-number-facts">
+        <p>{worksheetText(props.language, 'jkg.numbers.factPrompt')}</p>
+        <div>4 + 3 = ______</div>
+        <div>8 − 3 = ______</div>
+      </div>
     </article>
   );
 }
 
 export function JuniorKgAnimalsWorksheet(props: WorksheetDocumentProps) {
+  const rows = ANIMAL_ROWS.map((row) => ({
+    ...row,
+    choices: row.choices.map((word) =>
+      worksheetText(props.language, `jkg.animals.${word}`),
+    ),
+  }));
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Animal Words" {...props} />
-      <p className="worksheet-instruction">Circle the animal word in each row.</p>
-      <WorksheetChoiceRows rows={ANIMAL_ROWS} />
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'jkg.animals.instruction')}</p>
+      <WorksheetChoiceRows rows={rows} />
     </article>
   );
 }
 
 export function JuniorKgHindiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="शुरुआती अक्षर" {...props} />
-      <p className="worksheet-instruction">हर शब्द का पहला अक्षर घेरो।</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'jkg.hindi.instruction')}</p>
       <WorksheetChoiceRows rows={HINDI_SOUND_ROWS} />
     </article>
   );
@@ -67,9 +83,9 @@ export function JuniorKgHindiWorksheet(props: WorksheetDocumentProps) {
 
 export function JuniorKgMarathiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="सुरुवातीचे अक्षर" {...props} />
-      <p className="worksheet-instruction">प्रत्येक शब्दाचे पहिले अक्षर गोल करा.</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'jkg.marathi.instruction')}</p>
       <WorksheetChoiceRows rows={MARATHI_SOUND_ROWS} />
     </article>
   );

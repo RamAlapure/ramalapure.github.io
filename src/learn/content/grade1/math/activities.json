@@ -12,6 +12,7 @@
       "titleKey": "grade1-addition-within-100-title",
       "explanationKey": "grade1-addition-within-100-explanation",
       "workedExampleKey": "grade1-addition-within-100-example",
+      "worksheetId": "grade1-maths",
       "simulation": {
         "operation": "addition",
         "left": 28,
@@ -30,6 +31,7 @@
       "titleKey": "grade1-subtraction-within-100-title",
       "explanationKey": "grade1-subtraction-within-100-explanation",
       "workedExampleKey": "grade1-subtraction-within-100-example",
+      "worksheetId": "grade1-maths",
       "simulation": {
         "operation": "subtraction",
         "left": 42,

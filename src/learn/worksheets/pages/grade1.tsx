@@ -1,4 +1,9 @@
-import { WorksheetHeader, type WorksheetDocumentProps } from '../WorksheetDocument';
+import {
+  WorksheetChoiceRows,
+  WorksheetHeader,
+  type WorksheetDocumentProps,
+  worksheetText,
+} from '../WorksheetDocument';
 
 const SENTENCES = [
   'The sun is hot.',
@@ -63,23 +68,43 @@ function CopySentences({
 
 export function GradeOneSentencesWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Copy the Sentences" {...props} />
-      <p className="worksheet-instruction">Copy each sentence onto the line.</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.sentences.instruction')}</p>
       <CopySentences sentences={SENTENCES} />
+      <WorksheetChoiceRows rows={[
+        {
+          prompt: worksheetText(props.language, 'grade1.sentences.readingQuestion'),
+          choices: [
+            worksheetText(props.language, 'grade1.sentences.bird'),
+            worksheetText(props.language, 'grade1.sentences.fish'),
+          ],
+        },
+      ]} />
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'grade1.sentences.ownSentence')}</p>
+        <span className="worksheet-write-line" />
+      </div>
     </article>
   );
 }
 
 export function GradeOnePlantWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="Parts of a Plant" {...props} />
-      <p className="worksheet-instruction">
-        Write the word for each numbered part. Word bank: root, stem, leaf, flower.
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.plant.instruction')}</p>
+      <p className="worksheet-word-bank">
+        {worksheetText(props.language, 'grade1.plant.wordBank')}: {['root', 'stem', 'leaf', 'flower']
+          .map((part) => worksheetText(props.language, `grade1.plant.${part}`))
+          .join(', ')}
       </p>
       <div className="worksheet-plant">
-        <svg className="worksheet-plant-art" viewBox="0 0 160 220" aria-label="Plant outline">
+        <svg
+          className="worksheet-plant-art"
+          viewBox="0 0 160 220"
+          aria-label={worksheetText(props.language, 'grade1.plant.aria')}
+        >
           <circle cx="80" cy="28" r="16" />
           <text x="80" y="33">1</text>
           <path d="M80 44v112" />
@@ -98,26 +123,46 @@ export function GradeOnePlantWorksheet(props: WorksheetDocumentProps) {
           ))}
         </div>
       </div>
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'grade1.plant.challenge')}</p>
+        <span className="worksheet-write-line" />
+      </div>
     </article>
   );
 }
 
 export function GradeOneHindiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="वाक्य लिखो" {...props} />
-      <p className="worksheet-instruction">वाक्य को लाइन पर लिखो।</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.hindi.instruction')}</p>
       <CopySentences sentences={HINDI_SENTENCES} devanagari />
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'grade1.hindi.question')}</p>
+        <span className="worksheet-write-line" />
+      </div>
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'grade1.hindi.ownSentence')}</p>
+        <span className="worksheet-write-line" />
+      </div>
     </article>
   );
 }
 
 export function GradeOneMarathiWorksheet(props: WorksheetDocumentProps) {
   return (
-    <article className="worksheet-document">
-      <WorksheetHeader title="वाक्य लिहा" {...props} />
-      <p className="worksheet-instruction">वाक्य ओळीवर लिहा.</p>
+    <article className="worksheet-document" lang={props.language}>
+      <WorksheetHeader {...props} />
+      <p className="worksheet-instruction">{worksheetText(props.language, 'grade1.marathi.instruction')}</p>
       <CopySentences sentences={MARATHI_SENTENCES} devanagari />
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'grade1.marathi.question')}</p>
+        <span className="worksheet-write-line" />
+      </div>
+      <div className="worksheet-mini-practice">
+        <p>{worksheetText(props.language, 'grade1.marathi.ownSentence')}</p>
+        <span className="worksheet-write-line" />
+      </div>
     </article>
   );
 }
