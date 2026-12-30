@@ -1,0 +1,16 @@
+---
+import LearnLayout from '../../../../layouts/LearnLayout.astro';
+import { WorksheetReviewPackPage } from '../../../../learn/components/WorksheetReviewPackPage';
+import { LEVELS } from '../../../../learn/curriculum/levels';
+
+export function getStaticPaths() {
+  return LEVELS.map((level) => ({ params: { level } }));
+}
+
+const level = LEVELS.find((candidate) => candidate === Astro.params.level);
+if (!level) return Astro.redirect('/learn/', 302);
+---
+
+<LearnLayout title="Quarterly worksheet review" description="A customizable quarterly worksheet review pack.">
+  <WorksheetReviewPackPage client:load level={level} />
+</LearnLayout>

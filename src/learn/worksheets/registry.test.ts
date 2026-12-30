@@ -91,4 +91,24 @@ describe('worksheet registry', () => {
       expect(markup.match(/class="worksheet-work-lines"/g)).toHaveLength(4);
     }
   });
+
+  it('adds review practice for the broader JKG, SKG, and Grade 1 number range', () => {
+    const expectations = [
+      ['jkg-number-to-20', 8, 0],
+      ['skg-number-strand', 8, 3],
+      ['grade1-number-strand', 8, 4],
+    ] as const;
+
+    for (const [id, problemCount, workspaces] of expectations) {
+      const worksheet = getWorksheet(id);
+      if (!worksheet) throw new Error(`Missing worksheet ${id}.`);
+      const markup = renderToStaticMarkup(createElement(worksheet.Renderer, {
+        documentTitle: 'Number review',
+        language: 'en',
+        classLabel: 'Grade',
+      }));
+      expect(markup.match(/<li/g)).toHaveLength(problemCount);
+      expect(markup.match(/class="worksheet-work-lines"/g) ?? []).toHaveLength(workspaces);
+    }
+  });
 });

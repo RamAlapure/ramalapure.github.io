@@ -26,11 +26,14 @@ import {
   SeniorKgMarathiWorksheet,
 } from './pages/skg';
 import {
-  SeniorKgSubtractionWorksheet,
   GradeOneMakeTenWorksheet,
+  GradeOneNumberStrandWorksheet,
   GradeThreeNumberWorksheet,
   GradeTwoNumberWorksheet,
+  JuniorKgNumberTo20Worksheet,
   SeniorKgMakeTenWorksheet,
+  SeniorKgNumberStrandWorksheet,
+  SeniorKgSubtractionWorksheet,
 } from './pages/math-strands';
 import {
   GradeOneMathWorksheet,
@@ -66,6 +69,9 @@ export const WORKSHEET_IDS = [
   'grade2-number-strand',
   'grade3-number-strand',
   'skg-subtraction',
+  'jkg-number-to-20',
+  'skg-number-strand',
+  'grade1-number-strand',
 ] as const;
 export type WorksheetId = (typeof WORKSHEET_IDS)[number];
 
@@ -144,6 +150,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     Renderer: JuniorKgNumbersWorksheet,
   },
   {
+    id: 'jkg-number-to-20',
+    level: 'jkg',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.jkgNumberTo20.title',
+    descriptionKey: 'worksheets.jkgNumberTo20.description',
+    printTitle: 'Numbers 11 to 20',
+    Renderer: JuniorKgNumberTo20Worksheet,
+  },
+  {
     id: 'jkg-animals',
     level: 'jkg',
     subjectId: 'evs',
@@ -189,6 +204,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     Renderer: SeniorKgNumbersWorksheet,
   },
   {
+    id: 'skg-number-strand',
+    level: 'skg',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.skgNumberStrand.title',
+    descriptionKey: 'worksheets.skgNumberStrand.description',
+    printTitle: 'Numbers to 100 and operations',
+    Renderer: SeniorKgNumberStrandWorksheet,
+  },
+  {
     id: 'skg-living',
     level: 'skg',
     subjectId: 'evs',
@@ -232,6 +256,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     descriptionKey: 'worksheets.grade1Maths.description',
     printTitle: 'Math Facts to 20',
     Renderer: GradeOneMathWorksheet,
+  },
+  {
+    id: 'grade1-number-strand',
+    level: 'grade1',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.grade1NumberStrand.title',
+    descriptionKey: 'worksheets.grade1NumberStrand.description',
+    printTitle: 'Numbers to 100 and operations',
+    Renderer: GradeOneNumberStrandWorksheet,
   },
   {
     id: 'grade1-plant',

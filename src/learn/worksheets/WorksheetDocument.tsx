@@ -6,6 +6,7 @@ export interface WorksheetDocumentProps {
   classLabel?: string;
   documentTitle: string;
   language: LearnLanguage;
+  reviewPeriodLabel?: string;
 }
 
 export function worksheetText(
@@ -23,6 +24,7 @@ export function WorksheetHeader({
   language,
   learnerName,
   classLabel,
+  reviewPeriodLabel,
 }: WorksheetDocumentProps) {
   return (
     <header className="worksheet-document-head">
@@ -33,6 +35,7 @@ export function WorksheetHeader({
       <div className="worksheet-details">
         <span>{worksheetText(language, 'name')}: {learnerName ?? '__________________'}</span>
         <span>{worksheetText(language, 'class')}: {classLabel ?? '__________________'}</span>
+        {reviewPeriodLabel ? <span className="worksheet-review-period">{reviewPeriodLabel}</span> : null}
       </div>
     </header>
   );

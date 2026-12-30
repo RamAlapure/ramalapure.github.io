@@ -47,6 +47,70 @@ function makeTenProblems(): WorksheetProblem[] {
   ].map((prompt) => ({ prompt }));
 }
 
+export function JuniorKgNumberTo20Worksheet(props: WorksheetDocumentProps) {
+  const problems: WorksheetProblem[] = [
+    { prompt: '11, ___, 13' },
+    { prompt: '14, ___, 16' },
+    { prompt: '17, ___, 19' },
+    { prompt: '___, 20' },
+    { prompt: '12, 13, ___, 15' },
+    { prompt: '7 + 2 = ___' },
+    { prompt: '9 - 4 = ___' },
+    { prompt: `${worksheetText(props.language, 'math.greaterNumber')}: 12, 15` },
+  ];
+  return (
+    <PracticeSheet
+      {...props}
+      instructionKey="jkg.numberTo20.instruction"
+      problems={problems}
+    />
+  );
+}
+
+export function SeniorKgNumberStrandWorksheet(props: WorksheetDocumentProps) {
+  const tens = worksheetText(props.language, 'math.tens');
+  const ones = worksheetText(props.language, 'math.ones');
+  const problems: WorksheetProblem[] = [
+    { prompt: `58 = ___ ${tens} + ___ ${ones}` },
+    { prompt: `6 ${tens} + 3 ${ones} = ___` },
+    { prompt: '46, 47, ___, 49' },
+    { prompt: `${worksheetText(props.language, 'math.orderNumbers')}: 40, 64, 46` },
+    { prompt: '8 + 7 = ___', showWork: true },
+    { prompt: '17 - 9 = ___', showWork: true },
+    { prompt: '___ + 6 = 14', showWork: true },
+    { prompt: `${worksheetText(props.language, 'math.oddEven')}: 32, 45` },
+  ];
+  return (
+    <PracticeSheet
+      {...props}
+      instructionKey="skg.numberStrand.instruction"
+      problems={problems}
+    />
+  );
+}
+
+export function GradeOneNumberStrandWorksheet(props: WorksheetDocumentProps) {
+  const tens = worksheetText(props.language, 'math.tens');
+  const ones = worksheetText(props.language, 'math.ones');
+  const problems: WorksheetProblem[] = [
+    { prompt: `68 = ___ ${tens} + ___ ${ones}` },
+    { prompt: `${worksheetText(props.language, 'math.expandedForm')} 57: ___ + ___` },
+    { prompt: `${worksheetText(props.language, 'math.greaterNumber')}: 47, 74` },
+    { prompt: '45, 46, ___, 48' },
+    { prompt: '34 + 28 = ___', showWork: true },
+    { prompt: '72 - 35 = ___', showWork: true },
+    { prompt: '46 + 17 = ___', showWork: true },
+    { prompt: '83 - 26 = ___', showWork: true },
+  ];
+  return (
+    <PracticeSheet
+      {...props}
+      instructionKey="grade1.numberStrand.instruction"
+      problems={problems}
+    />
+  );
+}
+
 function gradeTwoProblems(language: WorksheetDocumentProps['language']): WorksheetProblem[] {
   return [
     {

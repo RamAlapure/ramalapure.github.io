@@ -1,22 +1,9 @@
 import { useEffect, useState } from 'react';
 import { translateUi } from '../i18n/translate';
-import { LEARN_LANGUAGES, type LearnLanguage } from '../i18n/types';
+import type { LearnLanguage } from '../i18n/types';
 import { levelLabelKey } from '../curriculum/levels';
-import { profileNeedsName, readStore } from '../storage/store';
 import { getWorksheet, type WorksheetId } from '../worksheets/registry';
-
-function isLearnLanguage(value: string | undefined): value is LearnLanguage {
-  return LEARN_LANGUAGES.some((language) => language === value);
-}
-
-function readLearnerPrintDetails(): { name?: string; language: LearnLanguage } {
-  if (typeof window === 'undefined') return { language: 'en' };
-  const store = readStore();
-  const rawName = store.profile?.name.trim();
-  const name = rawName && !profileNeedsName(rawName) ? rawName : undefined;
-  const language = isLearnLanguage(store.settings.language) ? store.settings.language : 'en';
-  return { name, language };
-}
+import { readLearnerPrintDetails } from '../worksheets/print-details';
 
 export function WorksheetPrintPage({
   worksheetId,
