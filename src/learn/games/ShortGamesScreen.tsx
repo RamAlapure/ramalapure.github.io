@@ -574,7 +574,9 @@ function getSpokenTaskInstruction(
       total: task.total,
     })}`;
   }
-  if (task.kind === 'word') return `${prompt} ${tUi('games.word.worked')}`;
+  if (task.kind === 'word') {
+    return `${prompt} ${tUiDigits('games.word.worked', { word: task.word })}`;
+  }
   return `${prompt} ${tUi(task.kind === 'shape' ? 'games.shape.worked' : 'games.pattern.worked')}`;
 }
 
@@ -617,6 +619,9 @@ function WorkedExample({ task, onContinue }: WorkedExampleProps) {
       </div>
     );
   }
+  if (task.kind === 'word') {
+    return <WorkedWordExample task={task} onContinue={onContinue} />;
+  }
   if (task.kind === 'shape') {
     return (
       <div className="learn-game-example">
@@ -653,35 +658,133 @@ function WorkedExample({ task, onContinue }: WorkedExampleProps) {
       </div>
     );
   }
+  throw new Error('Unsupported worked-example task.');
+}
+
+function WorkedWordExample({
+  task,
+  onContinue,
+}: {
+  task: BuildWordTask;
+  onContinue: () => void;
+}) {
+  const { tUi, tUiDigits } = useLearnI18n();
+  const { speakInstruction } = useLearnAudio();
   const letters = task.word.split('');
+  const tileOrder = useMemo(() => {
+    const indices = task.tiles.map((_, index) => index);
+    for (let index = indices.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [indices[index], indices[swapIndex]] = [indices[swapIndex], indices[index]];
+    }
+    return indices;
+  }, [task]);
+  const [pickedTiles, setPickedTiles] = useState<number[]>([]);
+  const [message, setMessage] = useState('');
+  const [messageType, setMessageType] = useState<'retry' | 'success' | null>(null);
+  const step = pickedTiles.length;
+  const complete = step === letters.length;
+  const usedTiles = new Set(pickedTiles);
+
+  function chooseTile(tileIndex: number) {
+    if (complete || usedTiles.has(tileIndex)) return;
+    const expectedLetter = letters[step].toUpperCase();
+    if (task.tiles[tileIndex].toUpperCase() !== expectedLetter) {
+      const retry = tUi('games.word.workedRetry');
+      setMessage(retry);
+      setMessageType('retry');
+      speakInstruction(retry);
+      return;
+    }
+
+    const nextTiles = [...pickedTiles, tileIndex];
+    setPickedTiles(nextTiles);
+    if (nextTiles.length === letters.length) {
+      const finished = tUiDigits('games.word.workedFinished', { word: task.word });
+      setMessage('');
+      setMessageType(null);
+      speakInstruction(finished);
+    } else {
+      const next = tUi('games.word.workedCorrect');
+      setMessage(next);
+      setMessageType('success');
+      speakInstruction(next);
+    }
+  }
+
   return (
     <div className="learn-game-example">
-      <p>{tUi('games.word.worked')}</p>
-      <div className="learn-word-slots" aria-label={task.word}>
-        {letters.map((letter, index) => <span key={`${letter}-${index}`} className="learn-word-slot">{letter}</span>)}
+      <p>
+        {complete
+          ? tUiDigits('games.word.workedFinished', { word: task.word })
+          : tUiDigits('games.word.workedStep', { part: step + 1, total: letters.length })}
+      </p>
+      <div className="learn-word-slots" role="group" aria-label={tUi('games.word.slots')}>
+        {letters.map((_, index) => {
+          const tileIndex = pickedTiles[index];
+          return (
+            <span
+              key={index}
+              className={`learn-word-slot ${index === step && !complete ? 'is-current' : ''}`.trim()}
+              aria-label={tUiDigits(
+                tileIndex === undefined ? 'games.word.emptySlot' : 'games.word.placedLetter',
+                tileIndex === undefined
+                  ? { slot: index + 1 }
+                  : { letter: task.tiles[tileIndex], slot: index + 1 },
+              )}
+            >
+              {tileIndex === undefined ? '·' : task.tiles[tileIndex].toUpperCase()}
+            </span>
+          );
+        })}
       </div>
-      <div className="learn-game-sounds" role="group" aria-label={tUi('games.word.soundCue')}>
-        {letters.map((letter, index) => (
+      {complete ? (
+        <div className="learn-game-sounds">
           <button
-            key={`${letter}-${index}`}
             type="button"
             className="learn-btn learn-btn-secondary"
-            aria-label={tUiDigits('games.word.soundPart', { part: index + 1, total: letters.length })}
-            onClick={() => speakInstruction(letter.toLowerCase(), 'en')}
+            onClick={() => speakInstruction(task.word.toLowerCase(), 'en')}
           >
-            {letter}
+            {tUi('games.word.playWord')}
           </button>
-        ))}
-        <button
-          type="button"
-          className="learn-btn learn-btn-secondary"
-          onClick={() => speakInstruction(task.word.toLowerCase(), 'en')}
-        >
-          {tUi('games.word.playWord')}
-        </button>
-      </div>
-      <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
-      <span className="sr-only">{tUiDigits('games.word.soundCueCount', { count: letters.length })}</span>
+          <button type="button" className="learn-btn" onClick={onContinue}>
+            {tUi('games.continue')}
+          </button>
+        </div>
+      ) : (
+        <>
+          <button
+            type="button"
+            className="learn-btn learn-btn-secondary"
+            aria-label={tUiDigits('games.word.hearSound', { part: step + 1 })}
+            onClick={() => speakInstruction(letters[step].toLowerCase(), 'en')}
+          >
+            {tUiDigits('games.word.hearSound', { part: step + 1 })}
+          </button>
+          <div className="learn-word-tiles">
+            {tileOrder.map((index) => {
+              const tile = task.tiles[index];
+              return (
+                <button
+                  key={`${tile}-${index}`}
+                  type="button"
+                  className="learn-choice is-letter"
+                  disabled={usedTiles.has(index)}
+                  aria-label={tUi('games.word.chooseLetter', { letter: tile })}
+                  onClick={() => chooseTile(index)}
+                >
+                  {tile.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+      {message ? (
+        <p className={`learn-game-message ${messageType === 'success' ? 'is-success' : ''}`.trim()} role="status">
+          {message}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -1009,39 +1112,44 @@ function FinishPatternInteraction({
     speakTryAgain();
   }
 
+  const completedChoice = solved
+    ? task.content.choices.find((choice) => choice.id === selectedId)
+    : undefined;
+
   return (
     <div className="learn-game-interaction">
       <div className="learn-game-pattern" role="img" aria-label={task.source.instruction}>
         {task.content.items.map((item, index) => (
           <span
             key={index}
-            className={`learn-game-pattern-item ${item === '?' ? 'is-missing' : ''}`.trim()}
+            className={`learn-game-pattern-item ${item === '?' && !solved ? 'is-missing' : ''}`.trim()}
           >
-            {item}
+            {item === '?' && completedChoice ? completedChoice.label : item}
           </span>
         ))}
       </div>
-      <div className="learn-choices">
-        {task.content.choices.map((choice) => {
-          const stateClass = selectedId === choice.id
-            ? choice.correct ? 'is-correct' : 'is-wrong'
-            : '';
-          return (
-            <button
-              key={choice.id}
-              type="button"
-              className={`learn-choice ${stateClass}`.trim()}
-              aria-label={choice.label}
-              aria-pressed={selectedId === choice.id}
-              disabled={solved}
-              onClick={() => chooseOption(choice.id, choice.correct)}
-            >
-              {choice.label}
-            </button>
-          );
-        })}
-      </div>
-      {hintVisible ? <p className="learn-game-hint" role="status">{tUi('games.pattern.hint')}</p> : null}
+      {!solved ? (
+        <div className="learn-game-pattern-choices">
+          {task.content.choices.map((choice) => {
+            const stateClass = selectedId === choice.id
+              ? choice.correct ? 'is-correct' : 'is-wrong'
+              : '';
+            return (
+              <button
+                key={choice.id}
+                type="button"
+                className={`learn-choice ${stateClass}`.trim()}
+                aria-label={choice.label}
+                aria-pressed={selectedId === choice.id}
+                onClick={() => chooseOption(choice.id, choice.correct)}
+              >
+                {choice.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+      {hintVisible && !solved ? <p className="learn-game-hint" role="status">{tUi('games.pattern.hint')}</p> : null}
       {message ? <p className="learn-game-message" role="status">{message}</p> : null}
       {solved ? <SuccessContinue tUi={tUi} onContinue={onContinue} /> : (
         <div className="learn-activity-actions">

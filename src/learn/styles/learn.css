@@ -2155,6 +2155,11 @@ html:not([data-theme]) .learn-language-select {
   font-weight: 700;
 }
 
+.learn-word-slot.is-current {
+  border-color: var(--learn-accent);
+  background: var(--learn-accent-soft);
+}
+
 button.learn-word-slot {
   color: inherit;
   background: var(--learn-surface);
@@ -3720,6 +3725,21 @@ button.learn-word-slot {
   justify-items: center;
 }
 
+.learn-game-example .learn-shape-grid,
+.learn-game-interaction .learn-shape-grid {
+  width: 100%;
+  max-width: 36rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 0.6rem;
+}
+
+.learn-game-example .learn-shape-choice,
+.learn-game-interaction .learn-shape-choice {
+  min-height: 5.25rem;
+  padding: 0.5rem;
+  gap: 0.25rem;
+}
+
 .learn-game-items,
 .learn-game-tray,
 .learn-game-basket,
@@ -3735,6 +3755,26 @@ button.learn-word-slot {
 
 .learn-game-pattern {
   max-width: 36rem;
+}
+
+.learn-game-pattern-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.learn-game-pattern-choices .learn-choice {
+  display: inline-grid;
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  place-items: center;
+  padding: 0.5rem;
+  font-size: 1.6rem;
+  text-align: center;
 }
 
 .learn-game-pattern-item {
@@ -3816,6 +3856,11 @@ button.learn-word-slot {
 
 .learn-game-message {
   background: var(--learn-warning-bg);
+}
+
+.learn-game-message.is-success {
+  background: var(--learn-success-soft);
+  color: var(--learn-success);
 }
 
 .learn-game-result {
