@@ -9,11 +9,17 @@ describe('grade-appropriate concept simulation steps', () => {
     expect(catalogs.en.ui['concepts.sim.numberLineAddComplete']).toContain('plus sign (+)');
     expect(catalogs.en.ui['concepts.sim.numberLineAddComplete']).toContain('equals sign (=)');
     expect(catalogs.en.ui['concepts.sim.numberLineSubtractComplete']).toContain('minus sign (−)');
+    expect(catalogs.en.ui['concepts.sim.objects.addComplete']).toContain('plus sign (+)');
+    expect(catalogs.en.ui['concepts.sim.objects.subtractComplete']).toContain('minus sign (−)');
+    expect(catalogs.en.ui['concepts.sim.objects.subtractComplete']).toContain('equals (=)');
     expect(catalogs.hi.ui['concepts.sim.numberLineAddComplete']).toContain('(+)');
     expect(catalogs.hi.ui['concepts.sim.numberLineSubtractComplete']).toContain('(−)');
     expect(catalogs.mr.ui['concepts.sim.numberLineAddComplete']).toContain('(+)');
     expect(catalogs.mr.ui['concepts.sim.numberLineSubtractComplete']).toContain('(−)');
     for (const language of ['hi', 'mr'] as const) {
+      expect(catalogs[language].ui['concepts.sim.objects.addComplete']).toContain('(+)');
+      expect(catalogs[language].ui['concepts.sim.objects.subtractComplete']).toContain('(−)');
+      expect(catalogs[language].ui['concepts.sim.objects.subtractComplete']).toContain('(=)');
       expect(catalogs[language].ui['concepts.sim.numberLineAddComplete']).toContain('(=)');
       expect(catalogs[language].ui['concepts.sim.numberLineSubtractComplete']).toContain('(=)');
     }
