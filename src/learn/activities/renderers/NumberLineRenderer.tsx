@@ -12,7 +12,7 @@ interface NumberLineRendererProps {
 
 export function NumberLineRenderer({ activity, onComplete }: NumberLineRendererProps) {
   const { formatCount } = useLearnI18n();
-  const { min, max, target, choices } = activity.content;
+  const { min, max, target } = activity.content;
   const [selected, setSelected] = useState<number | null>(null);
   const answered = selected !== null;
   const correct = selected === target;
@@ -27,31 +27,25 @@ export function NumberLineRenderer({ activity, onComplete }: NumberLineRendererP
 
   return (
     <>
-      <div className="learn-number-line" role="group" aria-label={`${min} to ${max}`}>
-        {lineNumbers.map((value) => (
-          <button
-            key={value}
-            type="button"
-            className={`learn-number-line-tick ${answered && value === selected ? (correct ? 'is-correct' : 'is-wrong') : ''} ${value === target && answered && correct ? 'is-target' : ''}`.trim()}
-            onClick={() => handleSelect(value)}
-            disabled={answered}
-          >
-            {formatCount(value)}
-          </button>
-        ))}
-      </div>
-      <div className="learn-choices learn-number-choices">
-        {choices.map((value) => (
-          <button
-            key={value}
-            type="button"
-            className={`learn-choice ${answered && value === selected ? (correct ? 'is-correct' : 'is-wrong') : ''}`.trim()}
-            onClick={() => handleSelect(value)}
-            disabled={answered}
-          >
-            {formatCount(value)}
-          </button>
-        ))}
+      <div className="learn-number-line-scroll">
+        <div
+          className="learn-number-line learn-number-answer-line"
+          role="group"
+          aria-label={`${formatCount(min)} to ${formatCount(max)}`}
+        >
+          {lineNumbers.map((value) => (
+            <button
+              key={value}
+              type="button"
+              className={`learn-number-line-tick ${answered && value === selected ? (correct ? 'is-correct' : 'is-wrong') : ''} ${value === target && answered && correct ? 'is-target' : ''}`.trim()}
+              onClick={() => handleSelect(value)}
+              disabled={answered}
+              aria-pressed={value === selected}
+            >
+              {formatCount(value)}
+            </button>
+          ))}
+        </div>
       </div>
       <ActivityFeedback answered={answered} correct={correct} />
     </>

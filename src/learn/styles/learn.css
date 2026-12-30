@@ -2163,6 +2163,46 @@ html:not([data-theme]) .learn-language-select {
   border: 1px solid var(--learn-border);
   border-radius: 0.45rem;
   background: var(--learn-surface);
+}
+
+.learn-number-line-scroll {
+  width: 100%;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.learn-number-line.learn-number-answer-line {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  min-width: max-content;
+  margin: 0;
+  padding: 0.8rem 0.25rem;
+}
+
+.learn-number-answer-line::before {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  left: 0.25rem;
+  height: 0.2rem;
+  background: var(--learn-border);
+  content: '';
+  transform: translateY(-50%);
+}
+
+.learn-number-answer-line .learn-number-line-tick {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--learn-surface);
   font: inherit;
   cursor: pointer;
 }
