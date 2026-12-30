@@ -343,12 +343,16 @@ function getNumberLineExplanation(
       to: step.to,
     });
   }
-  return tUiDigits('concepts.sim.numberLineComplete', {
-    answer,
-    left: config.left,
-    right: config.right,
-    symbol: config.operation === 'addition' ? '+' : '−',
-  });
+  return tUiDigits(
+    config.operation === 'addition'
+      ? 'concepts.sim.numberLineAddComplete'
+      : 'concepts.sim.numberLineSubtractComplete',
+    {
+      answer,
+      left: config.left,
+      right: config.right,
+    },
+  );
 }
 
 function getTenFrameExplanation(
