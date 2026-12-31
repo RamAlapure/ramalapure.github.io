@@ -27,7 +27,7 @@ export function ConceptsScreen({
   onBack,
 }: ConceptsScreenProps) {
   const { tUi, tSubject } = useLearnI18n();
-  const { speakInstruction } = useLearnAudio();
+  const { speakInstruction, stopSpeaking } = useLearnAudio();
   const [lessons, setLessons] = useState<ConceptLessonActivity[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -66,7 +66,8 @@ export function ConceptsScreen({
       [selectedLesson.instruction, selectedLesson.content.title, selectedLesson.content.explanation].join('. '),
       contentLanguageForSubject(selectedLesson.subjectId, selectedLesson.skill, language),
     );
-  }, [language, selectedLesson, speakInstruction]);
+    return stopSpeaking;
+  }, [language, selectedLesson, speakInstruction, stopSpeaking]);
 
   function openLesson(lesson: ConceptLessonActivity) {
     setSelectedId(lesson.id);

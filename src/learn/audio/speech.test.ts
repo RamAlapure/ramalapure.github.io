@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { speak, SPEECH_ERROR_EVENT } from './speech';
+import { speak, SPEECH_ERROR_EVENT, stopSpeech } from './speech';
 
 class MockSpeechSynthesisUtterance {
   lang = '';
@@ -12,6 +12,15 @@ class MockSpeechSynthesisUtterance {
 describe('speech playback', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it('cancels any current or queued speech when stopped', () => {
+    const speechSynthesis = { cancel: vi.fn() };
+    vi.stubGlobal('window', { speechSynthesis });
+
+    stopSpeech();
+
+    expect(speechSynthesis.cancel).toHaveBeenCalledOnce();
   });
 
   it('reports when browser speech synthesis is unavailable', () => {

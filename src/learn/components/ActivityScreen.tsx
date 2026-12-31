@@ -28,7 +28,7 @@ export function ActivityScreen({
   onSkip,
   onBack,
 }: ActivityScreenProps) {
-  const { speakInstruction } = useLearnAudio();
+  const { speakInstruction, stopSpeaking } = useLearnAudio();
   const { language, tUi, tUiDigits } = useLearnI18n();
   const [confirmExit, setConfirmExit] = useState(false);
   const [showSkip, setShowSkip] = useState(activity.type !== 'TRACING');
@@ -43,6 +43,7 @@ export function ActivityScreen({
       spokenContent,
       contentLanguageForSubject(activity.subjectId, activity.skill, language),
     );
+    return stopSpeaking;
   }, [activity.id, activity.skill, activity.subjectId, language, speakInstruction, spokenContent]);
 
   useEffect(() => {

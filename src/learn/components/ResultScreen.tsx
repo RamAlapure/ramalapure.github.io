@@ -36,7 +36,7 @@ export function ResultScreen({
   onPlayAgain,
   onHome,
 }: ResultScreenProps) {
-  const { speakCompletion } = useLearnAudio();
+  const { speakCompletion, stopSpeaking } = useLearnAudio();
   const { tUi, tUiDigits, tBadge } = useLearnI18n();
   const perfectRound = totalCount > 0 && correctCount === totalCount;
   const level = normalizeLevel(learnerLevel);
@@ -48,7 +48,8 @@ export function ResultScreen({
 
   useEffect(() => {
     if (totalCount > 0) speakCompletion(subjectLabel, correctCount, totalCount);
-  }, [correctCount, speakCompletion, subjectLabel, totalCount]);
+    return stopSpeaking;
+  }, [correctCount, speakCompletion, stopSpeaking, subjectLabel, totalCount]);
 
   return (
     <section className="learn-panel learn-celebrate learn-result">

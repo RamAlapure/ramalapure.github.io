@@ -21,6 +21,7 @@ interface LearnAudioContextValue {
   toggleSound: () => void;
   toggleSlowSpeech: () => void;
   speakInstruction: (text: string, language?: LearnLanguage) => void;
+  stopSpeaking: () => void;
   speakSuccess: () => void;
   speakTryAgain: () => void;
   speakCompletion: (subjectLabel: string, correct: number, total: number) => void;
@@ -88,6 +89,7 @@ export function LearnAudioProvider({
       },
       toggleSlowSpeech: () => onSettingsChange({ slowSpeech: !settings.slowSpeech }),
       speakInstruction: speakText,
+      stopSpeaking: stopSpeech,
       speakSuccess: () => speakText(translateAudio(language, 'success')),
       speakTryAgain: () => speakText(translateAudio(language, 'tryAgain')),
       speakCompletion: (subjectLabel, correct, total) =>

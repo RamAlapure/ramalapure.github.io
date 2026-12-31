@@ -583,7 +583,7 @@ export function ShortGamesScreen({
   onBack,
 }: ShortGamesScreenProps) {
   const { tUi, tUiDigits } = useLearnI18n();
-  const { speakInstruction } = useLearnAudio();
+  const { speakInstruction, stopSpeaking } = useLearnAudio();
   const [mode, setMode] = useState<'catalog' | 'loading' | 'round' | 'done'>('catalog');
   const [selectedGame, setSelectedGame] = useState<ShortGameId | null>(null);
   const [tasks, setTasks] = useState<GameTask[]>([]);
@@ -599,7 +599,8 @@ export function ShortGamesScreen({
     if (mode === 'round' && spokenInstruction) {
       speakInstruction(spokenInstruction, language);
     }
-  }, [currentTask?.id, language, mode, speakInstruction, spokenInstruction]);
+    return stopSpeaking;
+  }, [currentTask?.id, language, mode, speakInstruction, spokenInstruction, stopSpeaking]);
 
   async function startGame(gameId: ShortGameId) {
     const preset = SHORT_GAME_PRESETS.find((candidate) => candidate.id === gameId);
