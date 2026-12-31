@@ -48,6 +48,17 @@ describe('trace registry', () => {
     expect(shortI.points).not.toEqual(longI.points);
   });
 
+  it('provides ordered multi-stroke paths for every Devanagari glyph', () => {
+    const devanagariIds = listTracePatternIds().filter((id) => id.startsWith('devanagari-'));
+
+    expect(devanagariIds).toHaveLength(15);
+    for (const id of devanagariIds) {
+      const path = getTracePath(id);
+      expect(path.multiStroke).toBe(true);
+      expect(path.segments.length).toBeGreaterThan(1);
+    }
+  });
+
   it('uses the conventional left stem for D and an S curve distinct from C', () => {
     const letterD = getTracePath('letter-d');
     const letterS = getTracePath('letter-s');

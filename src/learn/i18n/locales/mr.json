@@ -1258,7 +1258,6 @@
     "parent.promotionTitle": "पुढच्या स्तरासाठी तयार?",
     "parent.promotionBody": "तुमच्या मुलाने या स्तरातील {percent}% कौशल्ये चांगल्या प्रकारे पूर्ण केली आहेत आणि {level} साठी तयार असू शकते.",
     "parent.promoteButton": "{level} वर जा",
-    "tracing.hint.multi": "हिरव्या 1 पासून सुरुवात करा आणि संपूर्ण {letter} काढा.",
     "tracing.hint.single": "हिरव्या बिंदूपासून सुरुवात करा आणि नारिंगी बिंदूपर्यंत काढा.",
     "tracing.hint.stroke": "रेषा {current} / {total} — {letter} च्या चमकणाऱ्या बिंदूवरून जा.",
     "tracing.target": "लक्ष्य अक्षर: {letter}",

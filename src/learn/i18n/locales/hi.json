@@ -1258,7 +1258,6 @@
     "parent.promotionTitle": "अगले स्तर के लिए तैयार?",
     "parent.promotionBody": "आपके बच्चे ने इस स्तर के {percent}% कौशल में अच्छी प्रगति की है और {level} के लिए तैयार हो सकता है।",
     "parent.promoteButton": "{level} में जाएँ",
-    "tracing.hint.multi": "हरे 1 से शुरू करें और पूरा {letter} बनाएँ।",
     "tracing.hint.single": "हरे बिंदु से शुरू करें और नारंगी बिंदु तक बनाएँ।",
     "tracing.hint.stroke": "रेखा {current} / {total} — {letter} की चमकती बिंदी का पालन करें।",
     "tracing.target": "लक्ष्य अक्षर: {letter}",

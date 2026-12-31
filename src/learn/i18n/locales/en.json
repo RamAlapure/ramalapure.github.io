@@ -1858,7 +1858,6 @@
     "parent.promotionTitle": "Ready for the next level?",
     "parent.promotionBody": "Your child has strong skills in {percent}% of this level and may be ready for {level}.",
     "parent.promoteButton": "Move to {level}",
-    "tracing.hint.multi": "Start at the green 1 and trace the whole {letter}.",
     "tracing.hint.single": "Start at the green dot and follow the dotted line to orange.",
     "tracing.hint.stroke": "Stroke {current} of {total} — follow the bright dots for {letter}.",
     "tracing.target": "Target character: {letter}",

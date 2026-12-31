@@ -3,10 +3,11 @@ import type { Activity } from '../../app/types';
 import type { OnActivityComplete } from '../../progress/activity-completion';
 import { useLearnI18n } from '../../context/LearnI18nContext';
 import { translateTracePattern, translateUi } from '../../i18n/translate';
+import { localizeUiParams } from '../../i18n/digits';
+import { digitLabel } from '../../i18n/letters';
 import { contentLanguageForSubject } from '../../curriculum/content-policy';
 import {
   coverageRatio,
-  evaluateGlyphOutline,
   evaluateTrace,
   segmentCoverage,
 } from '../../tracing/evaluate';
@@ -43,82 +44,6 @@ function strokeWidths(size: number) {
   };
 }
 
-function configureGlyphText(
-  context: CanvasRenderingContext2D,
-  label: string,
-  size: number,
-) {
-  let fontSize = size * 0.72;
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  context.font = `400 ${fontSize}px "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif`;
-  const metrics = context.measureText(label);
-  const textWidth = metrics.width || fontSize;
-  const textHeight =
-    metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent || fontSize;
-  const scale = Math.min(1, (size * 0.72) / textWidth, (size * 0.72) / textHeight);
-  fontSize *= scale;
-  context.font = `400 ${fontSize}px "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif`;
-}
-
-function createGlyphOutline(label: string, size: number): TracePoint[] {
-  const surface = document.createElement('canvas');
-  surface.width = size;
-  surface.height = size;
-  const context = surface.getContext('2d');
-  if (!context) return [];
-
-  configureGlyphText(context, label, size);
-  context.strokeStyle = '#000000';
-  context.lineWidth = strokeWidths(size).guide;
-  context.lineCap = 'round';
-  context.lineJoin = 'round';
-  context.strokeText(label, size / 2, size / 2);
-
-  const pixels = context.getImageData(0, 0, size, size).data;
-  const outline: TracePoint[] = [];
-  for (let y = 0; y < size; y += 2) {
-    for (let x = 0; x < size; x += 2) {
-      if (pixels[(y * size + x) * 4 + 3] > 0 && ((x + y) % 4 === 0)) {
-        outline.push({ x: x / size, y: y / size });
-      }
-    }
-  }
-  return outline;
-}
-
-function paintGlyphGuide(
-  context: CanvasRenderingContext2D,
-  label: string,
-  size: number,
-  outline: TracePoint[],
-  correct: boolean,
-) {
-  const widths = strokeWidths(size);
-  configureGlyphText(context, label, size);
-  context.lineCap = 'round';
-  context.lineJoin = 'round';
-  context.strokeStyle = correct ? '#7bc67e' : '#cbd5e1';
-  context.lineWidth = widths.guide;
-  context.setLineDash(correct ? [] : [8, 10]);
-  context.strokeText(label, size / 2, size / 2);
-  context.setLineDash([]);
-
-  const start = outline[0];
-  if (!start) return;
-  const x = start.x * size;
-  const y = start.y * size;
-  context.fillStyle = '#3d9b6a';
-  context.beginPath();
-  context.arc(x, y, size * 0.028, 0, Math.PI * 2);
-  context.fill();
-  context.fillStyle = '#ffffff';
-  context.font = `bold ${Math.round(size * 0.045)}px Segoe UI, sans-serif`;
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  context.fillText('1', x, y + 1);
-}
-
 function drawPolyline(
   context: CanvasRenderingContext2D,
   points: TracePoint[],
@@ -143,6 +68,7 @@ function paintGuide(
   currentStroke: number,
   demoT: number,
   showDemo: boolean,
+  language: 'en' | 'hi' | 'mr',
 ) {
   const widths = strokeWidths(size);
   context.lineCap = 'round';
@@ -190,7 +116,7 @@ function paintGuide(
     context.font = `bold ${Math.round(size * 0.045)}px Segoe UI, sans-serif`;
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.fillText(done ? '✓' : String(index + 1), x, y + 1);
+    context.fillText(done ? '✓' : digitLabel(index + 1, language), x, y + 1);
   });
 
   const last = path.segments[path.segments.length - 1];
@@ -214,25 +140,26 @@ function paintGuide(
   }
 }
 
-function paintStroke(context: CanvasRenderingContext2D, points: TracePoint[], size: number) {
-  if (points.length < 2) return;
+function paintStroke(context: CanvasRenderingContext2D, strokes: TracePoint[][], size: number) {
   const widths = strokeWidths(size);
   context.strokeStyle = '#5b8def';
   context.lineWidth = widths.child;
   context.lineCap = 'round';
   context.lineJoin = 'round';
   context.setLineDash([]);
-  drawPolyline(context, points, size);
+  for (const stroke of strokes) {
+    drawPolyline(context, stroke, size);
+  }
 }
 
 export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingRendererProps) {
   const { language } = useLearnI18n();
-  const contentLanguage = contentLanguageForSubject(activity.subjectId, activity.skill);
+  const contentLanguage = contentLanguageForSubject(activity.subjectId, activity.skill, language);
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawingRef = useRef(false);
   const drawnRef = useRef<TracePoint[]>([]);
-  const glyphOutlineRef = useRef<TracePoint[]>([]);
+  const drawnStrokesRef = useRef<TracePoint[][]>([]);
   const canvasSizeRef = useRef(MIN_CANVAS_SIZE);
   const demoTRef = useRef(0);
   const currentStrokeRef = useRef(0);
@@ -250,22 +177,14 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
     || activity.content.patternId.startsWith('devanagari-')
     ? translatedLabel ?? path.label
     : activity.content.displayLabel ?? translatedLabel ?? path.label;
-  const isFontGlyph = activity.content.patternId.startsWith('devanagari-');
-
   const refreshStrokeState = useCallback(() => {
     const drawn = drawnRef.current;
-    if (isFontGlyph) {
-      setProgress(evaluateGlyphOutline(drawn, glyphOutlineRef.current).coverage);
-      currentStrokeRef.current = 0;
-      setCurrentStroke(0);
-      return;
-    }
     setProgress(coverageRatio(drawn, path));
     const next = path.segments.findIndex((segment) => segmentCoverage(drawn, segment, path) < STROKE_DONE);
     const strokeIndex = next === -1 ? path.segments.length - 1 : next;
     currentStrokeRef.current = strokeIndex;
     setCurrentStroke(strokeIndex);
-  }, [isFontGlyph, path]);
+  }, [path]);
 
   const redraw = useCallback((nextDemoT = demoTRef.current) => {
     const canvas = canvasRef.current;
@@ -276,21 +195,18 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
     const size = canvasSizeRef.current;
     context.clearRect(0, 0, size, size);
     const showDemo = !drawingRef.current && !correct && drawnRef.current.length < 8;
-    if (isFontGlyph) {
-      paintGlyphGuide(context, traceLabel, size, glyphOutlineRef.current, correct);
-    } else {
-      paintGuide(
-        context,
-        path,
-        size,
-        drawnRef.current,
-        currentStrokeRef.current,
-        nextDemoT,
-        showDemo,
-      );
-    }
-    paintStroke(context, drawnRef.current, size);
-  }, [correct, isFontGlyph, path, traceLabel]);
+    paintGuide(
+      context,
+      path,
+      size,
+      drawnRef.current,
+      currentStrokeRef.current,
+      nextDemoT,
+      showDemo,
+      contentLanguage,
+    );
+    paintStroke(context, drawnStrokesRef.current, size);
+  }, [contentLanguage, correct, path]);
 
   const syncCanvasSize = useCallback(() => {
     const canvas = canvasRef.current;
@@ -298,7 +214,6 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
     if (!canvas || !wrap) return;
 
     const size = Math.max(MIN_CANVAS_SIZE, Math.min(wrap.clientWidth, 420));
-    glyphOutlineRef.current = isFontGlyph ? createGlyphOutline(traceLabel, size) : [];
     if (size === canvasSizeRef.current && canvas.width === size && canvas.height === size) {
       redraw();
       return;
@@ -310,10 +225,11 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
     canvas.style.width = `${size}px`;
     canvas.style.height = `${size}px`;
     redraw();
-  }, [isFontGlyph, redraw, traceLabel]);
+  }, [redraw]);
 
   useEffect(() => {
     drawnRef.current = [];
+    drawnStrokesRef.current = [];
     demoTRef.current = 0;
     currentStrokeRef.current = 0;
     setHasStroke(false);
@@ -358,6 +274,8 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
 
   function addPoint(point: TracePoint) {
     drawnRef.current.push(point);
+    const activeStroke = drawnStrokesRef.current[drawnStrokesRef.current.length - 1];
+    activeStroke.push(point);
     setHasStroke(true);
 
     const canvas = canvasRef.current;
@@ -392,11 +310,13 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
     drawingRef.current = true;
     if (checked) {
       drawnRef.current = [];
+      drawnStrokesRef.current = [];
       setChecked(false);
       setCorrect(false);
       refreshStrokeState();
       redraw();
     }
+    drawnStrokesRef.current.push([]);
     addPoint(toNormalized(event.clientX, event.clientY, event.currentTarget));
   }
 
@@ -409,9 +329,7 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
   function finishStroke() {
     drawingRef.current = false;
     refreshStrokeState();
-    const result = isFontGlyph
-      ? evaluateGlyphOutline(drawnRef.current, glyphOutlineRef.current)
-      : evaluateTrace(drawnRef.current, path);
+    const result = evaluateTrace(drawnRef.current, path);
     if (result.passed) {
       setChecked(true);
       setCorrect(true);
@@ -431,6 +349,7 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
 
   function clearDrawing() {
     drawnRef.current = [];
+    drawnStrokesRef.current = [];
     setHasStroke(false);
     setChecked(false);
     setCorrect(false);
@@ -441,9 +360,7 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
   }
 
   function checkTracing() {
-    const result = isFontGlyph
-      ? evaluateGlyphOutline(drawnRef.current, glyphOutlineRef.current)
-      : evaluateTrace(drawnRef.current, path);
+    const result = evaluateTrace(drawnRef.current, path);
     setChecked(true);
     setCorrect(result.passed);
     refreshStrokeState();
@@ -459,15 +376,17 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
   }
 
   const percent = Math.round(progress * 100);
-  const strokeHint = isFontGlyph
-    ? translateUi(language, 'tracing.hint.multi', { letter: traceLabel })
-    : path.segments.length > 1
-      ? translateUi(language, 'tracing.hint.stroke', {
+  const strokeHint = path.segments.length > 1
+    ? translateUi(
+        contentLanguage,
+        'tracing.hint.stroke',
+        localizeUiParams(contentLanguage, {
           current: currentStroke + 1,
           total: path.segments.length,
           letter: traceLabel,
-        })
-      : translateUi(language, 'tracing.hint.single');
+        }),
+      )
+    : translateUi(contentLanguage, 'tracing.hint.single');
 
   return (
     <>
@@ -477,17 +396,15 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
         </p>
         <p className="learn-trace-hint">{strokeHint}</p>
         <div className="learn-trace-meter" aria-hidden="true">
-          {!isFontGlyph
-            ? path.segments.map((segment, index) => {
-                const done = segmentCoverage(drawnRef.current, segment, path) >= STROKE_DONE;
-                return (
-                  <span
-                    key={path.id + index}
-                    className={`learn-trace-meter-dot ${done ? 'is-done' : ''} ${index === currentStroke ? 'is-current' : ''}`.trim()}
-                  />
-                );
-              })
-            : null}
+          {path.segments.map((segment, index) => {
+            const done = segmentCoverage(drawnRef.current, segment, path) >= STROKE_DONE;
+            return (
+              <span
+                key={path.id + index}
+                className={`learn-trace-meter-dot ${done ? 'is-done' : ''} ${index === currentStroke ? 'is-current' : ''}`.trim()}
+              />
+            );
+          })}
           <span className="learn-trace-meter-label">{percent}%</span>
         </div>
         <div ref={wrapRef} className="learn-trace-canvas-wrap">
@@ -515,7 +432,7 @@ export function TracingRenderer({ activity, onComplete, onUnlockSkip }: TracingR
           </button>
         </div>
         {failCount > 0 && !correct ? (
-          <p className="learn-trace-coach">{translateUi(language, 'tracing.coach')}</p>
+          <p className="learn-trace-coach">{translateUi(contentLanguage, 'tracing.coach')}</p>
         ) : null}
       </div>
       <ActivityFeedback answered={checked} correct={correct} />
