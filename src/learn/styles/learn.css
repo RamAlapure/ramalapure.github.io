@@ -364,6 +364,13 @@ html:not([data-theme]) .learn-language-select {
   animation: learn-place-arrow-pop 360ms ease-out both;
 }
 
+.learn-place-simulation-exchange-equation {
+  margin: -0.5rem 0 0;
+  color: var(--learn-accent);
+  font-weight: 800;
+  text-align: center;
+}
+
 .learn-place-simulation-explanation {
   min-height: 3.25rem;
   margin: 0;

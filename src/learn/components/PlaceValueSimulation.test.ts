@@ -30,6 +30,34 @@ describe('place-value simulation steps', () => {
     expect(steps.at(-1)).toMatchObject({ kind: 'complete', values: [1, 0, 0, 0, 0] });
   });
 
+  it('keeps the traded number visible separately from the subtraction answer', () => {
+    const steps = buildPlaceValueSimulationSteps({
+      operation: 'subtraction',
+      left: 632,
+      right: 218,
+      model: 'place-value',
+    });
+    const exchange = steps.find((step) => step.kind === 'exchange');
+    const subtractOnes = steps.find((step) => step.kind === 'subtract' && step.placeIndex === 2);
+
+    expect(exchange).toMatchObject({
+      kind: 'exchange',
+      values: [6, 2, 12],
+      resultValues: [null, null, null],
+    });
+    expect(subtractOnes).toMatchObject({
+      kind: 'subtract',
+      values: [6, 2, 12],
+      resultValues: [null, null, 4],
+      regroupedValues: [6, 2, 12],
+    });
+    expect(steps.at(-1)).toMatchObject({
+      kind: 'complete',
+      values: [4, 1, 4],
+      regroupedValues: [6, 2, 12],
+    });
+  });
+
   it('regroups across a zero before subtracting each place', () => {
     const steps = buildPlaceValueSimulationSteps({
       operation: 'subtraction',
@@ -46,6 +74,10 @@ describe('place-value simulation steps', () => {
     ]);
     expect(exchanges[0]).toMatchObject({ values: [6, 2, 10, 2] });
     expect(exchanges[1]).toMatchObject({ values: [6, 2, 9, 12] });
-    expect(steps.at(-1)).toMatchObject({ kind: 'complete', values: [3, 8, 4, 4] });
+    expect(steps.at(-1)).toMatchObject({
+      kind: 'complete',
+      values: [3, 8, 4, 4],
+      regroupedValues: [5, 12, 9, 12],
+    });
   });
 });

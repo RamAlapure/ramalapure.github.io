@@ -23,6 +23,14 @@ describe('grade-appropriate concept simulation steps', () => {
       expect(catalogs[language].ui['concepts.sim.numberLineAddComplete']).toContain('(=)');
       expect(catalogs[language].ui['concepts.sim.numberLineSubtractComplete']).toContain('(=)');
     }
+    for (const language of ['en', 'hi', 'mr'] as const) {
+      expect(catalogs[language].ui['concepts.sim.exchangeEquation']).toContain('{fromUnit}');
+      expect(catalogs[language].ui['concepts.sim.subtractExchange']).toContain('{sourceBefore}');
+      for (const place of ['ones', 'tens', 'hundreds', 'thousands', 'tenThousands']) {
+        expect(catalogs[language].ui[`concepts.unit.${place}`]).toBeTruthy();
+        expect(catalogs[language].ui[`concepts.unitPlural.${place}`]).toBeTruthy();
+      }
+    }
   });
 
   it('splits a two-digit number-line jump into tens and ones', () => {
