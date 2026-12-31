@@ -79,7 +79,13 @@ export function segmentCoverage(drawn: TracePoint[], segment: TracePoint[], path
   return covered / sampledGuide.length;
 }
 
+export const STROKE_DONE = 0.62;
+
 function guideCoverage(drawn: TracePoint[], path: TracePath): boolean {
+  // A missing stem or vowel mark can change which letter the child wrote.
+  if (path.id.startsWith('devanagari-')) {
+    return path.segments.every((segment) => segmentCoverage(drawn, segment, path) >= STROKE_DONE);
+  }
   const requiredRatio = path.multiStroke ? 0.52 : 0.68;
   return coverageRatio(drawn, path) >= requiredRatio;
 }

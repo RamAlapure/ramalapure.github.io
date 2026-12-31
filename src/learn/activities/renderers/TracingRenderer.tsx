@@ -10,6 +10,7 @@ import {
   coverageRatio,
   evaluateTrace,
   segmentCoverage,
+  STROKE_DONE,
 } from '../../tracing/evaluate';
 import { getTracePath } from '../../tracing/paths';
 import type { TracePath, TracePoint } from '../../tracing/types';
@@ -23,7 +24,6 @@ interface TracingRendererProps {
 }
 
 const MIN_CANVAS_SIZE = 280;
-const STROKE_DONE = 0.62;
 
 function toNormalized(clientX: number, clientY: number, canvas: HTMLCanvasElement): TracePoint {
   const rect = canvas.getBoundingClientRect();
