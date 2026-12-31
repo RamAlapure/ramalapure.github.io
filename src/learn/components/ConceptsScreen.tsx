@@ -9,6 +9,7 @@ import type { LearnLanguage } from '../i18n/types';
 import { AudioControls } from './AudioControls';
 import { ConceptMathSimulation } from './ConceptMathSimulation';
 import { MultiplicationSimulation } from './MultiplicationSimulation';
+import { MathModelSimulation } from './MathModelSimulation';
 
 type ConceptLessonActivity = Extract<Activity, { type: 'CONCEPT_LESSON' }>;
 
@@ -111,7 +112,12 @@ export function ConceptsScreen({
           <article className="learn-concept-lesson">
             <h2>{selectedLesson.content.title}</h2>
             <p>{selectedLesson.content.explanation}</p>
-            {selectedLesson.content.multiplicationSimulation ? (
+            {selectedLesson.content.mathModelSimulation ? (
+              <MathModelSimulation
+                key={selectedLesson.id}
+                config={selectedLesson.content.mathModelSimulation}
+              />
+            ) : selectedLesson.content.multiplicationSimulation ? (
               <MultiplicationSimulation
                 key={selectedLesson.id}
                 config={selectedLesson.content.multiplicationSimulation}
@@ -167,7 +173,9 @@ export function ConceptsScreen({
               onClick={() => openLesson(lesson)}
             >
               <span className="learn-card-emoji" aria-hidden="true">
-                {lesson.content.multiplicationSimulation
+                {lesson.content.mathModelSimulation
+                  ? '📊'
+                  : lesson.content.multiplicationSimulation
                   ? '✖️'
                   : lesson.content.simulation?.operation === 'addition'
                     ? '➕'
@@ -181,7 +189,7 @@ export function ConceptsScreen({
               <span className="learn-game-progress">
                 {viewedLessonIds.includes(lesson.id)
                   ? tUi('concepts.viewed')
-                  : lesson.content.simulation || lesson.content.multiplicationSimulation
+                  : lesson.content.simulation || lesson.content.multiplicationSimulation || lesson.content.mathModelSimulation
                     ? tUi('concepts.hasSimulation')
                     : tUi('concepts.readThrough')}
               </span>

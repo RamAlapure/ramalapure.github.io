@@ -71,6 +71,69 @@ function pushIfMissing(
   }
 }
 
+function validMathModelQuestion(value: unknown): boolean {
+  if (!isRecord(value) || typeof value.kind !== 'string') return false;
+  const isIntegerInRange = (candidate: unknown, min: number, max: number) =>
+    Number.isInteger(candidate) && Number(candidate) >= min && Number(candidate) <= max;
+  switch (value.kind) {
+    case 'division':
+      return isIntegerInRange(value.total, 2, 100) &&
+        isIntegerInRange(value.groups, 2, 12) &&
+        Number(value.groups) <= Number(value.total) &&
+        (value.ask === undefined || value.ask === 'quotient' || value.ask === 'remainder');
+    case 'fraction': {
+      const validFraction = (fraction: unknown) =>
+        isRecord(fraction) &&
+        isIntegerInRange(fraction.denominator, 2, 12) &&
+        isIntegerInRange(fraction.numerator, 1, Number(fraction.denominator));
+      return validFraction(value) &&
+        (value.compare === undefined || validFraction(value.compare));
+    }
+    case 'measurement':
+      return isIntegerInRange(value.amount, 0, 1000) &&
+        isIntegerInRange(value.maximum, 1, 1000) &&
+        Number(value.amount) <= Number(value.maximum) &&
+        ['cm', 'm', 'g', 'kg', 'ml', 'l'].includes(String(value.unit));
+    case 'area-perimeter':
+      return isIntegerInRange(value.rows, 1, 10) &&
+        isIntegerInRange(value.columns, 1, 10) &&
+        (value.focus === 'area' || value.focus === 'perimeter');
+    case 'data-graph':
+      return (value.display === undefined || value.display === 'picture' || value.display === 'bar') &&
+        Array.isArray(value.categories) &&
+        value.categories.length >= 2 &&
+        value.categories.length <= 6 &&
+        value.categories.every((category) =>
+          isRecord(category) &&
+          typeof category.labelKey === 'string' &&
+          isIntegerInRange(category.value, 0, 20) &&
+          (value.display !== 'picture' ||
+            (typeof category.symbol === 'string' && category.symbol.length > 0 && category.symbol.length <= 8)),
+        );
+    default:
+      return false;
+  }
+}
+
+function validateMathModelGraphLabels(
+  issues: ContentValidationIssue[],
+  path: string,
+  value: unknown,
+): void {
+  if (!isRecord(value) || value.kind !== 'data-graph' || !Array.isArray(value.categories)) return;
+  value.categories.forEach((category, index) => {
+    if (!isRecord(category) || typeof category.labelKey !== 'string') return;
+    for (const language of ['en', 'hi', 'mr'] as const) {
+      if (!getCatalog(language).ui[category.labelKey]) {
+        issues.push({
+          path: `${path}.categories[${index}].labelKey`,
+          message: `Missing ${language} UI translation for graph category: ${category.labelKey}`,
+        });
+      }
+    }
+  });
+}
+
 function validateAuthoring(
   definition: unknown,
   path: string,
@@ -268,6 +331,30 @@ function validateAuthoring(
     }
   }
 
+  if (definition.type === 'MULTIPLE_CHOICE') {
+    const scaffolds = [
+      definition.placeValueQuestion,
+      definition.multiplicationQuestion,
+      definition.mathModelQuestion,
+    ].filter((scaffold) => scaffold !== undefined);
+    if (scaffolds.length > 1) {
+      issues.push({
+        path,
+        message: 'A multiple-choice activity may use only one question scaffold.',
+      });
+    }
+    if (
+      definition.mathModelQuestion !== undefined &&
+      !validMathModelQuestion(definition.mathModelQuestion)
+    ) {
+      issues.push({
+        path: `${path}.mathModelQuestion`,
+        message: 'Math model question has an unsupported kind or values outside the supported learning range.',
+      });
+    }
+    validateMathModelGraphLabels(issues, `${path}.mathModelQuestion`, definition.mathModelQuestion);
+  }
+
   if (
     definition.type === 'DRAWING' &&
     (!Array.isArray(definition.palette) || definition.palette.length === 0 ||
@@ -389,6 +476,20 @@ function validateAuthoring(
           });
         }
       }
+      if (
+        definition.mathModelSimulation !== undefined &&
+        !validMathModelQuestion(definition.mathModelSimulation)
+      ) {
+        issues.push({
+          path: `${path}.mathModelSimulation`,
+          message: 'Math model simulation has an unsupported kind or values outside the supported learning range.',
+        });
+      }
+      validateMathModelGraphLabels(
+        issues,
+        `${path}.mathModelSimulation`,
+        definition.mathModelSimulation,
+      );
     }
   }
 

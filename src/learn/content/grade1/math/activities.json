@@ -2894,6 +2894,317 @@
       "totalCount": 99,
       "subtractCount": 58,
       "itemEmoji": "⭐"
+    },
+    {
+      "id": "grade1-division-sharing-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "division-equal-sharing",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "instructionKey": "division-model-instruction",
+      "titleKey": "division-model-title",
+      "explanationKey": "division-model-explanation",
+      "workedExampleKey": "division-model-example",
+      "worksheetId": "grade1-math-models",
+      "mathModelSimulation": {
+        "kind": "division",
+        "total": 12,
+        "groups": 3
+      }
+    },
+    {
+      "id": "grade1-division-sharing-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "division-equal-sharing",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "division-model-instruction",
+      "mathModelQuestion": {
+        "kind": "division",
+        "total": 8,
+        "groups": 2
+      },
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "5",
+          "label": "5"
+        }
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "grade1-division-sharing-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "division-equal-sharing",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "division-model-instruction",
+      "mathModelQuestion": {
+        "kind": "division",
+        "total": 12,
+        "groups": 3
+      },
+      "options": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        }
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "grade1-fractions-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "fractions-halves",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "instructionKey": "fraction-model-instruction",
+      "titleKey": "fraction-model-title",
+      "explanationKey": "fraction-model-explanation",
+      "workedExampleKey": "fraction-model-example",
+      "worksheetId": "grade1-math-models",
+      "mathModelSimulation": {
+        "kind": "fraction",
+        "numerator": 1,
+        "denominator": 4
+      }
+    },
+    {
+      "id": "grade1-fractions-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "fractions-halves",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "fraction-model-instruction",
+      "mathModelQuestion": {
+        "kind": "fraction",
+        "numerator": 1,
+        "denominator": 2
+      },
+      "options": [
+        {
+          "id": "1/2",
+          "label": "1/2"
+        },
+        {
+          "id": "1/3",
+          "label": "1/3"
+        },
+        {
+          "id": "1/4",
+          "label": "1/4"
+        }
+      ],
+      "answer": "1/2"
+    },
+    {
+      "id": "grade1-fractions-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "fractions-halves",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "fraction-model-instruction",
+      "mathModelQuestion": {
+        "kind": "fraction",
+        "numerator": 1,
+        "denominator": 4
+      },
+      "options": [
+        {
+          "id": "1/2",
+          "label": "1/2"
+        },
+        {
+          "id": "1/3",
+          "label": "1/3"
+        },
+        {
+          "id": "1/4",
+          "label": "1/4"
+        }
+      ],
+      "answer": "1/4"
+    },
+    {
+      "id": "grade1-data-graphs-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "data-picture-graphs",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "instructionKey": "data-graph-model-instruction",
+      "titleKey": "data-graph-model-title",
+      "explanationKey": "data-graph-model-explanation",
+      "workedExampleKey": "data-graph-model-example",
+      "worksheetId": "grade1-math-models",
+      "mathModelSimulation": {
+        "kind": "data-graph",
+        "display": "picture",
+        "categories": [
+          {
+            "labelKey": "mathModels.labels.apples",
+            "symbol": "🍎",
+            "value": 5
+          },
+          {
+            "labelKey": "mathModels.labels.bananas",
+            "symbol": "🍌",
+            "value": 3
+          },
+          {
+            "labelKey": "mathModels.labels.oranges",
+            "symbol": "🍊",
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "grade1-data-graphs-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "data-picture-graphs",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "data-graph-model-instruction",
+      "mathModelQuestion": {
+        "kind": "data-graph",
+        "display": "picture",
+        "categories": [
+          {
+            "labelKey": "mathModels.labels.apples",
+            "symbol": "🍎",
+            "value": 5
+          },
+          {
+            "labelKey": "mathModels.labels.bananas",
+            "symbol": "🍌",
+            "value": 3
+          },
+          {
+            "labelKey": "mathModels.labels.oranges",
+            "symbol": "🍊",
+            "value": 2
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        }
+      ],
+      "answer": "5"
+    },
+    {
+      "id": "grade1-data-graphs-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "data-picture-graphs",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "data-graph-model-instruction",
+      "mathModelQuestion": {
+        "kind": "data-graph",
+        "display": "picture",
+        "categories": [
+          {
+            "labelKey": "mathModels.labels.apples",
+            "symbol": "🍎",
+            "value": 5
+          },
+          {
+            "labelKey": "mathModels.labels.bananas",
+            "symbol": "🍌",
+            "value": 3
+          },
+          {
+            "labelKey": "mathModels.labels.oranges",
+            "symbol": "🍊",
+            "value": 2
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "grade1-multiplication-story-practice",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-equal-groups",
+      "ageGroup": "grade1",
+      "outcomeCode": "FS.N1.2",
+      "difficulty": 2,
+      "instructionKey": "grade1-multiplication-story",
+      "options": [
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        }
+      ],
+      "answer": "6",
+      "multiplicationQuestion": {
+        "groups": 2,
+        "itemsPerGroup": 3
+      }
     }
   ]
 }

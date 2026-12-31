@@ -7,6 +7,7 @@ import type {
   MultipleChoiceAuthoring,
 } from './types';
 import { serializeActivity } from './serialize';
+import { validateSubjectPack } from './validate';
 
 describe('compileActivity', () => {
   it('compiles counting activities with level metadata', () => {
@@ -113,6 +114,58 @@ describe('compileActivity', () => {
     }, 'grade2')).toThrow(/factors must be positive integers/);
   });
 
+  it('preserves a non-multiplication math model and rejects competing scaffolds', () => {
+    const definition: MultipleChoiceAuthoring = {
+      id: 'grade3-division-model-test',
+      type: 'MULTIPLE_CHOICE',
+      subjectId: 'math',
+      skill: 'division-remainders',
+      instructionKey: 'division-remainder-instruction',
+      instruction: 'How many objects are left over?',
+      options: [
+        { id: '0', label: '0' },
+        { id: '1', label: '1' },
+        { id: '2', label: '2' },
+      ],
+      answer: '1',
+      mathModelQuestion: { kind: 'division', total: 29, groups: 4, ask: 'remainder' },
+    };
+
+    const activity = compileActivity(definition, 'grade3');
+    expect(activity.type).toBe('MULTIPLE_CHOICE');
+    if (activity.type !== 'MULTIPLE_CHOICE') throw new Error('Expected multiple-choice activity.');
+    expect(activity.content.mathModelQuestion).toEqual(definition.mathModelQuestion);
+    expect(serializeActivity(activity)).toMatchObject({
+      mathModelQuestion: { kind: 'division', total: 29, groups: 4, ask: 'remainder' },
+    });
+
+    expect(() => compileActivity({
+      ...definition,
+      multiplicationQuestion: { groups: 2, itemsPerGroup: 3 },
+    }, 'grade3')).toThrow(/only one question scaffold/);
+  });
+
+  it('rejects math model metadata outside its supported learning range', () => {
+    const issues = validateSubjectPack({
+      ageGroup: 'grade3',
+      activities: [{
+        id: 'grade3-invalid-fraction-test',
+        type: 'MULTIPLE_CHOICE',
+        subjectId: 'math',
+        skill: 'division-remainders',
+        instructionKey: 'division-remainder-instruction',
+        options: [{ id: '1', label: '1' }, { id: '2', label: '2' }],
+        answer: '1',
+        mathModelQuestion: { kind: 'fraction', numerator: 5, denominator: 4 },
+      }],
+    }, 'grade3/math/activities.json', 'grade3');
+
+    expect(issues.some((issue) =>
+      issue.path.endsWith('.mathModelQuestion') &&
+      issue.message.includes('outside the supported learning range'),
+    )).toBe(true);
+  });
+
   it('serializes the typed multiplication concept simulation', () => {
     const definition: ConceptLessonAuthoring = {
       id: 'grade1-multiplication-lesson-test',
@@ -144,6 +197,31 @@ describe('compileActivity', () => {
         model: 'equal-groups',
         notation: 'multiplication',
       },
+    });
+
+  });
+
+  it('serializes the typed math model concept simulation', () => {
+    const definition: ConceptLessonAuthoring = {
+      id: 'grade2-measurement-lesson-test',
+      type: 'CONCEPT_LESSON',
+      subjectId: 'math',
+      skill: 'measurement-standard-units',
+      instructionKey: 'measurement-model-instruction',
+      instruction: 'Read the marked amount.',
+      titleKey: 'measurement-model-title',
+      title: 'Measure with standard units',
+      explanationKey: 'measurement-model-explanation',
+      explanation: 'Standard units help everyone measure in the same way.',
+      workedExampleKey: 'measurement-model-example',
+      workedExample: 'The ribbon is 25 cm long.',
+      mathModelSimulation: { kind: 'measurement', amount: 25, maximum: 100, unit: 'cm' },
+    };
+
+    const activity = compileActivity(definition, 'grade2');
+    expect(activity.type).toBe('CONCEPT_LESSON');
+    expect(serializeActivity(activity)).toMatchObject({
+      mathModelSimulation: { kind: 'measurement', amount: 25, maximum: 100, unit: 'cm' },
     });
   });
 

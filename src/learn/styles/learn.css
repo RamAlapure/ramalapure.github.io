@@ -806,6 +806,217 @@ html:not([data-theme]) .learn-language-select {
   overflow-x: auto;
 }
 
+.learn-math-model,
+.learn-math-model-simulation {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0.75rem 0;
+}
+
+.learn-math-division {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.learn-math-division-group,
+.learn-math-division-leftovers {
+  display: grid;
+  grid-template-columns: repeat(3, 0.7rem);
+  place-content: center;
+  gap: 0.3rem;
+  min-width: 3.2rem;
+  min-height: 3.2rem;
+  padding: 0.45rem;
+  border: 1px solid var(--learn-border);
+  border-radius: 0.75rem;
+  background: var(--learn-surface);
+}
+
+.learn-math-division-leftovers {
+  border-style: dashed;
+}
+
+.learn-math-division-group i,
+.learn-math-division-leftovers i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--learn-accent);
+}
+
+.learn-math-fractions {
+  justify-items: stretch;
+  max-width: 24rem;
+}
+
+.learn-math-fraction-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.learn-math-fraction-bar {
+  display: grid;
+  min-height: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--learn-border);
+  border-radius: 0.4rem;
+  background: var(--learn-surface);
+}
+
+.learn-math-fraction-bar i + i {
+  border-left: 1px solid var(--learn-border);
+}
+
+.learn-math-fraction-bar i.is-filled {
+  background: var(--learn-accent);
+}
+
+.learn-math-measurement {
+  max-width: 25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--learn-border);
+  border-radius: 0.75rem;
+  background: var(--learn-surface);
+}
+
+.learn-math-measurement-scale {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2rem;
+  border-bottom: 2px solid var(--learn-border);
+}
+
+.learn-math-measurement-scale i {
+  display: block;
+  width: 1px;
+  height: 0.6rem;
+  background: var(--learn-border);
+}
+
+.learn-math-measurement-scale > span {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  flex: 1;
+}
+
+.learn-math-measurement-scale small {
+  position: absolute;
+  top: 1.15rem;
+  left: 50%;
+  font-size: 0.7rem;
+  transform: translateX(-50%);
+}
+
+.learn-math-measurement-scale b {
+  position: absolute;
+  left: var(--measure-position);
+  bottom: -0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--learn-surface);
+  border-radius: 50%;
+  background: var(--learn-accent);
+  transform: translateX(-50%);
+}
+
+.learn-math-data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.learn-math-area-perimeter {
+  max-width: 25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--learn-border);
+  border-radius: 0.75rem;
+  background: var(--learn-surface);
+}
+
+.learn-math-area-grid {
+  display: grid;
+  width: min(100%, 20rem);
+  aspect-ratio: 1.5;
+  border-top: 1px solid var(--learn-border);
+  border-left: 1px solid var(--learn-border);
+}
+
+.learn-math-area-grid i {
+  border-right: 1px solid var(--learn-border);
+  border-bottom: 1px solid var(--learn-border);
+  background: var(--learn-accent-soft);
+}
+
+.learn-math-area-perimeter p {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.learn-math-data-graph {
+  max-width: 28rem;
+  padding: 0.75rem;
+}
+
+.learn-math-data-row {
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.learn-math-data-row > span:first-child {
+  flex: 0 0 6rem;
+}
+
+.learn-math-picture-symbols {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+.learn-math-picture-symbols i {
+  font-style: normal;
+}
+
+.learn-math-data-track {
+  flex: 1;
+  height: 1rem;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: var(--learn-surface);
+}
+
+.learn-math-data-track i {
+  display: block;
+  height: 100%;
+  background: var(--learn-accent);
+}
+
+.learn-math-model-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.learn-math-model-controls .learn-btn {
+  min-height: 2.5rem;
+}
+
 .learn-multiplication-groups {
   display: flex;
   flex-wrap: wrap;

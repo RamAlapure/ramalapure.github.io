@@ -30,6 +30,9 @@ import {
   GradeOneMultiplicationWorksheet,
   GradeOneNumberStrandWorksheet,
   GradeThreeMultiplicationWorksheet,
+  GradeOneMathModelsWorksheet,
+  GradeTwoMathModelsWorksheet,
+  GradeThreeMathModelsWorksheet,
   GradeThreeNumberWorksheet,
   GradeTwoMultiplicationWorksheet,
   GradeTwoNumberWorksheet,
@@ -39,6 +42,7 @@ import {
   SeniorKgRepeatedAdditionWorksheet,
   SeniorKgMakeTenWorksheet,
   SeniorKgNumberStrandWorksheet,
+  SeniorKgMathModelsWorksheet,
   SeniorKgSubtractionWorksheet,
 } from './pages/math-strands';
 import {
@@ -84,6 +88,10 @@ export const WORKSHEET_IDS = [
   'grade1-multiplication-groups',
   'grade2-multiplication-arrays',
   'grade3-multiplication-area',
+  'skg-math-models',
+  'grade1-math-models',
+  'grade2-math-models',
+  'grade3-math-models',
 ] as const;
 export type WorksheetId = (typeof WORKSHEET_IDS)[number];
 
@@ -403,6 +411,42 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     descriptionKey: 'worksheets.skgSubtraction.description',
     printTitle: 'Take away to 20',
     Renderer: SeniorKgSubtractionWorksheet,
+  },
+  {
+    id: 'skg-math-models',
+    level: 'skg',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.mathModels.skg.title',
+    descriptionKey: 'worksheets.mathModels.skg.description',
+    printTitle: 'Sharing and halves',
+    Renderer: SeniorKgMathModelsWorksheet,
+  },
+  {
+    id: 'grade1-math-models',
+    level: 'grade1',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.mathModels.grade1.title',
+    descriptionKey: 'worksheets.mathModels.grade1.description',
+    printTitle: 'Math models practice',
+    Renderer: GradeOneMathModelsWorksheet,
+  },
+  {
+    id: 'grade2-math-models',
+    level: 'grade2',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.mathModels.grade2.title',
+    descriptionKey: 'worksheets.mathModels.grade2.description',
+    printTitle: 'Math strands practice',
+    Renderer: GradeTwoMathModelsWorksheet,
+  },
+  {
+    id: 'grade3-math-models',
+    level: 'grade3',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.mathModels.grade3.title',
+    descriptionKey: 'worksheets.mathModels.grade3.description',
+    printTitle: 'Math strands practice',
+    Renderer: GradeThreeMathModelsWorksheet,
   },
 ];
 

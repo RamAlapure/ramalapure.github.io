@@ -29,6 +29,7 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         answer: correctId(activity.content.choices),
         placeValueQuestion: activity.content.placeValueQuestion,
         multiplicationQuestion: activity.content.multiplicationQuestion,
+        mathModelQuestion: activity.content.mathModelQuestion,
       };
     case 'IMAGE_CHOICE':
       return {
@@ -108,6 +109,7 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         worksheetId: activity.content.worksheetId,
         simulation: activity.content.simulation,
         multiplicationSimulation: activity.content.multiplicationSimulation,
+        mathModelSimulation: activity.content.mathModelSimulation,
       };
     case 'COLOR_SELECTION':
       return {

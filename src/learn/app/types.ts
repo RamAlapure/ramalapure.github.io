@@ -62,7 +62,26 @@ export interface MultipleChoiceContent {
   choices: Array<{ id: string; label: string; correct: boolean }>;
   placeValueQuestion?: PlaceValueQuestion;
   multiplicationQuestion?: MultiplicationQuestion;
+  mathModelQuestion?: MathModelQuestion;
 }
+
+export type MeasurementUnit = 'cm' | 'm' | 'g' | 'kg' | 'ml' | 'l';
+
+export type MathModelQuestion =
+  | { kind: 'division'; total: number; groups: number; ask?: 'quotient' | 'remainder' }
+  | {
+      kind: 'fraction';
+      numerator: number;
+      denominator: number;
+      compare?: { numerator: number; denominator: number };
+    }
+  | { kind: 'measurement'; amount: number; maximum: number; unit: MeasurementUnit }
+  | { kind: 'area-perimeter'; rows: number; columns: number; focus: 'area' | 'perimeter' }
+  | {
+      kind: 'data-graph';
+      display?: 'picture' | 'bar';
+      categories: Array<{ labelKey: string; value: number; symbol?: string }>;
+    };
 
 export interface MultiplicationQuestion {
   groups: number;
@@ -231,6 +250,7 @@ export interface ConceptLessonContent {
   worksheetId?: string;
   simulation?: PlaceValueSimulation;
   multiplicationSimulation?: MultiplicationSimulation;
+  mathModelSimulation?: MathModelQuestion;
 }
 
 export interface MultiplicationSimulation {

@@ -128,6 +128,39 @@ describe('activity renderer accessibility', () => {
     expect(independent).toContain('class="learn-choice');
   });
 
+  it('renders math models accessibly without printing the answer labels in practice', () => {
+    const activity: Extract<Activity, { type: 'MULTIPLE_CHOICE' }> = {
+      id: 'grade3-fraction-model-practice',
+      type: 'MULTIPLE_CHOICE',
+      subjectId: 'math',
+      skill: 'fractions-comparison',
+      ageGroup: 'grade3',
+      difficulty: 2,
+      instruction: 'Compare the shaded fractions.',
+      content: {
+        choices: [
+          { id: '3/4', label: '3/4', correct: true },
+          { id: '2/4', label: '2/4', correct: false },
+        ],
+        mathModelQuestion: {
+          kind: 'fraction',
+          numerator: 3,
+          denominator: 4,
+          compare: { numerator: 2, denominator: 4 },
+        },
+      },
+    };
+    const markup = renderWithLanguage(
+      createElement(MultipleChoiceRenderer, { activity, onComplete: () => {} }),
+      'hi',
+    );
+
+    expect(markup).toContain('role="group"');
+    expect(markup).toContain('रंगे हुए भागों वाली भिन्न पट्टियाँ');
+    expect(markup).not.toContain('3 में से 4 भाग');
+    expect(markup.match(/learn-math-fraction-bar/g)).toHaveLength(2);
+  });
+
   it('shows equal groups and an accessible translated label for multiplication questions', () => {
     const activity: Extract<Activity, { type: 'MULTIPLE_CHOICE' }> = {
       id: 'multiplication-groups-test',

@@ -5,6 +5,7 @@ import { useLearnI18n } from '../../context/LearnI18nContext';
 import { ActivityFeedback } from '../ActivityFeedback';
 import { completeWithFeedback } from '../complete-with-feedback';
 import { MultiplicationArrayVisual } from '../../components/MultiplicationArrayVisual';
+import { MathModelVisual } from '../../components/MathModelVisual';
 import {
   getPlaceValuePlaceForAnswer,
   getPlaceValueQuestionDetails,
@@ -27,6 +28,7 @@ export function MultipleChoiceRenderer({
     activity.skill.includes('letter-recognition');
   const placeValueQuestion = activity.content.placeValueQuestion;
   const multiplicationQuestion = activity.content.multiplicationQuestion;
+  const mathModelQuestion = activity.content.mathModelQuestion;
   const placeValueDetails = placeValueQuestion
     ? getPlaceValueQuestionDetails(placeValueQuestion)
     : undefined;
@@ -137,6 +139,7 @@ export function MultipleChoiceRenderer({
           }
         />
       ) : null}
+      {mathModelQuestion ? <MathModelVisual model={mathModelQuestion} showAnswerLabels={false} /> : null}
       {valueChoiceReady ? (
         <div className="learn-choices">
           {activity.content.choices.map((choice) => {

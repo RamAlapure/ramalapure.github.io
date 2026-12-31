@@ -13,6 +13,7 @@ import { useLearnAudio } from '../context/LearnAudioContext';
 import { useLearnI18n } from '../context/LearnI18nContext';
 import { AudioControls } from '../components/AudioControls';
 import { MultiplicationArrayVisual } from '../components/MultiplicationArrayVisual';
+import { MathModelVisual } from '../components/MathModelVisual';
 import { levelLabelKey, type LevelId } from '../curriculum/levels';
 import { ensureActivitiesLoaded, getActivities } from '../curriculum/activities';
 import type { LearnLanguage } from '../i18n/types';
@@ -967,6 +968,9 @@ function WorkedExample({ task, onContinue }: WorkedExampleProps) {
             }
           />
         ) : null}
+        {task.content.mathModelQuestion ? (
+          <MathModelVisual model={task.content.mathModelQuestion} />
+        ) : null}
         <p className="learn-choice is-correct">{answer.label}</p>
         <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
       </div>
@@ -1649,6 +1653,9 @@ function NumberChallengeInteraction({
                 : 'array'
           }
         />
+      ) : null}
+      {task.content.mathModelQuestion ? (
+        <MathModelVisual model={task.content.mathModelQuestion} showAnswerLabels={false} />
       ) : null}
       <div className="learn-choices" role="group" aria-label={tUi('games.math.choices')}>
         {task.content.choices.map((choice) => (

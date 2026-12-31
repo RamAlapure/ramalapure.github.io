@@ -570,6 +570,464 @@
         }
       ],
       "answer": "4265"
+    },
+    {
+      "id": "grade3-division-remainders-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "division-remainders",
+      "ageGroup": "grade3",
+      "instructionKey": "division-model-instruction",
+      "titleKey": "division-model-title",
+      "explanationKey": "division-model-explanation",
+      "workedExampleKey": "division-model-example",
+      "worksheetId": "grade3-math-models",
+      "mathModelSimulation": {
+        "kind": "division",
+        "total": 29,
+        "groups": 4
+      }
+    },
+    {
+      "id": "grade3-division-remainders-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "division-remainders",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "division-remainder-instruction",
+      "mathModelQuestion": {
+        "kind": "division",
+        "total": 29,
+        "groups": 4,
+        "ask": "remainder"
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "0"
+        },
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        }
+      ],
+      "answer": "1"
+    },
+    {
+      "id": "grade3-division-remainders-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "division-remainders",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "division-model-instruction",
+      "mathModelQuestion": {
+        "kind": "division",
+        "total": 42,
+        "groups": 6
+      },
+      "options": [
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "8",
+          "label": "8"
+        }
+      ],
+      "answer": "7"
+    },
+    {
+      "id": "grade3-fractions-comparison-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "fractions-comparison",
+      "ageGroup": "grade3",
+      "instructionKey": "fraction-model-instruction",
+      "titleKey": "fraction-model-title",
+      "explanationKey": "fraction-model-explanation",
+      "workedExampleKey": "fraction-model-example",
+      "worksheetId": "grade3-math-models",
+      "mathModelSimulation": {
+        "kind": "fraction",
+        "numerator": 3,
+        "denominator": 4,
+        "compare": {
+          "numerator": 2,
+          "denominator": 4
+        }
+      }
+    },
+    {
+      "id": "grade3-fractions-comparison-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "fractions-comparison",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "fraction-compare-instruction",
+      "mathModelQuestion": {
+        "kind": "fraction",
+        "numerator": 3,
+        "denominator": 4,
+        "compare": {
+          "numerator": 2,
+          "denominator": 4
+        }
+      },
+      "options": [
+        {
+          "id": "3/4",
+          "label": "3/4"
+        },
+        {
+          "id": "2/4",
+          "label": "2/4"
+        },
+        {
+          "id": "1/4",
+          "label": "1/4"
+        }
+      ],
+      "answer": "3/4"
+    },
+    {
+      "id": "grade3-fractions-comparison-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "fractions-comparison",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "fraction-compare-instruction",
+      "mathModelQuestion": {
+        "kind": "fraction",
+        "numerator": 2,
+        "denominator": 3,
+        "compare": {
+          "numerator": 1,
+          "denominator": 3
+        }
+      },
+      "options": [
+        {
+          "id": "2/3",
+          "label": "2/3"
+        },
+        {
+          "id": "1/3",
+          "label": "1/3"
+        },
+        {
+          "id": "1/2",
+          "label": "1/2"
+        }
+      ],
+      "answer": "2/3"
+    },
+    {
+      "id": "grade3-measurement-conversions-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "measurement-conversions",
+      "ageGroup": "grade3",
+      "instructionKey": "measurement-model-instruction",
+      "titleKey": "measurement-model-title",
+      "explanationKey": "measurement-model-explanation",
+      "workedExampleKey": "measurement-model-example",
+      "worksheetId": "grade3-math-models",
+      "mathModelSimulation": {
+        "kind": "measurement",
+        "amount": 1,
+        "maximum": 1,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "grade3-measurement-conversions-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "measurement-conversions",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "measurement-conversion-instruction",
+      "mathModelQuestion": {
+        "kind": "measurement",
+        "amount": 1,
+        "maximum": 1,
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "10",
+          "label": "10 cm"
+        },
+        {
+          "id": "100",
+          "label": "100 cm"
+        },
+        {
+          "id": "1000",
+          "label": "1000 cm"
+        }
+      ],
+      "answer": "100"
+    },
+    {
+      "id": "grade3-measurement-conversions-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "measurement-conversions",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "measurement-conversion-instruction",
+      "mathModelQuestion": {
+        "kind": "measurement",
+        "amount": 1,
+        "maximum": 1,
+        "unit": "kg"
+      },
+      "options": [
+        {
+          "id": "100",
+          "label": "100 g"
+        },
+        {
+          "id": "500",
+          "label": "500 g"
+        },
+        {
+          "id": "1000",
+          "label": "1000 g"
+        }
+      ],
+      "answer": "1000"
+    },
+    {
+      "id": "grade3-area-perimeter-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "area-perimeter",
+      "ageGroup": "grade3",
+      "instructionKey": "area-perimeter-model-instruction",
+      "titleKey": "area-perimeter-model-title",
+      "explanationKey": "area-perimeter-model-explanation",
+      "workedExampleKey": "area-perimeter-model-example",
+      "worksheetId": "grade3-math-models",
+      "mathModelSimulation": {
+        "kind": "area-perimeter",
+        "rows": 3,
+        "columns": 5,
+        "focus": "perimeter"
+      }
+    },
+    {
+      "id": "grade3-area-perimeter-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "area-perimeter",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "area-perimeter-model-instruction",
+      "mathModelQuestion": {
+        "kind": "area-perimeter",
+        "rows": 3,
+        "columns": 5,
+        "focus": "perimeter"
+      },
+      "options": [
+        {
+          "id": "15",
+          "label": "15"
+        },
+        {
+          "id": "16",
+          "label": "16"
+        },
+        {
+          "id": "18",
+          "label": "18"
+        }
+      ],
+      "answer": "16"
+    },
+    {
+      "id": "grade3-area-perimeter-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "area-perimeter",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "area-perimeter-model-instruction",
+      "mathModelQuestion": {
+        "kind": "area-perimeter",
+        "rows": 4,
+        "columns": 6,
+        "focus": "area"
+      },
+      "options": [
+        {
+          "id": "20",
+          "label": "20"
+        },
+        {
+          "id": "24",
+          "label": "24"
+        },
+        {
+          "id": "26",
+          "label": "26"
+        }
+      ],
+      "answer": "24"
+    },
+    {
+      "id": "grade3-data-graph-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "data-graph-interpretation",
+      "ageGroup": "grade3",
+      "instructionKey": "data-graph-model-instruction",
+      "titleKey": "data-graph-model-title",
+      "explanationKey": "data-graph-model-explanation",
+      "workedExampleKey": "data-graph-model-example",
+      "worksheetId": "grade3-math-models",
+      "mathModelSimulation": {
+        "kind": "data-graph",
+        "categories": [
+          {
+            "labelKey": "mathModels.labels.apples",
+            "value": 5
+          },
+          {
+            "labelKey": "mathModels.labels.bananas",
+            "value": 3
+          },
+          {
+            "labelKey": "mathModels.labels.oranges",
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "grade3-data-graph-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "data-graph-interpretation",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "data-graph-model-instruction",
+      "mathModelQuestion": {
+        "kind": "data-graph",
+        "categories": [
+          {
+            "labelKey": "mathModels.labels.apples",
+            "value": 5
+          },
+          {
+            "labelKey": "mathModels.labels.bananas",
+            "value": 3
+          },
+          {
+            "labelKey": "mathModels.labels.oranges",
+            "value": 2
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        }
+      ],
+      "answer": "5"
+    },
+    {
+      "id": "grade3-data-graph-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "data-graph-interpretation",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "data-graph-model-instruction",
+      "mathModelQuestion": {
+        "kind": "data-graph",
+        "categories": [
+          {
+            "labelKey": "mathModels.labels.apples",
+            "value": 5
+          },
+          {
+            "labelKey": "mathModels.labels.bananas",
+            "value": 3
+          },
+          {
+            "labelKey": "mathModels.labels.oranges",
+            "value": 2
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "grade3-multiplication-story-practice",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "ageGroup": "grade3",
+      "difficulty": 2,
+      "instructionKey": "grade3-multiplication-story",
+      "options": [
+        {
+          "id": "44",
+          "label": "44"
+        },
+        {
+          "id": "48",
+          "label": "48"
+        },
+        {
+          "id": "52",
+          "label": "52"
+        }
+      ],
+      "answer": "48",
+      "multiplicationQuestion": {
+        "groups": 12,
+        "itemsPerGroup": 4
+      }
     }
   ]
 }

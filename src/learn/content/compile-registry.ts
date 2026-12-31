@@ -63,8 +63,17 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.difficulty ?? 1,
       level,
     );
-    if (def.placeValueQuestion === undefined && def.multiplicationQuestion === undefined) return activity;
-    if (def.placeValueQuestion !== undefined && def.multiplicationQuestion !== undefined) {
+    if (
+      def.placeValueQuestion === undefined &&
+      def.multiplicationQuestion === undefined &&
+      def.mathModelQuestion === undefined
+    ) return activity;
+    const scaffoldCount = [
+      def.placeValueQuestion,
+      def.multiplicationQuestion,
+      def.mathModelQuestion,
+    ].filter((scaffold) => scaffold !== undefined).length;
+    if (scaffoldCount > 1) {
       throw new Error(`Activity "${def.id}": use only one question scaffold.`);
     }
     if (def.placeValueQuestion !== undefined) {
@@ -88,6 +97,7 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
         ...activity.content,
         ...(def.placeValueQuestion !== undefined ? { placeValueQuestion: def.placeValueQuestion } : {}),
         ...(def.multiplicationQuestion !== undefined ? { multiplicationQuestion: def.multiplicationQuestion } : {}),
+        ...(def.mathModelQuestion !== undefined ? { mathModelQuestion: def.mathModelQuestion } : {}),
       },
     };
   },
@@ -497,6 +507,7 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.difficulty ?? 1,
       level,
       def.multiplicationSimulation,
+      def.mathModelSimulation,
     );
   },
 };

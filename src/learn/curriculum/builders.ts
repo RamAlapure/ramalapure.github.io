@@ -570,6 +570,7 @@ export function conceptLesson(
   difficulty = 1,
   level: LevelId = 'nursery',
   multiplicationSimulation?: ConceptLessonContent['multiplicationSimulation'],
+  mathModelSimulation?: ConceptLessonContent['mathModelSimulation'],
 ): Activity {
   const content: ConceptLessonContent = {
     title,
@@ -581,6 +582,7 @@ export function conceptLesson(
     worksheetId,
     simulation,
     multiplicationSimulation,
+    mathModelSimulation,
   };
   return { ...base(id, subjectId, skill, instruction, difficulty, level), type: 'CONCEPT_LESSON', content };
 }

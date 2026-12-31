@@ -192,6 +192,64 @@ export function GradeThreeMultiplicationWorksheet(props: WorksheetDocumentProps)
   );
 }
 
+function MathModelsWorksheet({
+  props,
+  level,
+  prompts,
+}: {
+  props: WorksheetDocumentProps;
+  level: 'skg' | 'grade1' | 'grade2' | 'grade3';
+  prompts: readonly string[];
+}) {
+  return (
+    <PracticeSheet
+      {...props}
+      instructionKey={`mathModels.${level}Instruction`}
+      problems={prompts.map((prompt) => ({ prompt, showWork: true }))}
+    />
+  );
+}
+
+export function SeniorKgMathModelsWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MathModelsWorksheet
+      props={props}
+      level="skg"
+      prompts={['● ● | ● ●', '● ● ● | ● ● ●', '◯', '◯']}
+    />
+  );
+}
+
+export function GradeOneMathModelsWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MathModelsWorksheet
+      props={props}
+      level="grade1"
+      prompts={['8 ÷ 2 = ___', '12 ÷ 3 = ___', '1/2 → ___', '🍎 5 | 🍌 3 | 🍊 2 → ___']}
+    />
+  );
+}
+
+export function GradeTwoMathModelsWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MathModelsWorksheet
+      props={props}
+      level="grade2"
+      prompts={['24 ÷ 4 = ___', '35 ÷ 5 = ___', '3/4 → ___', '35 cm = ___ cm', '3 × 4 = ___ square units', '🍎 5 − 🍌 3 = ___']}
+    />
+  );
+}
+
+export function GradeThreeMathModelsWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MathModelsWorksheet
+      props={props}
+      level="grade3"
+      prompts={['29 ÷ 4 = ___ remainder ___', '42 ÷ 6 = ___', '3/4 ___ 2/4', '1 m = ___ cm', '5 × 3: area ___; perimeter ___', '🍎 5 − 🍌 3 = ___']}
+    />
+  );
+}
+
 function makeTenProblems(): WorksheetProblem[] {
   return [
     '8 + ___ = 10',

@@ -91,6 +91,32 @@
     "domain": "World Around Us"
   },
   {
+    "id": "area-perimeter",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "area-square-units",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
     "id": "beginning-sounds",
     "levels": [
       "jkg",
@@ -326,6 +352,84 @@
     "domain": "Phonics"
   },
   {
+    "id": "data-bar-graphs",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "data-graph-interpretation",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "data-picture-graphs",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "division-equal-sharing",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "division-facts",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "division-remainders",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
     "id": "emotions",
     "levels": [
       "nursery"
@@ -370,6 +474,19 @@
       "jkg"
     ],
     "introducedAt": "jkg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "equal-sharing",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
     "subjectId": "math",
     "allowedSubjectIds": [
       "math"
@@ -547,6 +664,46 @@
     ],
     "strand": "reasoning",
     "domain": "General"
+  },
+  {
+    "id": "fractions-comparison",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "fractions-halves",
+    "levels": [
+      "skg",
+      "grade1"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "fractions-unit",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
   },
   {
     "id": "grammar-basics",
@@ -838,6 +995,19 @@
     "domain": "Measurement"
   },
   {
+    "id": "measurement-conversions",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "reasoning",
+    "domain": "Measurement"
+  },
+  {
     "id": "measurement-length",
     "levels": [
       "skg",
@@ -847,6 +1017,19 @@
     "subjectId": "reasoning",
     "allowedSubjectIds": [
       "reasoning"
+    ],
+    "strand": "reasoning",
+    "domain": "Measurement"
+  },
+  {
+    "id": "measurement-standard-units",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
     ],
     "strand": "reasoning",
     "domain": "Measurement"
