@@ -371,6 +371,13 @@ html:not([data-theme]) .learn-language-select {
   text-align: center;
 }
 
+@media (max-width: 520px) {
+  .learn-trace-target {
+    padding-inline: 0.25rem;
+    font-size: clamp(2rem, 12vw, 3rem);
+  }
+}
+
 .learn-place-simulation-explanation {
   min-height: 3.25rem;
   margin: 0;
@@ -921,7 +928,7 @@ html:not([data-theme]) .learn-language-select {
 
 .learn-math-measurement-scale b {
   position: absolute;
-  left: var(--measure-position);
+  left: 0;
   bottom: -0.4rem;
   width: 0.75rem;
   height: 0.75rem;
@@ -4198,6 +4205,10 @@ button.learn-word-slot {
 }
 
 @media (max-width: 520px) {
+  .worksheet-document {
+    min-height: 0;
+  }
+
   .learn-worksheet-actions .learn-worksheet-action {
     flex: 1;
   }
@@ -4213,6 +4224,30 @@ button.learn-word-slot {
   .worksheet-sound-row span:not(.worksheet-write-line) {
     width: auto;
     max-width: none;
+  }
+
+  .worksheet-nursery-letter-document .worksheet-choice-row {
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(2.5rem, 3rem));
+    gap: 0.4rem;
+  }
+
+  .worksheet-nursery-letter-document .worksheet-choice-row span:not(.worksheet-write-line) {
+    min-height: 2.4rem;
+    padding: 0.2rem;
+    font-size: 1.05rem;
+  }
+
+  .worksheet-nursery-letter-document .worksheet-trace-list > div {
+    grid-template-columns: 1.5rem max-content minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .worksheet-nursery-letter-document .worksheet-trace-word {
+    font-size: 1.3rem;
+  }
+
+  .worksheet-nursery-letter-document .worksheet-trace-list .worksheet-write-line {
+    min-height: 1.25rem;
   }
 }
 
@@ -4260,6 +4295,12 @@ button.learn-word-slot {
   padding: 1.25rem;
   border: 2px solid #1c1f24;
   border-radius: 12px;
+}
+
+@media screen {
+  .worksheet-review-pack-item + .worksheet-review-pack-item {
+    margin-top: 1.5rem;
+  }
 }
 
 .worksheet-document-head {
@@ -4496,8 +4537,8 @@ button.learn-word-slot {
 .worksheet-art-grid,
 .worksheet-plant {
   display: grid;
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: auto;
   align-content: start;
   gap: 0.55rem;
 }
@@ -4717,8 +4758,8 @@ button.learn-word-slot {
   grid-template-columns: minmax(220px, 1fr) 1fr;
   gap: 2rem;
   align-items: stretch;
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: auto;
 }
 
 .worksheet-plant {
