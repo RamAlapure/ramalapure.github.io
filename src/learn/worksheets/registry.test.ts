@@ -112,6 +112,39 @@ describe('worksheet registry', () => {
     }
   });
 
+  it('prints multiplication practice with a model suited to each level', () => {
+    const expectations = [
+      ['nursery-group-counting', 4, 'worksheet-multiplication-groups'],
+      ['jkg-equal-groups', 4, 'worksheet-multiplication-groups'],
+      ['skg-repeated-addition', 6, 'worksheet-multiplication-groups'],
+      ['grade1-multiplication-groups', 6, 'worksheet-multiplication-groups'],
+      ['grade2-multiplication-arrays', 6, 'worksheet-multiplication-groups'],
+      ['grade3-multiplication-area', 6, 'worksheet-multiplication-model'],
+    ] as const;
+
+    for (const [id, problemCount, modelClass] of expectations) {
+      const worksheet = getWorksheet(id);
+      if (!worksheet) throw new Error(`Missing worksheet ${id}.`);
+      const markup = renderToStaticMarkup(createElement(worksheet.Renderer, {
+        documentTitle: 'Multiplication',
+        language: 'en',
+        classLabel: 'Grade',
+      }));
+      expect(markup.match(/<li/g)).toHaveLength(problemCount);
+      expect(markup).toContain(`class="${modelClass}"`);
+      expect(markup).not.toContain('worksheet.print.');
+    }
+
+    const grade3 = getWorksheet('grade3-multiplication-area')!;
+    const grade3Markup = renderToStaticMarkup(createElement(grade3.Renderer, {
+      documentTitle: 'Multiplication area model',
+      language: 'en',
+      classLabel: 'Grade 3',
+    }));
+    expect(grade3Markup).toContain('(20 × 4) + (3 × 4) = ___');
+    expect(grade3Markup.match(/class="worksheet-work-lines"/g)).toHaveLength(3);
+  });
+
   it('keeps Grade 1 sentence-copying practice compact with no extra answer line on the choice row', () => {
     const worksheet = getWorksheet('grade1-sentences');
     if (!worksheet) throw new Error('Missing Grade 1 sentence worksheet.');

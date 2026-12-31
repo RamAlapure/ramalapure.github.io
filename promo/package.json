@@ -1,0 +1,27 @@
+{
+  "name": "learning-playground-promo",
+  "private": true,
+  "scripts": {
+    "recorder:install": "set \"PLAYWRIGHT_BROWSERS_PATH=0\" && playwright install ffmpeg",
+    "recorder": "set \"PLAYWRIGHT_BROWSERS_PATH=0\" && node",
+    "studio": "remotion studio",
+    "capture": "node capture/capture.mjs",
+    "render": "remotion render PlaygroundOpening out/Learning-Playground-Opening.mp4 --concurrency=3 --crf=16 --image-format=png"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "6.0.2",
+    "@fontsource/fredoka": "6.0.1",
+    "@fontsource/nunito": "6.0.2",
+    "@remotion/captions": "4.0.553",
+    "@remotion/cli": "4.0.553",
+    "@remotion/fonts": "4.0.553",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.66.1",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553",
+    "typescript": "7.1.2"
+  }
+}

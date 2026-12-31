@@ -55,6 +55,7 @@ describe('short-game progression', () => {
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('shape-hunt');
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('finish-pattern');
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('number-challenge');
+    expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('multiplication-arrays');
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toContain('number-line');
     expect(SHORT_GAME_PRESETS.map((preset) => preset.id)).toEqual(expect.arrayContaining([
       'color-match',
@@ -85,10 +86,13 @@ describe('short-game progression', () => {
       'shape-hunt',
     ]);
     for (const level of levels.slice(1, 4)) {
-      expect(getAvailableShortGamePresets(level)).toHaveLength(7);
+      expect(getAvailableShortGamePresets(level)).toHaveLength(level === 'grade1' ? 8 : 7);
     }
     for (const level of levels.slice(4)) {
-      expect(getAvailableShortGamePresets(level).map((preset) => preset.id)).toEqual(['number-challenge']);
+      expect(getAvailableShortGamePresets(level).map((preset) => preset.id)).toEqual([
+        'number-challenge',
+        'multiplication-arrays',
+      ]);
       expect(getShortGameContentLevel(level)).toBe(level);
     }
 
@@ -129,6 +133,15 @@ describe('short-game progression', () => {
           expect(new Set(tasks.map((task) => task.source.id)).size).toBe(7);
           expect(tasks.every((task) => task.kind === 'number-line')).toBe(true);
           expect(tasks.every((task) => task.source.subjectId === 'numeracy')).toBe(true);
+        }
+        if (preset.id === 'multiplication-arrays') {
+          expect(new Set(tasks.map((task) => task.source.id)).size).toBe(7);
+          expect(tasks.every(
+            (task) =>
+              task.kind === 'math' &&
+              task.content.multiplicationQuestion !== undefined &&
+              task.source.subjectId === 'numeracy',
+          )).toBe(true);
         }
         if (['color-match', 'pair-match', 'animal-spotter', 'quantity-compare'].includes(preset.id)) {
           expect(new Set(tasks.map((task) => task.source.id)).size).toBe(7);

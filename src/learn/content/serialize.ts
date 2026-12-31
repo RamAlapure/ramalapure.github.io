@@ -28,6 +28,7 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         options: activity.content.choices.map((choice) => ({ id: choice.id, label: choice.label })),
         answer: correctId(activity.content.choices),
         placeValueQuestion: activity.content.placeValueQuestion,
+        multiplicationQuestion: activity.content.multiplicationQuestion,
       };
     case 'IMAGE_CHOICE':
       return {
@@ -106,6 +107,7 @@ export function serializeActivity(activity: Activity): ActivityAuthoring {
         workedExampleKey: activity.content.workedExampleKey,
         worksheetId: activity.content.worksheetId,
         simulation: activity.content.simulation,
+        multiplicationSimulation: activity.content.multiplicationSimulation,
       };
     case 'COLOR_SELECTION':
       return {

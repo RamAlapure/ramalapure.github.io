@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildNumberLineSteps, buildTenFrameSteps } from './ConceptMathSimulation';
+import { buildMultiplicationSimulationSteps } from './MultiplicationSimulation';
 import { getAllCatalogs } from '../i18n/catalog';
 
 describe('grade-appropriate concept simulation steps', () => {
@@ -54,5 +55,38 @@ describe('grade-appropriate concept simulation steps', () => {
       right: 5,
       model: 'ten-frame',
     })).toEqual(['start', 'exchange', 'subtract', 'complete']);
+  });
+
+  it('progresses multiplication from equal groups to arrays and partial products', () => {
+    expect(buildMultiplicationSimulationSteps({
+      leftFactor: 3,
+      rightFactor: 2,
+      model: 'equal-groups',
+      notation: 'groups',
+    })).toEqual(['groups', 'count']);
+    expect(buildMultiplicationSimulationSteps({
+      leftFactor: 3,
+      rightFactor: 2,
+      model: 'equal-groups',
+      notation: 'repeated-addition',
+    })).toEqual(['groups', 'repeated-addition']);
+    expect(buildMultiplicationSimulationSteps({
+      leftFactor: 3,
+      rightFactor: 4,
+      model: 'array',
+      notation: 'multiplication',
+    })).toEqual(['array', 'repeated-addition', 'equation']);
+    expect(buildMultiplicationSimulationSteps({
+      leftFactor: 23,
+      rightFactor: 4,
+      model: 'area-model',
+      notation: 'multiplication',
+    })).toEqual(['split', 'partial-products', 'combine']);
+
+    const catalogs = getAllCatalogs();
+    for (const language of ['en', 'hi', 'mr'] as const) {
+      expect(catalogs[language].ui['concepts.sim.multiplication.equation']).toContain('{leftFactor}');
+      expect(catalogs[language].ui['concepts.sim.multiplication.areaCombine']).toContain('{product}');
+    }
   });
 });

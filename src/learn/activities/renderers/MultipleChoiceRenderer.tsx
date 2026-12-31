@@ -4,6 +4,7 @@ import type { OnActivityComplete } from '../../progress/activity-completion';
 import { useLearnI18n } from '../../context/LearnI18nContext';
 import { ActivityFeedback } from '../ActivityFeedback';
 import { completeWithFeedback } from '../complete-with-feedback';
+import { MultiplicationArrayVisual } from '../../components/MultiplicationArrayVisual';
 import {
   getPlaceValuePlaceForAnswer,
   getPlaceValueQuestionDetails,
@@ -25,6 +26,7 @@ export function MultipleChoiceRenderer({
     (activity.subjectId === 'hindi' || activity.subjectId === 'marathi') &&
     activity.skill.includes('letter-recognition');
   const placeValueQuestion = activity.content.placeValueQuestion;
+  const multiplicationQuestion = activity.content.multiplicationQuestion;
   const placeValueDetails = placeValueQuestion
     ? getPlaceValueQuestionDetails(placeValueQuestion)
     : undefined;
@@ -121,6 +123,19 @@ export function MultipleChoiceRenderer({
             </button>
           ) : null}
         </section>
+      ) : null}
+      {multiplicationQuestion ? (
+        <MultiplicationArrayVisual
+          groups={multiplicationQuestion.groups}
+          itemsPerGroup={multiplicationQuestion.itemsPerGroup}
+          model={
+            activity.skill === 'multiplication-partial-products'
+              ? 'area-model'
+              : activity.skill === 'multiplication-equal-groups'
+                ? 'groups'
+                : 'array'
+          }
+        />
       ) : null}
       {valueChoiceReady ? (
         <div className="learn-choices">

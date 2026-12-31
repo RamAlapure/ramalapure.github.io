@@ -8,6 +8,7 @@ import { levelLabelKey, type LevelId } from '../curriculum/levels';
 import type { LearnLanguage } from '../i18n/types';
 import { AudioControls } from './AudioControls';
 import { ConceptMathSimulation } from './ConceptMathSimulation';
+import { MultiplicationSimulation } from './MultiplicationSimulation';
 
 type ConceptLessonActivity = Extract<Activity, { type: 'CONCEPT_LESSON' }>;
 
@@ -110,7 +111,12 @@ export function ConceptsScreen({
           <article className="learn-concept-lesson">
             <h2>{selectedLesson.content.title}</h2>
             <p>{selectedLesson.content.explanation}</p>
-            {selectedLesson.content.simulation ? (
+            {selectedLesson.content.multiplicationSimulation ? (
+              <MultiplicationSimulation
+                key={selectedLesson.id}
+                config={selectedLesson.content.multiplicationSimulation}
+              />
+            ) : selectedLesson.content.simulation ? (
               <ConceptMathSimulation
                 key={selectedLesson.id}
                 config={selectedLesson.content.simulation}
@@ -161,11 +167,13 @@ export function ConceptsScreen({
               onClick={() => openLesson(lesson)}
             >
               <span className="learn-card-emoji" aria-hidden="true">
-                {lesson.content.simulation?.operation === 'addition'
-                  ? '➕'
-                  : lesson.content.simulation?.operation === 'subtraction'
-                    ? '➖'
-                    : '🧩'}
+                {lesson.content.multiplicationSimulation
+                  ? '✖️'
+                  : lesson.content.simulation?.operation === 'addition'
+                    ? '➕'
+                    : lesson.content.simulation?.operation === 'subtraction'
+                      ? '➖'
+                      : '🧩'}
               </span>
               <span className="learn-card-label">{lesson.content.title}</span>
               <span className="learn-subtitle">{tSubject(lesson.subjectId)}</span>
@@ -173,7 +181,7 @@ export function ConceptsScreen({
               <span className="learn-game-progress">
                 {viewedLessonIds.includes(lesson.id)
                   ? tUi('concepts.viewed')
-                  : lesson.content.simulation
+                  : lesson.content.simulation || lesson.content.multiplicationSimulation
                     ? tUi('concepts.hasSimulation')
                     : tUi('concepts.readThrough')}
               </span>

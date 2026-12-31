@@ -3,6 +3,9 @@ import { WorksheetHeader, type WorksheetDocumentProps, worksheetText } from '../
 interface WorksheetProblem {
   prompt: string;
   showWork?: boolean;
+  groups?: number;
+  itemsPerGroup?: number;
+  areaModel?: boolean;
 }
 
 function PracticeSheet({
@@ -18,9 +21,16 @@ function PracticeSheet({
       <WorksheetHeader {...props} />
       <p className="worksheet-instruction">{worksheetText(props.language, instructionKey)}</p>
       <ol className="worksheet-math-problems">
-        {problems.map(({ prompt, showWork }) => (
+        {problems.map(({ prompt, showWork, groups, itemsPerGroup, areaModel }) => (
           <li key={prompt} className={showWork ? 'has-workspace' : undefined}>
             <span>{prompt}</span>
+            {groups !== undefined && itemsPerGroup !== undefined ? (
+              <MultiplicationWorksheetModel
+                groups={groups}
+                itemsPerGroup={itemsPerGroup}
+                areaModel={areaModel}
+              />
+            ) : null}
             {showWork ? (
               <span className="worksheet-work-lines" aria-hidden="true">
                 <span />
@@ -31,6 +41,154 @@ function PracticeSheet({
         ))}
       </ol>
     </article>
+  );
+}
+
+function MultiplicationWorksheetModel({
+  groups,
+  itemsPerGroup,
+  areaModel = false,
+}: {
+  groups: number;
+  itemsPerGroup: number;
+  areaModel?: boolean;
+}) {
+  if (areaModel) {
+    const tens = Math.floor(groups / 10) * 10;
+    const ones = groups % 10;
+    return (
+      <span className="worksheet-multiplication-model">
+        <span>{tens} × {itemsPerGroup}</span>
+        {ones > 0 ? <span>{ones} × {itemsPerGroup}</span> : null}
+      </span>
+    );
+  }
+  return (
+    <span className="worksheet-multiplication-groups" aria-hidden="true">
+      {Array.from({ length: groups }, (_, groupIndex) => (
+        <span className="worksheet-multiplication-group" key={groupIndex}>
+          {Array.from({ length: itemsPerGroup }, (_, itemIndex) => <i key={itemIndex} />)}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function multiplicationProblems(
+  language: WorksheetDocumentProps['language'],
+  stage: 'count' | 'repeated-addition' | 'multiplication' | 'array' | 'area',
+): WorksheetProblem[] {
+  const examplesByStage = {
+    count: [[2, 2], [3, 2], [2, 3], [3, 3]],
+    'repeated-addition': [[2, 3], [3, 2], [3, 3], [4, 2], [3, 4], [4, 3]],
+    multiplication: [[2, 3], [3, 4], [4, 2], [2, 5], [3, 3], [4, 3]],
+    array: [[3, 4], [4, 3], [2, 6], [5, 3], [4, 5], [7, 2]],
+    area: [[12, 3], [21, 4], [32, 3], [15, 5], [24, 4], [23, 4]],
+  } as const;
+  return examplesByStage[stage].map(([groups, itemsPerGroup], index) => {
+    const key =
+      stage === 'count'
+        ? 'multiplication.countPrompt'
+        : stage === 'repeated-addition'
+          ? 'multiplication.repeatedPrompt'
+          : stage === 'area'
+            ? 'multiplication.areaPrompt'
+            : 'multiplication.equationPrompt';
+    const expression = Array.from({ length: groups }, () => itemsPerGroup).join(' + ');
+    const tens = Math.floor(groups / 10) * 10;
+    const ones = groups % 10;
+    const prompt = worksheetText(language, key, {
+      groups,
+      each: itemsPerGroup,
+      expression,
+      tens,
+      ones,
+    });
+    return {
+      prompt,
+      groups,
+      itemsPerGroup,
+      showWork: stage === 'area' && index >= 3,
+      areaModel: stage === 'area',
+    };
+  });
+}
+
+function MultiplicationWorksheet({
+  props,
+  instructionKey,
+  stage,
+}: {
+  props: WorksheetDocumentProps;
+  instructionKey: string;
+  stage: 'count' | 'repeated-addition' | 'multiplication' | 'array' | 'area';
+}) {
+  return (
+    <PracticeSheet
+      {...props}
+      instructionKey={instructionKey}
+      problems={multiplicationProblems(props.language, stage)}
+    />
+  );
+}
+
+export function NurseryGroupCountingWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MultiplicationWorksheet
+      props={props}
+      instructionKey="multiplication.nurseryInstruction"
+      stage="count"
+    />
+  );
+}
+
+export function JuniorKgEqualGroupsWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MultiplicationWorksheet
+      props={props}
+      instructionKey="multiplication.jkgInstruction"
+      stage="count"
+    />
+  );
+}
+
+export function SeniorKgRepeatedAdditionWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MultiplicationWorksheet
+      props={props}
+      instructionKey="multiplication.skgInstruction"
+      stage="repeated-addition"
+    />
+  );
+}
+
+export function GradeOneMultiplicationWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MultiplicationWorksheet
+      props={props}
+      instructionKey="multiplication.grade1Instruction"
+      stage="multiplication"
+    />
+  );
+}
+
+export function GradeTwoMultiplicationWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MultiplicationWorksheet
+      props={props}
+      instructionKey="multiplication.grade2Instruction"
+      stage="array"
+    />
+  );
+}
+
+export function GradeThreeMultiplicationWorksheet(props: WorksheetDocumentProps) {
+  return (
+    <MultiplicationWorksheet
+      props={props}
+      instructionKey="multiplication.grade3Instruction"
+      stage="area"
+    />
   );
 }
 

@@ -18,6 +18,13 @@ export const SHORT_GAME_PRESETS = [
     revision: 1,
   },
   {
+    id: 'multiplication-arrays',
+    minLevel: 'grade1',
+    skill: null,
+    contentLanguage: 'selected',
+    revision: 1,
+  },
+  {
     id: 'number-line',
     minLevel: 'jkg',
     maxLevel: 'grade1',

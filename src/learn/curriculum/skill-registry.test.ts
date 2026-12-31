@@ -80,6 +80,17 @@ describe('skill registry', () => {
     ]);
   });
 
+  it('connects multiplication from early group counting through Grade 3 partial products', () => {
+    expect(getSkillRegistryEntry('group-counting')?.levels).toEqual(['nursery']);
+    expect(getSkillPrerequisites('jkg', 'equal-groups')).toEqual(['group-counting']);
+    expect(getSkillPrerequisites('skg', 'repeated-addition')).toEqual(['equal-groups']);
+    expect(getSkillPrerequisites('grade1', 'multiplication-equal-groups')).toEqual(['repeated-addition']);
+    expect(getSkillPrerequisites('grade2', 'multiplication-arrays')).toEqual(['multiplication-equal-groups']);
+    expect(getSkillPrerequisites('grade3', 'multiplication-partial-products')).toEqual(['multiplication-arrays']);
+    expect(validateActivitySkill('nursery', 'group-counting', 'numbers')).toBeNull();
+    expect(validateActivitySkill('grade3', 'multiplication-partial-products', 'math')).toBeNull();
+  });
+
   it('maps registry entries into level skill defs with domains', () => {
     const nurserySkills = getSkillsForLevel('nursery');
     const counting = nurserySkills.find((skill) => skill.id === 'count-objects');

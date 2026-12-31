@@ -2,6 +2,73 @@
   "ageGroup": "jkg",
   "activities": [
     {
+      "id": "jkg-equal-groups-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "equal-groups",
+      "ageGroup": "jkg",
+      "instructionKey": "jkg-equal-groups-instruction",
+      "titleKey": "jkg-equal-groups-title",
+      "explanationKey": "jkg-equal-groups-explanation",
+      "workedExampleKey": "jkg-equal-groups-example",
+      "worksheetId": "jkg-equal-groups",
+      "multiplicationSimulation": {
+        "leftFactor": 3,
+        "rightFactor": 2,
+        "model": "equal-groups",
+        "notation": "groups",
+        "itemEmoji": "⭐"
+      }
+    },
+    {
+      "id": "jkg-equal-groups-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "equal-groups",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 2, "itemsPerGroup": 3 },
+      "options": [{ "id": "5", "label": "5" }, { "id": "6", "label": "6" }, { "id": "7", "label": "7" }],
+      "answer": "6"
+    },
+    {
+      "id": "jkg-equal-groups-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "equal-groups",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 3, "itemsPerGroup": 2 },
+      "options": [{ "id": "5", "label": "5" }, { "id": "6", "label": "6" }, { "id": "8", "label": "8" }],
+      "answer": "6"
+    },
+    {
+      "id": "jkg-equal-groups-practice-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "equal-groups",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 4, "itemsPerGroup": 2 },
+      "options": [{ "id": "6", "label": "6" }, { "id": "8", "label": "8" }, { "id": "10", "label": "10" }],
+      "answer": "8"
+    },
+    {
+      "id": "jkg-equal-groups-practice-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "equal-groups",
+      "ageGroup": "jkg",
+      "difficulty": 1,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 2, "itemsPerGroup": 4 },
+      "options": [{ "id": "6", "label": "6" }, { "id": "8", "label": "8" }, { "id": "10", "label": "10" }],
+      "answer": "8"
+    },
+    {
       "id": "jkg-add-on-lesson",
       "type": "CONCEPT_LESSON",
       "subjectId": "math",

@@ -2,6 +2,61 @@
   "ageGroup": "nursery",
   "activities": [
     {
+      "id": "nursery-group-counting-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "numbers",
+      "skill": "group-counting",
+      "ageGroup": "nursery",
+      "instructionKey": "nursery-group-counting-instruction",
+      "titleKey": "nursery-group-counting-title",
+      "explanationKey": "nursery-group-counting-explanation",
+      "workedExampleKey": "nursery-group-counting-example",
+      "worksheetId": "nursery-group-counting",
+      "multiplicationSimulation": {
+        "leftFactor": 2,
+        "rightFactor": 2,
+        "model": "equal-groups",
+        "notation": "groups",
+        "itemEmoji": "🍎"
+      }
+    },
+    {
+      "id": "nursery-group-counting-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "group-counting",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 2, "itemsPerGroup": 2 },
+      "options": [{ "id": "3", "label": "3" }, { "id": "4", "label": "4" }, { "id": "5", "label": "5" }],
+      "answer": "4"
+    },
+    {
+      "id": "nursery-group-counting-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "group-counting",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 3, "itemsPerGroup": 2 },
+      "options": [{ "id": "5", "label": "5" }, { "id": "6", "label": "6" }, { "id": "7", "label": "7" }],
+      "answer": "6"
+    },
+    {
+      "id": "nursery-group-counting-practice-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "numbers",
+      "skill": "group-counting",
+      "ageGroup": "nursery",
+      "difficulty": 1,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 2, "itemsPerGroup": 3 },
+      "options": [{ "id": "4", "label": "4" }, { "id": "6", "label": "6" }, { "id": "8", "label": "8" }],
+      "answer": "6"
+    },
+    {
       "id": "nursery-join-groups-lesson",
       "type": "CONCEPT_LESSON",
       "subjectId": "numbers",

@@ -3,6 +3,112 @@
   "ageGroup": "grade3",
   "activities": [
     {
+      "id": "grade3-multiplication-partial-products-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "instructionKey": "grade3-multiplication-instruction",
+      "titleKey": "grade3-multiplication-title",
+      "explanationKey": "grade3-multiplication-explanation",
+      "workedExampleKey": "grade3-multiplication-example",
+      "worksheetId": "grade3-multiplication-area",
+      "multiplicationSimulation": {
+        "leftFactor": 23,
+        "rightFactor": 4,
+        "model": "area-model",
+        "notation": "multiplication",
+        "itemEmoji": "🟦"
+      }
+    },
+    {
+      "id": "grade3-multiplication-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 12, "itemsPerGroup": 3 },
+      "options": [{ "id": "33", "label": "33" }, { "id": "36", "label": "36" }, { "id": "39", "label": "39" }],
+      "answer": "36"
+    },
+    {
+      "id": "grade3-multiplication-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 21, "itemsPerGroup": 4 },
+      "options": [{ "id": "80", "label": "80" }, { "id": "84", "label": "84" }, { "id": "88", "label": "88" }],
+      "answer": "84"
+    },
+    {
+      "id": "grade3-multiplication-practice-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 32, "itemsPerGroup": 3 },
+      "options": [{ "id": "92", "label": "92" }, { "id": "96", "label": "96" }, { "id": "99", "label": "99" }],
+      "answer": "96"
+    },
+    {
+      "id": "grade3-multiplication-practice-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 15, "itemsPerGroup": 5 },
+      "options": [{ "id": "70", "label": "70" }, { "id": "75", "label": "75" }, { "id": "80", "label": "80" }],
+      "answer": "75"
+    },
+    {
+      "id": "grade3-multiplication-practice-5",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "difficulty": 3,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 24, "itemsPerGroup": 4 },
+      "options": [{ "id": "92", "label": "92" }, { "id": "96", "label": "96" }, { "id": "100", "label": "100" }],
+      "answer": "96"
+    },
+    {
+      "id": "grade3-multiplication-practice-6",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "difficulty": 3,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 31, "itemsPerGroup": 6 },
+      "options": [{ "id": "180", "label": "180" }, { "id": "186", "label": "186" }, { "id": "192", "label": "192" }],
+      "answer": "186"
+    },
+    {
+      "id": "grade3-multiplication-practice-7",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "difficulty": 3,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 42, "itemsPerGroup": 3 },
+      "options": [{ "id": "120", "label": "120" }, { "id": "126", "label": "126" }, { "id": "132", "label": "132" }],
+      "answer": "126"
+    },
+    {
+      "id": "grade3-multiplication-practice-8",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-partial-products",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 23, "itemsPerGroup": 4 },
+      "options": [{ "id": "88", "label": "88" }, { "id": "92", "label": "92" }, { "id": "96", "label": "96" }],
+      "answer": "92"
+    },
+    {
       "id": "grade3-place-value-lesson",
       "type": "CONCEPT_LESSON",
       "subjectId": "math",

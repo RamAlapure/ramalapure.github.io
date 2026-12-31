@@ -128,6 +128,64 @@ describe('activity renderer accessibility', () => {
     expect(independent).toContain('class="learn-choice');
   });
 
+  it('shows equal groups and an accessible translated label for multiplication questions', () => {
+    const activity: Extract<Activity, { type: 'MULTIPLE_CHOICE' }> = {
+      id: 'multiplication-groups-test',
+      type: 'MULTIPLE_CHOICE',
+      subjectId: 'math',
+      skill: 'multiplication-equal-groups',
+      ageGroup: 'grade1',
+      difficulty: 1,
+      instruction: 'Count the equal groups.',
+      content: {
+        choices: [
+          { id: '5', label: '5', correct: false },
+          { id: '6', label: '6', correct: true },
+          { id: '7', label: '7', correct: false },
+        ],
+        multiplicationQuestion: { groups: 3, itemsPerGroup: 2 },
+      },
+    };
+    const render = (language: 'en' | 'hi' | 'mr') =>
+      renderWithLanguage(
+        createElement(MultipleChoiceRenderer, { activity, onComplete: () => {} }),
+        language,
+      );
+
+    expect(render('en')).toContain('learn-multiplication-group');
+    expect(render('en')).toContain('aria-label="3 groups with 2 objects in each group."');
+    expect(render('hi')).toContain('aria-label="३ समूह, हर समूह में २ वस्तुएँ।"');
+    expect(render('mr')).toContain('aria-label="३ गट; प्रत्येक गटात २ वस्तू."');
+  });
+
+  it('keeps the area-model scaffold from revealing a multiplication practice answer', () => {
+    const activity: Extract<Activity, { type: 'MULTIPLE_CHOICE' }> = {
+      id: 'multiplication-area-test',
+      type: 'MULTIPLE_CHOICE',
+      subjectId: 'math',
+      skill: 'multiplication-partial-products',
+      ageGroup: 'grade3',
+      difficulty: 2,
+      instruction: 'Find the product.',
+      content: {
+        choices: [
+          { id: '88', label: '88', correct: false },
+          { id: '92', label: '92', correct: true },
+          { id: '96', label: '96', correct: false },
+        ],
+        multiplicationQuestion: { groups: 23, itemsPerGroup: 4 },
+      },
+    };
+    const markup = renderWithLanguage(
+      createElement(MultipleChoiceRenderer, { activity, onComplete: () => {} }),
+    );
+    const scaffold = markup.match(/class="learn-multiplication-question-area"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+
+    expect(scaffold).toContain('20 × 4');
+    expect(scaffold).toContain('3 × 4');
+    expect(scaffold).not.toContain('92');
+  });
+
   it('exposes an equation description in the selected language', () => {
     const activity: Extract<Activity, { type: 'ADDITION' }> = {
       id: 'addition-subtraction-test',

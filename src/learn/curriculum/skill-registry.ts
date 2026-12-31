@@ -87,6 +87,11 @@ const GLOBAL_SKILL_PREREQUISITES: Record<string, string[]> = {
   'story-comprehension': ['word-picture-match'],
   // JKG — numeracy
   'count-objects-20': ['count-objects'],
+  'equal-groups': ['group-counting'],
+  'repeated-addition': ['equal-groups'],
+  'multiplication-equal-groups': ['repeated-addition'],
+  'multiplication-arrays': ['multiplication-equal-groups'],
+  'multiplication-partial-products': ['multiplication-arrays'],
   'number-sequence-20': ['count-objects-20'],
   'number-between-20': ['number-sequence-20'],
   'number-line-20': ['number-sequence-20'],

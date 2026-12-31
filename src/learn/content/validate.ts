@@ -350,6 +350,46 @@ function validateAuthoring(
         }
       }
     }
+    const multiplicationSimulation: unknown = definition.multiplicationSimulation;
+    if (multiplicationSimulation !== undefined) {
+      if (!isRecord(multiplicationSimulation)) {
+        issues.push({
+          path: `${path}.multiplicationSimulation`,
+          message: 'Multiplication simulation must describe two factors and an approved model.',
+        });
+      } else {
+        const { leftFactor, rightFactor, model, notation, itemEmoji } = multiplicationSimulation;
+        const validFactors =
+          Number.isInteger(leftFactor) &&
+          Number.isInteger(rightFactor) &&
+          Number(leftFactor) > 0 &&
+          Number(rightFactor) > 0;
+        const validModel =
+          (model === 'equal-groups' &&
+            Number(leftFactor) <= 5 &&
+            Number(rightFactor) <= 5 &&
+            ['groups', 'repeated-addition', 'multiplication'].includes(String(notation))) ||
+          (model === 'array' &&
+            Number(leftFactor) <= 10 &&
+            Number(rightFactor) <= 10 &&
+            notation === 'multiplication') ||
+          (model === 'area-model' &&
+            Number(leftFactor) >= 10 &&
+            Number(leftFactor) <= 99 &&
+            Number(rightFactor) <= 9 &&
+            notation === 'multiplication');
+        if (
+          !validFactors ||
+          !validModel ||
+          (itemEmoji !== undefined && (typeof itemEmoji !== 'string' || itemEmoji.length > 8))
+        ) {
+          issues.push({
+            path: `${path}.multiplicationSimulation`,
+            message: 'Multiplication simulation factors or model are outside the supported learning range.',
+          });
+        }
+      }
+    }
   }
 
   if (

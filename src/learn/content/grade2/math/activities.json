@@ -3,6 +3,112 @@
   "ageGroup": "grade2",
   "activities": [
     {
+      "id": "grade2-multiplication-arrays-lesson",
+      "type": "CONCEPT_LESSON",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "instructionKey": "grade2-multiplication-instruction",
+      "titleKey": "grade2-multiplication-title",
+      "explanationKey": "grade2-multiplication-explanation",
+      "workedExampleKey": "grade2-multiplication-example",
+      "worksheetId": "grade2-multiplication-arrays",
+      "multiplicationSimulation": {
+        "leftFactor": 3,
+        "rightFactor": 4,
+        "model": "array",
+        "notation": "multiplication",
+        "itemEmoji": "🔵"
+      }
+    },
+    {
+      "id": "grade2-multiplication-practice-1",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 3, "itemsPerGroup": 4 },
+      "options": [{ "id": "11", "label": "11" }, { "id": "12", "label": "12" }, { "id": "13", "label": "13" }],
+      "answer": "12"
+    },
+    {
+      "id": "grade2-multiplication-practice-2",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 4, "itemsPerGroup": 3 },
+      "options": [{ "id": "10", "label": "10" }, { "id": "12", "label": "12" }, { "id": "14", "label": "14" }],
+      "answer": "12"
+    },
+    {
+      "id": "grade2-multiplication-practice-3",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 2, "itemsPerGroup": 6 },
+      "options": [{ "id": "10", "label": "10" }, { "id": "12", "label": "12" }, { "id": "14", "label": "14" }],
+      "answer": "12"
+    },
+    {
+      "id": "grade2-multiplication-practice-4",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 5, "itemsPerGroup": 3 },
+      "options": [{ "id": "12", "label": "12" }, { "id": "15", "label": "15" }, { "id": "18", "label": "18" }],
+      "answer": "15"
+    },
+    {
+      "id": "grade2-multiplication-practice-5",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 4, "itemsPerGroup": 5 },
+      "options": [{ "id": "18", "label": "18" }, { "id": "20", "label": "20" }, { "id": "22", "label": "22" }],
+      "answer": "20"
+    },
+    {
+      "id": "grade2-multiplication-practice-6",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 6, "itemsPerGroup": 3 },
+      "options": [{ "id": "16", "label": "16" }, { "id": "18", "label": "18" }, { "id": "20", "label": "20" }],
+      "answer": "18"
+    },
+    {
+      "id": "grade2-multiplication-practice-7",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "difficulty": 2,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 7, "itemsPerGroup": 2 },
+      "options": [{ "id": "12", "label": "12" }, { "id": "14", "label": "14" }, { "id": "16", "label": "16" }],
+      "answer": "14"
+    },
+    {
+      "id": "grade2-multiplication-practice-8",
+      "type": "MULTIPLE_CHOICE",
+      "subjectId": "math",
+      "skill": "multiplication-arrays",
+      "difficulty": 3,
+      "instructionKey": "multiplication-practice-instruction",
+      "multiplicationQuestion": { "groups": 8, "itemsPerGroup": 4 },
+      "options": [{ "id": "30", "label": "30" }, { "id": "32", "label": "32" }, { "id": "34", "label": "34" }],
+      "answer": "32"
+    },
+    {
       "id": "grade2-place-value-lesson",
       "type": "CONCEPT_LESSON",
       "subjectId": "math",

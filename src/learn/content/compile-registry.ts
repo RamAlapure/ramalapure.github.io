@@ -32,6 +32,7 @@ import {
 } from '../curriculum/builders';
 import type { ActivityAuthoring } from './types';
 import { getPlaceValueQuestionDetails } from '../activities/place-value-question';
+import { getMultiplicationQuestionProduct } from '../activities/multiplication-question';
 
 function assertAnswerInOptions(
   answer: string,
@@ -62,19 +63,32 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.difficulty ?? 1,
       level,
     );
-    if (!def.placeValueQuestion) return activity;
-    const details = getPlaceValueQuestionDetails(def.placeValueQuestion);
-    if (def.answer !== String(details.value)) {
-      throw new Error(
-        `Activity "${def.id}": place-value answer must be ${details.value}.`,
-      );
+    if (def.placeValueQuestion === undefined && def.multiplicationQuestion === undefined) return activity;
+    if (def.placeValueQuestion !== undefined && def.multiplicationQuestion !== undefined) {
+      throw new Error(`Activity "${def.id}": use only one question scaffold.`);
+    }
+    if (def.placeValueQuestion !== undefined) {
+      const details = getPlaceValueQuestionDetails(def.placeValueQuestion);
+      if (def.answer !== String(details.value)) {
+        throw new Error(`Activity "${def.id}": place-value answer must be ${details.value}.`);
+      }
+    }
+    if (def.multiplicationQuestion !== undefined) {
+      const product = getMultiplicationQuestionProduct(def.multiplicationQuestion);
+      if (def.answer !== String(product)) {
+        throw new Error(`Activity "${def.id}": multiplication answer must be ${product}.`);
+      }
     }
     if (activity.type !== 'MULTIPLE_CHOICE') {
       throw new Error(`Activity "${def.id}": multiple-choice compiler returned an invalid activity.`);
     }
     return {
       ...activity,
-      content: { ...activity.content, placeValueQuestion: def.placeValueQuestion },
+      content: {
+        ...activity.content,
+        ...(def.placeValueQuestion !== undefined ? { placeValueQuestion: def.placeValueQuestion } : {}),
+        ...(def.multiplicationQuestion !== undefined ? { multiplicationQuestion: def.multiplicationQuestion } : {}),
+      },
     };
   },
   IMAGE_CHOICE(definition, level) {
@@ -482,6 +496,7 @@ export const compileHandlers: Record<ActivityAuthoring['type'], CompileHandler> 
       def.simulation,
       def.difficulty ?? 1,
       level,
+      def.multiplicationSimulation,
     );
   },
 };

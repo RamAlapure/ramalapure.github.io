@@ -27,10 +27,16 @@ import {
 } from './pages/skg';
 import {
   GradeOneMakeTenWorksheet,
+  GradeOneMultiplicationWorksheet,
   GradeOneNumberStrandWorksheet,
+  GradeThreeMultiplicationWorksheet,
   GradeThreeNumberWorksheet,
+  GradeTwoMultiplicationWorksheet,
   GradeTwoNumberWorksheet,
+  JuniorKgEqualGroupsWorksheet,
   JuniorKgNumberTo20Worksheet,
+  NurseryGroupCountingWorksheet,
+  SeniorKgRepeatedAdditionWorksheet,
   SeniorKgMakeTenWorksheet,
   SeniorKgNumberStrandWorksheet,
   SeniorKgSubtractionWorksheet,
@@ -46,11 +52,13 @@ import {
 export const WORKSHEET_IDS = [
   'nursery-letters',
   'nursery-count',
+  'nursery-group-counting',
   'nursery-yellow',
   'nursery-hindi',
   'nursery-marathi',
   'jkg-sounds',
   'jkg-numbers',
+  'jkg-equal-groups',
   'jkg-animals',
   'jkg-hindi',
   'jkg-marathi',
@@ -71,7 +79,11 @@ export const WORKSHEET_IDS = [
   'skg-subtraction',
   'jkg-number-to-20',
   'skg-number-strand',
+  'skg-repeated-addition',
   'grade1-number-strand',
+  'grade1-multiplication-groups',
+  'grade2-multiplication-arrays',
+  'grade3-multiplication-area',
 ] as const;
 export type WorksheetId = (typeof WORKSHEET_IDS)[number];
 
@@ -103,6 +115,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     descriptionKey: 'worksheets.nurseryCount.description',
     printTitle: 'Count 1 to 5',
     Renderer: NurseryCountWorksheet,
+  },
+  {
+    id: 'nursery-group-counting',
+    level: 'nursery',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.multiplicationNursery.title',
+    descriptionKey: 'worksheets.multiplicationNursery.description',
+    printTitle: 'Count equal groups',
+    Renderer: NurseryGroupCountingWorksheet,
   },
   {
     id: 'nursery-yellow',
@@ -148,6 +169,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     descriptionKey: 'worksheets.jkgNumbers.description',
     printTitle: 'Numbers 1 to 10',
     Renderer: JuniorKgNumbersWorksheet,
+  },
+  {
+    id: 'jkg-equal-groups',
+    level: 'jkg',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.multiplicationJkg.title',
+    descriptionKey: 'worksheets.multiplicationJkg.description',
+    printTitle: 'Equal groups',
+    Renderer: JuniorKgEqualGroupsWorksheet,
   },
   {
     id: 'jkg-number-to-20',
@@ -213,6 +243,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     Renderer: SeniorKgNumberStrandWorksheet,
   },
   {
+    id: 'skg-repeated-addition',
+    level: 'skg',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.multiplicationSkg.title',
+    descriptionKey: 'worksheets.multiplicationSkg.description',
+    printTitle: 'Repeated addition',
+    Renderer: SeniorKgRepeatedAdditionWorksheet,
+  },
+  {
     id: 'skg-living',
     level: 'skg',
     subjectId: 'evs',
@@ -256,6 +295,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     descriptionKey: 'worksheets.grade1Maths.description',
     printTitle: 'Math Facts to 20',
     Renderer: GradeOneMathWorksheet,
+  },
+  {
+    id: 'grade1-multiplication-groups',
+    level: 'grade1',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.multiplicationGrade1.title',
+    descriptionKey: 'worksheets.multiplicationGrade1.description',
+    printTitle: 'Multiplication with equal groups',
+    Renderer: GradeOneMultiplicationWorksheet,
   },
   {
     id: 'grade1-number-strand',
@@ -321,6 +369,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     Renderer: GradeTwoNumberWorksheet,
   },
   {
+    id: 'grade2-multiplication-arrays',
+    level: 'grade2',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.multiplicationGrade2.title',
+    descriptionKey: 'worksheets.multiplicationGrade2.description',
+    printTitle: 'Multiplication arrays',
+    Renderer: GradeTwoMultiplicationWorksheet,
+  },
+  {
     id: 'grade3-number-strand',
     level: 'grade3',
     subjectId: 'numeracy',
@@ -328,6 +385,15 @@ export const WORKSHEETS: readonly WorksheetDefinition[] = [
     descriptionKey: 'worksheets.grade3NumberStrand.description',
     printTitle: 'Numbers to 10,000',
     Renderer: GradeThreeNumberWorksheet,
+  },
+  {
+    id: 'grade3-multiplication-area',
+    level: 'grade3',
+    subjectId: 'numeracy',
+    titleKey: 'worksheets.multiplicationGrade3.title',
+    descriptionKey: 'worksheets.multiplicationGrade3.description',
+    printTitle: 'Multiplication area model',
+    Renderer: GradeThreeMultiplicationWorksheet,
   },
   {
     id: 'skg-subtraction',

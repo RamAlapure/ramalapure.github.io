@@ -61,6 +61,12 @@ export interface ActivityBase {
 export interface MultipleChoiceContent {
   choices: Array<{ id: string; label: string; correct: boolean }>;
   placeValueQuestion?: PlaceValueQuestion;
+  multiplicationQuestion?: MultiplicationQuestion;
+}
+
+export interface MultiplicationQuestion {
+  groups: number;
+  itemsPerGroup: number;
 }
 
 export type PlaceValuePlace = 'ones' | 'tens' | 'hundreds' | 'thousands';
@@ -224,6 +230,15 @@ export interface ConceptLessonContent {
   workedExampleKey: string;
   worksheetId?: string;
   simulation?: PlaceValueSimulation;
+  multiplicationSimulation?: MultiplicationSimulation;
+}
+
+export interface MultiplicationSimulation {
+  leftFactor: number;
+  rightFactor: number;
+  model: 'equal-groups' | 'array' | 'area-model';
+  notation: 'groups' | 'repeated-addition' | 'multiplication';
+  itemEmoji?: string;
 }
 
 export interface PlaceValueSimulation {

@@ -365,6 +365,19 @@
     "domain": "EVS"
   },
   {
+    "id": "equal-groups",
+    "levels": [
+      "jkg"
+    ],
+    "introducedAt": "jkg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
     "id": "evs-cleanliness",
     "levels": [
       "nursery"
@@ -547,6 +560,19 @@
     ],
     "strand": "literacy",
     "domain": "Literacy"
+  },
+  {
+    "id": "group-counting",
+    "levels": [
+      "nursery"
+    ],
+    "introducedAt": "nursery",
+    "subjectId": "numbers",
+    "allowedSubjectIds": [
+      "numbers"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
   },
   {
     "id": "hindi-letter-recognition",
@@ -939,6 +965,45 @@
     "domain": "Physical Development"
   },
   {
+    "id": "multiplication-arrays",
+    "levels": [
+      "grade2"
+    ],
+    "introducedAt": "grade2",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "multiplication-equal-groups",
+    "levels": [
+      "grade1"
+    ],
+    "introducedAt": "grade1",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
+    "id": "multiplication-partial-products",
+    "levels": [
+      "grade3"
+    ],
+    "introducedAt": "grade3",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
+  },
+  {
     "id": "music-rhythm",
     "levels": [
       "nursery",
@@ -1274,6 +1339,19 @@
     ],
     "strand": "reasoning",
     "domain": "General"
+  },
+  {
+    "id": "repeated-addition",
+    "levels": [
+      "skg"
+    ],
+    "introducedAt": "skg",
+    "subjectId": "math",
+    "allowedSubjectIds": [
+      "math"
+    ],
+    "strand": "number",
+    "domain": "Number Sense"
   },
   {
     "id": "rhyming-words",

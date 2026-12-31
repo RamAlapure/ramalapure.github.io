@@ -12,6 +12,7 @@ import type {
 import { useLearnAudio } from '../context/LearnAudioContext';
 import { useLearnI18n } from '../context/LearnI18nContext';
 import { AudioControls } from '../components/AudioControls';
+import { MultiplicationArrayVisual } from '../components/MultiplicationArrayVisual';
 import { levelLabelKey, type LevelId } from '../curriculum/levels';
 import { ensureActivitiesLoaded, getActivities } from '../curriculum/activities';
 import type { LearnLanguage } from '../i18n/types';
@@ -117,6 +118,7 @@ type GameTask =
 const GAME_EMOJI: Record<ShortGameId, string> = {
   'pack-order': '🧺',
   'number-challenge': '🔢',
+  'multiplication-arrays': '✖️',
   'number-line': '➖',
   'color-match': '🎨',
   'pair-match': '🧩',
@@ -205,6 +207,30 @@ export function buildGameTasks(
       preset.skill ?? source.skill,
     );
   const variantFor = (sourceId: string) => `level-${level}-${sourceId}`;
+
+  if (gameId === 'multiplication-arrays') {
+    const sources = activities
+      .filter(
+        (activity): activity is Activity & { type: 'MULTIPLE_CHOICE' } =>
+          activity.type === 'MULTIPLE_CHOICE' &&
+          activity.subjectId === 'numeracy' &&
+          activity.content.multiplicationQuestion !== undefined,
+      )
+      .sort((left, right) => left.id.localeCompare(right.id));
+    const selectedSources = selectGameRoundSources(gameId, level, sources, results);
+    const challengeTask = (
+      source: Activity & { type: 'MULTIPLE_CHOICE' },
+      stage: GameStage,
+    ): NumberChallengeTask => ({
+      ...makeGameTask(source, stage, variantFor(source.id)),
+      kind: 'math',
+      source,
+      content: source.content,
+    });
+    return selectedSources.map((source, index) =>
+      challengeTask(source, index === 0 ? 'worked' : index === 1 ? 'practice' : 'fresh'),
+    );
+  }
 
   if (gameId === 'number-challenge') {
     const sourceGroups = new Map<string, Array<Activity & { type: 'MULTIPLE_CHOICE' }>>();
@@ -928,6 +954,19 @@ function WorkedExample({ task, onContinue }: WorkedExampleProps) {
     return (
       <div className="learn-game-example">
         <p>{tUi('games.math.worked')}</p>
+        {task.content.multiplicationQuestion ? (
+          <MultiplicationArrayVisual
+            groups={task.content.multiplicationQuestion.groups}
+            itemsPerGroup={task.content.multiplicationQuestion.itemsPerGroup}
+            model={
+              task.source.skill === 'multiplication-partial-products'
+                ? 'area-model'
+                : task.source.skill === 'multiplication-equal-groups'
+                  ? 'groups'
+                  : 'array'
+            }
+          />
+        ) : null}
         <p className="learn-choice is-correct">{answer.label}</p>
         <button type="button" className="learn-btn" onClick={onContinue}>{tUi('games.continue')}</button>
       </div>
@@ -1598,6 +1637,19 @@ function NumberChallengeInteraction({
 
   return (
     <div className="learn-game-interaction">
+      {task.content.multiplicationQuestion ? (
+        <MultiplicationArrayVisual
+          groups={task.content.multiplicationQuestion.groups}
+          itemsPerGroup={task.content.multiplicationQuestion.itemsPerGroup}
+          model={
+            task.source.skill === 'multiplication-partial-products'
+              ? 'area-model'
+              : task.source.skill === 'multiplication-equal-groups'
+                ? 'groups'
+                : 'array'
+          }
+        />
+      ) : null}
       <div className="learn-choices" role="group" aria-label={tUi('games.math.choices')}>
         {task.content.choices.map((choice) => (
           <button

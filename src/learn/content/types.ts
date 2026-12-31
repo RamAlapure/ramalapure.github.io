@@ -2,6 +2,8 @@ import type {
   ActivityType,
   ImageChoiceLayout,
   MathMode,
+  MultiplicationQuestion,
+  MultiplicationSimulation,
   PlaceValueMode,
   PlaceValueQuestion,
   PlaceValueSimulation,
@@ -34,6 +36,7 @@ export interface MultipleChoiceAuthoring extends ActivityAuthoringBase {
   options: Array<{ id: string; label: string }>;
   answer: string;
   placeValueQuestion?: PlaceValueQuestion;
+  multiplicationQuestion?: MultiplicationQuestion;
 }
 
 export interface ImageChoiceAuthoring extends ActivityAuthoringBase {
@@ -200,6 +203,7 @@ export interface ConceptLessonAuthoring extends ActivityAuthoringBase {
   workedExampleKey: string;
   worksheetId?: string;
   simulation?: PlaceValueSimulation;
+  multiplicationSimulation?: MultiplicationSimulation;
   /** Resolved by the localizer before compile. */
   title?: string;
   explanation?: string;

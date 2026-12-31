@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compileActivity } from './compile';
 import type {
   ActivityAuthoring,
+  ConceptLessonAuthoring,
   CountingAuthoring,
   MultipleChoiceAuthoring,
 } from './types';
@@ -77,6 +78,73 @@ describe('compileActivity', () => {
       ...definition,
       placeValueQuestion: { number: 3671, digit: 6, place: 'tens' },
     }, 'grade3')).toThrow(/does not match the specified place/);
+  });
+
+  it('preserves multiplication models and verifies the product answer', () => {
+    const definition: MultipleChoiceAuthoring = {
+      id: 'grade2-multiplication-test',
+      type: 'MULTIPLE_CHOICE',
+      subjectId: 'math',
+      skill: 'multiplication-arrays',
+      instructionKey: 'multiplication-practice-instruction',
+      instruction: 'Count the array.',
+      options: [
+        { id: '10', label: '10' },
+        { id: '12', label: '12' },
+        { id: '14', label: '14' },
+      ],
+      answer: '12',
+      multiplicationQuestion: { groups: 3, itemsPerGroup: 4 },
+    };
+
+    const activity = compileActivity(definition, 'grade2');
+    expect(activity.type).toBe('MULTIPLE_CHOICE');
+    if (activity.type !== 'MULTIPLE_CHOICE') throw new Error('Expected multiple-choice activity.');
+    expect(activity.content.multiplicationQuestion).toEqual(definition.multiplicationQuestion);
+    expect(serializeActivity(activity)).toMatchObject({
+      multiplicationQuestion: { groups: 3, itemsPerGroup: 4 },
+    });
+
+    expect(() => compileActivity({ ...definition, answer: '14' }, 'grade2'))
+      .toThrow(/multiplication answer must be 12/);
+    expect(() => compileActivity({
+      ...definition,
+      multiplicationQuestion: { groups: 0, itemsPerGroup: 4 },
+    }, 'grade2')).toThrow(/factors must be positive integers/);
+  });
+
+  it('serializes the typed multiplication concept simulation', () => {
+    const definition: ConceptLessonAuthoring = {
+      id: 'grade1-multiplication-lesson-test',
+      type: 'CONCEPT_LESSON',
+      subjectId: 'math',
+      skill: 'multiplication-equal-groups',
+      instructionKey: 'multiplication-instruction',
+      instruction: 'Build equal groups.',
+      titleKey: 'multiplication-title',
+      title: 'Multiply with equal groups',
+      explanationKey: 'multiplication-explanation',
+      explanation: 'Multiplication counts equal groups.',
+      workedExampleKey: 'multiplication-example',
+      workedExample: '3 groups of 4 make 12.',
+      multiplicationSimulation: {
+        leftFactor: 3,
+        rightFactor: 4,
+        model: 'equal-groups',
+        notation: 'multiplication',
+      },
+    };
+
+    const activity = compileActivity(definition, 'grade1');
+    expect(activity.type).toBe('CONCEPT_LESSON');
+    expect(serializeActivity(activity)).toMatchObject({
+      multiplicationSimulation: {
+        leftFactor: 3,
+        rightFactor: 4,
+        model: 'equal-groups',
+        notation: 'multiplication',
+      },
+    });
   });
 
   it('compiles the new interaction varieties', () => {
